@@ -128,6 +128,7 @@ input[type=number]{width:60px;padding:3px 5px;border:1px solid var(--line);borde
     </div>
     <div class="row"><b>Cấp liệu, nước</b>
       <button class="chip" data-view="feed" aria-pressed="false">Góc nhìn hộp cấp liệu</button>
+      <span class="seg"><button class="chip" data-dm="h" type="button" aria-pressed="true">Cửa bản lề</button><button class="chip" data-dm="s" type="button" aria-pressed="false">Cửa kéo</button></span>
       <button class="chip" id="tManA" aria-pressed="false">Mở cửa cấp A</button>
       <button class="chip" id="tManB" aria-pressed="false">Mở cửa cấp B</button>
       <button class="chip" id="tOutA" aria-pressed="false">Mở cửa thu A</button>
@@ -189,7 +190,7 @@ input[type=number]{width:60px;padding:3px 5px;border:1px solid var(--line);borde
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px">
       <div style="border:1px solid var(--line);border-radius:12px;padding:10px 14px"><b style="color:var(--acc)">Cấp liệu: hộp kín 2 cửa liên động</b>
         <p style="margin:6px 0;color:var(--mut)">Người mở cửa tay để đổi xe, robot lấy tấm qua cửa tự động trên nóc hộp. Hai cửa của cùng một khoang không bao giờ cùng mở, nên người không với được vào vùng robot.</p>
-        <p style="margin:4px 0">Đèn trên cửa: xanh là được mở cửa tay, đỏ là robot đang lấy liệu, vàng là cửa tay đang mở. Đổi xe khoang A thì robot vẫn lấy được khoang B.</p></div>
+        <p style="margin:4px 0">Đèn trên cửa: xanh là được mở cửa tay, đỏ là robot đang lấy liệu, vàng là cửa tay đang mở. Đổi xe khoang A thì robot vẫn lấy được khoang B. Với phương án cửa kéo, một cánh che cả 2 xe nên robot phải chờ cả hai khoang.</p></div>
       <div style="border:1px solid var(--line);border-radius:12px;padding:10px 14px"><b style="color:var(--acc)">Ra liệu: xe đẩy + cửa tay + cover</b>
         <p style="margin:6px 0;color:var(--mut)">Giữ thiết kế xe đẩy, cửa mở tay giống bên cấp liệu, che bằng cover chừa miệng trên. Cửa bị khóa khi robot đang đưa tấm vào khoang đó. Xe hàng NG có cửa mở tay cùng kiểu, khóa khi robot đang đặt tấm NG. Chỉ khi giỏ ra liệu hoặc giỏ hàng NG đầy, công nhân mới đẩy xe để thay giỏ.</p>
         <p style="margin:4px 0">Mỗi lần thay giỏ phải dừng vùng đó; cần nút xin vào, đèn báo và quy trình rõ ràng.</p></div>
@@ -1163,7 +1164,27 @@ function lidPath(d,s){const a=(d.xr-d.xs-4)*mm,b=Math.hypot(.09,.115);if(s<a)ret
 const LIDL=.81,LIDN=27,LIDT=.695;   // chiều dài tấm cửa, số nan, hành trình mở (m)
 function lidPose(t){const d=hbDim(),q=hbLid[t];q.sl.forEach((m,i)=>{const p=lidPath(d,(i+.5)*LIDL/LIDN+LIDT*q.cur);m.position.x=YM(p[0]);m.position.y=p[1];m.rotation.z=p[2];});}
 function manPose(t){doorPose(hbMan[t]);}
-function doorPose(m){m.leaves.forEach(l=>{l.g.rotation.y=l.dir*Math.PI/2*m.cur;});}
+function doorPose(m){m.leaves.forEach(l=>{if(l.sl)l.g.position.z=ZM(l.y0+l.T*m.cur);else l.g.rotation.y=l.dir*Math.PI/2*m.cur;});}
+// PHƯƠNG ÁN CỬA KÉO: 2 cánh trượt thấp 950 mm. Cánh trong che 2 xe cấp, cánh ngoài che 2 xe thu; mở cánh nào thì cánh đó trượt chồng lên cánh kia.
+const dM={sl:false},slAl=HM(0xd3d8df,{roughness:.38,metalness:.45}),slGl=HM(0xeaf7f5,{roughness:.02,metalness:0,envMapIntensity:1.6,transparent:true,opacity:.16,side:THREE.DoubleSide,depthWrite:false});
+// 2 xe cùng một cánh nên trạng thái A, B luôn đi cùng nhau; mở bên này thì bên kia tự đóng
+function gang(k,v){const a=k==='F'?hbMan:hbOut,b=k==='F'?hbOut:hbMan;['A','B'].forEach(t=>{a[t].t=0;a[t].tar=v;if(v){b[t].t=0;b[t].tar=0;}});}
+const slDoor={F:{get tar(){return hbMan.A.tar;},set tar(v){gang('F',v);}},O:{get tar(){return hbOut.A.tar;},set tar(v){gang('O',v);}}};
+function slPlan(d){const {cs,L}=d,h=L/2,i0=cs[0]-h-18,i1=cs[1]+h+22,o0=cs[1]+h+8,o1=cs[3]+h+32;return {xi:d.xo-20,xo:d.xo-46,i0,i1,o0,o1,Ti:cs[1]+h+8-i0,To:cs[2]-h-10-o1};}   // Ti, To: hành trình mở (mm)
+function slideLeaf(X0,y0,wd,o,key,T,hEnd){const w=wd*mm,g=new THREE.Group();g.position.set(YM(X0),0,ZM(y0));hbG.add(g);
+  const P=(w2,h2,z,y,m,th,x)=>{const q=mesh(th||.02,h2,w2,m,x||0,y,z,g);if(m.transparent){q.castShadow=false;q.renderOrder=2;}return q;};
+  P(w,.03,w/2,.035,slAl);P(w,.03,w/2,.951,slAl);[.015,w-.015].forEach(z=>P(.03,.886,z,.493,slAl));P(w-.06,.886,w/2,.493,slGl,.008);
+  const zh=hEnd?w-.015:.015,ze=hEnd?w+.0005:-.0005;
+  P(.022,.22,zh,.6,hbGk,.003,-.0105);P(.003,.2,ze,.6,hbGk,.014);                      // tay nắm âm ở mặt ngoài + ở cạnh cánh (vẫn kéo được khi 2 cánh chồng nhau)
+  P(.024,.05,zh,.86,hbYe,.004,-.011);                                                  // khóa liên động
+  o.leaves=[{g,sl:1,y0,T}];g.userData.door=slDoor[key];doorPose(o);}
+function buildSlide(d){const q=slPlan(d);slideLeaf(q.xi,q.i0,q.i1-q.i0,hbMan.A,'F',q.Ti,false);slideLeaf(q.xo,q.o0,q.o1-q.o0,hbOut.A,'O',q.To,true);hbMan.B.leaves=[];hbOut.B.leaves=[];
+  bxx(q.xi-11,q.xi+11,q.i0,d.cs[3]+d.L/2+18,.97,HBF,slAl);bxx(q.xo-12,q.xo+12,q.o1+q.To-(q.o1-q.o0),q.o1+4,.97,HBF,slAl);   // 2 ray treo phía trên
+  bxx(q.xi-3,q.xi+3,q.i0,d.cs[3]+d.L/2+18,.0005,.005,hbSs);bxx(q.xo-3,q.xo+3,q.o1+q.To-(q.o1-q.o0),q.o1+4,.0085,.013,hbSs);   // thanh dẫn hướng sàn thấp, xe lăn qua được
+  const w0=manW(d);[hbLed.A,hbLed.B,hbLed.oA,hbLed.oB].forEach((m,i)=>bxx(d.xo-2,d.xo+8,d.cs[i]-w0/2,d.cs[i]+w0/2,HBF,HBF+.014,m));}
+function setDoorMode(v){dM.sl=v;['A','B'].forEach(t=>[hbMan[t],hbOut[t]].forEach(q=>{q.tar=0;q.cur=0;q.t=0;}));buildFeedBox();
+  document.querySelectorAll('[data-dm]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.dm==='s')===v)));
+  ['tManA','tOutA','tManB','tOutB'].forEach(id=>$(id).removeAttribute('aria-pressed'));['tManB','tOutB'].forEach(id=>{$(id).style.display=v?'none':'';});updStats();}
 // 4 cửa tay giống hệt nhau (cấp A, cấp B, thu A, thu B): cùng cỡ, cùng bản lề phía sau, tay nắm âm để 2 cánh kề nhau mở cùng lúc không chạm
 const manW=d=>Math.min(d.cs[1]-d.cs[0],d.cs[2]-d.cs[1],d.cs[3]-d.cs[2])-24;
 function manDoor(d,i,o,led){const w0=manW(d),ya=d.cs[i]-w0/2,yb=ya+w0;manLeaf(d.xo-4,ya,w0,o,-1,hbG);bxx(d.xo-2,d.xo+8,ya,yb,HBF,HBF+.014,led);}
@@ -1199,8 +1220,8 @@ function buildFeedBox(){clearG(hbG);const d=hbDim(),{L,cs,xo,xs,xr,xw,Y0,Ym,Y1}=
     const my=i?yb-62:ya+2;bxx(xw+16,xw+60,my,my+60,.1,.175,hbGk);bxx(xw+14,xw+56,my+(i?-50:60),my+(i?0:110),.115,.16,hbBl);   // động cơ kéo cửa
     });
   // cửa tay phía người: 4 cửa cùng kiểu cho xe cấp A, B và xe thu A, B
-  [[0,hbMan.A,hbLed.A],[1,hbMan.B,hbLed.B],[2,hbOut.A,hbLed.oA],[3,hbOut.B,hbLed.oB]].forEach(q=>manDoor(d,...q));buildNGDoor();
-  {const w=manW(d),ed=[Y0].concat(cs.flatMap(c=>[c-w/2,c+w/2]),[cs[3]+L/2+50]);for(let k=0;k<ed.length;k+=2)if(ed[k+1]-ed[k]>13)bxx(xo-8,xo+8,ed[k]+(k?1:-8),ed[k+1]-1,.004,HBF,hbAl);   // trụ giữa các cửa
+  if(dM.sl)buildSlide(d);else [[0,hbMan.A,hbLed.A],[1,hbMan.B,hbLed.B],[2,hbOut.A,hbLed.oA],[3,hbOut.B,hbLed.oB]].forEach(q=>manDoor(d,...q));buildNGDoor();
+  {const w=manW(d),ed=[Y0].concat(cs.flatMap(c=>[c-w/2,c+w/2]),[cs[3]+L/2+50]);for(let k=0;k<ed.length;k+=dM.sl?4:2)if(ed[k+1]-ed[k]>13)bxx(xo-8,xo+8,ed[k]+(k?1:-8),ed[k+1]-1,.004,HBF,hbAl);   // trụ giữa các cửa
    hbWall(d,(cs[2]+cs[3])/2,12,hbPC);                                                       // vách ngăn thu A | thu B
    const Ye=cs[3]+L/2+50;bxx(xo+8,xs-4,Y1+7,Ye,HBF-.012,HBF,hbAl);bxx(xo-2,xo+8,Y1,Ye,HBF-.03,HBF,hbAl);}
   // MÁY TẠO ẨM trên nóc máy rửa
@@ -1224,16 +1245,17 @@ const MIST=(()=>{const n=620,pos=new Float32Array(n*3),col=new Float32Array(n*3)
  update(dt,t){p.visible=mistOn&&!!bb;if(!p.visible)return;for(let i=0;i<n;i++){const b=bb[i&1],j=i*3;for(let k=0;k<3;k++)pos[j+k]+=v[j+k]*dt;if(pos[j]<b[0]||pos[j]>b[1])v[j]*=-1,pos[j]=Math.min(b[1],Math.max(b[0],pos[j]));if(pos[j+1]<.07||pos[j+1]>.82)v[j+1]*=-1,pos[j+1]=Math.min(.82,Math.max(.07,pos[j+1]));if(pos[j+2]<b[2]||pos[j+2]>b[3])v[j+2]*=-1,pos[j+2]=Math.min(b[3],Math.max(b[2],pos[j+2]));
    const a=.35+.2*Math.sin(t*.7+ph[i]);col[j]=.62*a;col[j+1]=.85*a;col[j+2]=a;}geo.attributes.position.needsUpdate=true;geo.attributes.color.needsUpdate=true;}};})();
 // liên động 2 cửa của từng khoang: không bao giờ cùng mở
-function feedUpd(dt){['A','B'].forEach(t=>{const l=hbLid[t],m=hbMan[t],k=dt*(sim.on?sim.speed:1);
+function feedUpd(dt){const S=dM.sl,act=t=>hbLid[t].cur>.01||hbLid[t].tar>.5,fOk=!act('A')&&!act('B')&&hbOut.A.cur<.01,oOk=!S||(hbMan.A.cur<.01&&hbMan.A.tar<.5),oB=hbOut.A.busy||hbOut.B.busy;   // S: cửa kéo, 2 xe một cánh nên khóa theo cả 2 khoang
+ ['A','B'].forEach(t=>{const l=hbLid[t],m=hbMan[t],k=dt*(sim.on?sim.speed:1);
   if(m.t>0){m.t-=k;if(m.t<=0)m.tar=0;}
-  const lo=l.cur,mo=m.cur,lt=l.tar>.5&&mo<.01?1:0,mt=m.tar>.5&&lo<.01&&l.tar<.5?1:0;
+  const lo=l.cur,mo=m.cur,lt=l.tar>.5&&mo<.01?1:0,mt=m.tar>.5&&(S?fOk:lo<.01&&l.tar<.5)?1:0;
   l.cur+=Math.sign(lt-lo)*Math.min(Math.abs(lt-lo),k/1.2);m.cur+=Math.sign(mt-mo)*Math.min(Math.abs(mt-mo),dt*Math.max(1,sim.on?sim.speed:1)/1.2);
   if(l.cur!==lo)lidPose(t);if(m.cur!==mo)manPose(t);
-  const busy=l.cur>.01||l.tar>.5;hbLed[t].emissive.setHex(busy?0xff2a2a:m.cur>.01?0xffb020:0x2fe07a);
+  const busy=S?act('A')||act('B'):l.cur>.01||l.tar>.5;hbLed[t].emissive.setHex(busy?0xff2a2a:m.cur>.01?0xffb020:0x2fe07a);
   // cửa thu: khóa khi robot đang đưa tấm vào khoang; đang mở thì robot chờ
-  const u=hbOut[t],uo=u.cur;if(u.t>0){u.t-=k;if(u.t<=0)u.tar=0;}const ut=u.tar>.5&&(uo>.01||!u.busy)?1:0;u.cur+=Math.sign(ut-uo)*Math.min(Math.abs(ut-uo),dt*Math.max(1,sim.on?sim.speed:1)/1.2);if(u.cur!==uo)doorPose(u);
-  hbLed['o'+t].emissive.setHex(u.cur>.01?0xffb020:u.busy?0xff2a2a:0x2fe07a);
-  [['tMan',m,'cấp '],['tOut',u,'thu ']].forEach(([id,q,n])=>{const b=$(id+t),s=String(q.tar>.5);if(b&&b.getAttribute('aria-pressed')!==s){b.setAttribute('aria-pressed',s);b.textContent=(q.tar>.5?'Đóng':'Mở')+' cửa '+n+t;}});});
+  const u=hbOut[t],uo=u.cur,ub=S?oB:u.busy;if(u.t>0&&oOk){u.t-=k;if(u.t<=0)u.tar=0;}const ut=u.tar>.5&&oOk&&(uo>.01||!ub)?1:0;u.cur+=Math.sign(ut-uo)*Math.min(Math.abs(ut-uo),dt*Math.max(1,sim.on?sim.speed:1)/1.2);if(u.cur!==uo)doorPose(u);
+  hbLed['o'+t].emissive.setHex(u.cur>.01?0xffb020:ub?0xff2a2a:0x2fe07a);
+  [['tMan',m,'cấp '],['tOut',u,'thu ']].forEach(([id,q,n])=>{const b=$(id+t),s=String(q.tar>.5);if(b&&b.getAttribute('aria-pressed')!==s){b.setAttribute('aria-pressed',s);b.textContent=(q.tar>.5?'Đóng':'Mở')+(S?' cửa kéo '+n.trim():' cửa '+n+t);}});});
   {const u=hbNG,uo=u.cur,b=$('tOutN'),s=String(u.tar>.5);if(u.t>0){u.t-=dt*(sim.on?sim.speed:1);if(u.t<=0)u.tar=0;}const ut=u.tar>.5&&(uo>.01||!u.busy)?1:0;u.cur+=Math.sign(ut-uo)*Math.min(Math.abs(ut-uo),dt*Math.max(1,sim.on?sim.speed:1)/1.2);if(u.cur!==uo)doorPose(u);
    hbLed.ng.emissive.setHex(u.cur>.01?0xffb020:u.busy?0xff2a2a:0x2fe07a);if(ngDG)ngDG.visible=fenceOn&&window.__fenVis!==false;
    if(b&&b.getAttribute('aria-pressed')!==s){b.setAttribute('aria-pressed',s);b.textContent=(u.tar>.5?'Đóng':'Mở')+' cửa NG';}}
@@ -1281,10 +1303,11 @@ function buildWater(){clearG(wtG);wtG.visible=wtOn;const q=waterPlan();wire(q.su
   const L=(zh,vi,X,Y,h,s)=>{const l=label(zh,vi,{s:s||.8,w:760});l.position.copy(P3(X,Y,h));KEEP.add(l);wtG.add(l);};
   L('客戶供應介面','Điểm đấu nối · khách hàng cấp nước, hồi lưu, bộ lọc',120,-330,.3);}
 const wLen=p=>Math.round(plen3(p)*11)/10;
-function feedText(){const d=hbDim(),r=dripRects(),f=v=>fmt(v,1)+' m',q=waterPlan();return '<strong>Hộp cấp liệu kín giữ ẩm:</strong> 2 khoang A | B có vách ngăn riêng nên thay xe khoang này thì khoang kia vẫn kín. Phía người: 4 xe cấp A, cấp B, thu A, thu B có <strong>4 cửa bản lề mở tay giống hệt nhau</strong>, cỡ '+Math.round(manW(d))+' × 950 mm; cửa thu bị khóa khi robot đang đưa tấm vào khoang đó, và robot chờ nếu cửa thu đang mở. Xe hàng NG ở cạnh phải có <strong>cửa mở tay cùng kiểu</strong>, cỡ '+NGDW+' × 950 mm, khóa theo cùng nguyên tắc. Phía robot: mỗi khoang 1 <strong>cửa nan trượt tự động</strong>, mở nóc hộp rồi trượt xuống mặt vách phía robot (tấm được gắp thẳng đứng lên nên miệng lấy liệu phải nằm trên nóc). Hai cửa của cùng một khoang khóa liên động, không bao giờ cùng mở. <strong>Máy tạo ẩm đặt trên nóc máy rửa</strong>, ống khí ẩm Ø50 dài ≈ '+f(wLen(humPlan().main)+wLen(humPlan().br))+' đi trên cao sát hàng rào trái, phía trên mép cửa kéo, rồi chia 2 nhánh xuống khoang A và B, mỗi nhánh 1 van. Khí ẩm vào từ phía người và thổi dọc theo khe giữa các tấm. Ống nên bọc cách nhiệt và có bẫy xả nước ngưng trước mỗi nhánh xuống, để nước không nhỏ vào phôi. Mỗi khoang 1 cảm biến độ ẩm; công suất và độ ẩm đặt chưa chốt.'+(d.Y0<2150?' <strong style="color:#d33">⚠ Với '+N+' tấm/rổ, hộp dài thêm về phía máy rửa: cổ tay robot chạm hộp khi vào cửa rửa B. Cần dời xe hoặc máy rửa trước khi dùng cỡ rổ này.</strong>':'')+'<br><strong>Khay hứng nước:</strong> inox có lưới, '+r.map(k=>Math.round(k[2]-k[0])+' × '+Math.round(k[3]-k[1])).join(' + ')+' mm, cao 42 mm, nằm dưới đoạn robot mang tấm ướt hộp cấp liệu → máy rửa → máy sấy; <strong>đáy dốc 1,5% về bên trái</strong> (bên phải cao hơn '+Math.round((r[0][2]-r[0][0])*DSL)+' mm), lưới phía trên giữ phẳng. Nước chảy về rãnh mép trái, vào hố thu ở góc sau trái rồi ra điểm hồi lưu. Lỗ thu nằm sát sàn nên đường hồi lưu của khách phải thấp hơn, hoặc cần bơm hút.<br><strong>Nước:</strong> cấp nước, hồi lưu và bộ lọc <strong>do khách hàng cung cấp</strong>; máy chỉ làm tới 2 điểm đấu nối ở mép sau bên trái (X = 82 cấp, X = 28 hồi). Đường nhánh cấp nước cho máy tạo ẩm ≈ '+f(wLen(q.hum))+' đi lên nóc máy rửa. Cỡ ống, lưu lượng và độ cao điểm hồi là giả định.';}
+function feedText(){const d=hbDim(),r=dripRects(),f=v=>fmt(v,1)+' m',q=waterPlan();return '<strong>Hộp cấp liệu kín giữ ẩm:</strong> 2 khoang A | B có vách ngăn riêng nên thay xe khoang này thì khoang kia vẫn kín. '+(dM.sl?'Phía người (phương án cửa kéo): <strong>2 cánh trượt cao 950 mm</strong>, một cánh che 2 xe cấp, một cánh che 2 xe thu, mở cánh nào thì trượt chồng lên cánh kia nên mỗi lần chỉ mở một bên. Mở cánh cấp là hở cả khoang A và B nên robot chờ cả hai; cánh thu cũng khóa theo cả hai xe.':'Phía người: 4 xe cấp A, cấp B, thu A, thu B có <strong>4 cửa bản lề mở tay giống hệt nhau</strong>, cỡ '+Math.round(manW(d))+' × 950 mm; cửa thu bị khóa khi robot đang đưa tấm vào khoang đó, và robot chờ nếu cửa thu đang mở.')+' Xe hàng NG ở cạnh phải có <strong>cửa mở tay cùng kiểu</strong>, cỡ '+NGDW+' × 950 mm, khóa theo cùng nguyên tắc. Phía robot: mỗi khoang 1 <strong>cửa nan trượt tự động</strong>, mở nóc hộp rồi trượt xuống mặt vách phía robot (tấm được gắp thẳng đứng lên nên miệng lấy liệu phải nằm trên nóc). Hai cửa của cùng một khoang khóa liên động, không bao giờ cùng mở. <strong>Máy tạo ẩm đặt trên nóc máy rửa</strong>, ống khí ẩm Ø50 dài ≈ '+f(wLen(humPlan().main)+wLen(humPlan().br))+' đi trên cao sát hàng rào trái, phía trên mép cửa kéo, rồi chia 2 nhánh xuống khoang A và B, mỗi nhánh 1 van. Khí ẩm vào từ phía người và thổi dọc theo khe giữa các tấm. Ống nên bọc cách nhiệt và có bẫy xả nước ngưng trước mỗi nhánh xuống, để nước không nhỏ vào phôi. Mỗi khoang 1 cảm biến độ ẩm; công suất và độ ẩm đặt chưa chốt.'+(d.Y0<2150?' <strong style="color:#d33">⚠ Với '+N+' tấm/rổ, hộp dài thêm về phía máy rửa: cổ tay robot chạm hộp khi vào cửa rửa B. Cần dời xe hoặc máy rửa trước khi dùng cỡ rổ này.</strong>':'')+'<br><strong>Khay hứng nước:</strong> inox có lưới, '+r.map(k=>Math.round(k[2]-k[0])+' × '+Math.round(k[3]-k[1])).join(' + ')+' mm, cao 42 mm, nằm dưới đoạn robot mang tấm ướt hộp cấp liệu → máy rửa → máy sấy; <strong>đáy dốc 1,5% về bên trái</strong> (bên phải cao hơn '+Math.round((r[0][2]-r[0][0])*DSL)+' mm), lưới phía trên giữ phẳng. Nước chảy về rãnh mép trái, vào hố thu ở góc sau trái rồi ra điểm hồi lưu. Lỗ thu nằm sát sàn nên đường hồi lưu của khách phải thấp hơn, hoặc cần bơm hút.<br><strong>Nước:</strong> cấp nước, hồi lưu và bộ lọc <strong>do khách hàng cung cấp</strong>; máy chỉ làm tới 2 điểm đấu nối ở mép sau bên trái (X = 82 cấp, X = 28 hồi). Đường nhánh cấp nước cho máy tạo ẩm ≈ '+f(wLen(q.hum))+' đi lên nóc máy rửa. Cỡ ống, lưu lượng và độ cao điểm hồi là giả định.';}
 function feedRows(){const d=hbDim(),r=dripRects(),R=Math.round;return [
   ['Hộp cấp liệu kín giữ ẩm','2 khoang A | B, khung nhôm + tấm PC, vách ngăn giữa, gioăng cửa',R(d.xw+16-d.xo)+' × '+R(d.Y1-d.Y0)+' × 985',R(d.xo)+' ; '+R(d.Y0)+' … '+R(d.Y1),1,'Nóc phía robot cao 915 mm, gờ phía người cao 985 mm. Đáy có tấm inox gom nước ngưng.'],
-  ['Cửa xe cấp và xe thu liệu (phía người)','4 cửa bản lề mở tay giống nhau: tay nắm âm, khóa liên động, đèn báo',R(manW(d))+' × 950','X = '+R(d.xo-4),4,'Cấp A, cấp B, thu A, thu B. Cửa cấp mở được khi cửa tự động đã đóng; cửa thu mở được khi robot không đưa tấm vào khoang đó.'],
+  dM.sl?['Cửa kéo xe cấp và xe thu liệu (phía người)','2 cánh trượt chồng nhau, khung nhôm + tấm trong như cửa trước: ray treo trên, thanh dẫn hướng sàn thấp, tay nắm âm, khóa liên động, đèn báo',(()=>{const q=slPlan(d);return R(q.i1-q.i0)+' và '+R(q.o1-q.o0)+' × 950';})(),'X = '+R(slPlan(d).xi)+' và '+R(slPlan(d).xo),2,'Mỗi cánh che 2 xe, mỗi lần chỉ mở một bên. Cánh cấp mở được khi cả 2 cửa tự động đã đóng; cánh thu mở được khi robot không đưa tấm vào xe thu nào.']:
+   ['Cửa xe cấp và xe thu liệu (phía người)','4 cửa bản lề mở tay giống nhau: tay nắm âm, khóa liên động, đèn báo',R(manW(d))+' × 950','X = '+R(d.xo-4),4,'Cấp A, cấp B, thu A, thu B. Cửa cấp mở được khi cửa tự động đã đóng; cửa thu mở được khi robot không đưa tấm vào khoang đó.'],
    ['Cửa xe hàng NG (phía người)','1 cửa bản lề mở tay cùng kiểu cửa thu: tay nắm âm, khóa liên động, đèn báo',NGDW+' × 950','X = '+NGDX+' (cạnh phải)',1,'Ốp mặt ngoài 2 trụ, lọt lòng 332 mm cho xe rộng 310. Mở được khi robot không đưa tấm vào xe NG.'],
   ['Cửa lấy liệu (phía robot)','Cửa nan trượt tự động, động cơ điện, 27 nan','miệng mở 665 × '+R(d.Ym-d.Y0-24),'nóc hộp, trượt xuống X ≈ '+R(d.xr+97),2,'Mở khi robot tới gắp, đóng ngay khi tấm ra khỏi hộp để giữ ẩm.'],
   ['Máy tạo ẩm','Đặt trên nóc máy rửa, có chân đệm cao su',HUW+' × '+HUD+' × '+HUH,R(humPlan().x0)+' ; '+R(humPlan().y0),1,'Đáy cao 1530 mm, đỉnh 1980 mm. Kích thước và công suất là giả định, chờ chọn model; cần kiểm tra nóc máy rửa chịu được tải.'],
@@ -1526,8 +1549,9 @@ function plan2d(){const el=$('plan2d');if(el.style.display==='none')return;const
   
   {const d=hbDim(),R4=(a,b,c,e,f,w)=>'<rect x="'+X(a)+'" y="'+Y(b)+'" width="'+(c-a)*sc+'" height="'+(e-b)*sc+'" fill="'+f+'" stroke="#0e7490" stroke-width="'+w+'"/>',ln=(a,b,c,e,k,w)=>'<line x1="'+X(a)+'" y1="'+Y(b)+'" x2="'+X(c)+'" y2="'+Y(e)+'" stroke="'+k+'" stroke-width="'+w+'"/>';
     h+=R4(d.xo,d.Y0,d.xw,d.Y1,'#38bdf822',2.4)+ln(d.xo,d.Ym,d.xw,d.Ym,'#0e7490',1.8)+(()=>{const u=humPlan(),pt=a=>a.map(v=>X(v.x/mm+CX)+','+Y(v.z/mm+CZ)).join(' ');return '<polyline points="'+pt(u.main)+'" fill="none" stroke="#0e7490" stroke-width="7"/><polyline points="'+pt(u.main)+'" fill="none" stroke="#bff0ff" stroke-width="4"/>'+[d.cs[0],d.cs[1]].map(v=>'<circle cx="'+X(DUX)+'" cy="'+Y(v)+'" r="6" fill="#bff0ff" stroke="#0e7490" stroke-width="1.6"/>').join('')+R4(u.x0,u.y0,u.x1,u.y1,'#dff3ff',1.6)+'<text x="'+X((u.x0+u.x1)/2)+'" y="'+(Y((u.y0+u.y1)/2)-3)+'" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0e4a63">Máy tạo ẩm<tspan x="'+X((u.x0+u.x1)/2)+'" dy="13" font-weight="400">(trên nóc máy rửa)</tspan></text><text transform="translate('+(X(0)-4)+','+Y(1660)+') rotate(-90)" font-size="10" font-weight="700" text-anchor="middle" fill="#0e7490">Ống khí ẩm Ø50 trên cao</text>';})();
-    {const w=manW(d);d.cs.forEach(c=>{const y=c-w/2;h+=ln(d.xo,y,d.xo-w,y,'#0e7490',2.4)+'<path d="M'+X(d.xo-w)+' '+Y(y)+'A'+w*sc+' '+w*sc+' 0 0 0 '+X(d.xo)+' '+Y(y+w)+'" fill="none" stroke="#0e7490" stroke-dasharray="3 3"/>';});h+=ln(d.xo,d.Y1,d.xo,d.cs[3]+d.L/2+50,'#0e7490',2.4)+ln(d.xo,(d.cs[2]+d.cs[3])/2,d.xw,(d.cs[2]+d.cs[3])/2,'#0e7490',1.8);}
-    h+=ln(d.xw+8,d.Y0+12,d.xw+8,d.Y1-12,'#e0561b',4)+'<text transform="translate('+(X(d.x0+750)-7)+','+Y(d.Ym)+') rotate(-90)" font-size="9.5" font-weight="700" text-anchor="middle" fill="#b23c0b">Cửa tự động</text><text transform="translate('+(X(d.xo)-34)+','+Y(d.Y1)+') rotate(-90)" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0e7490" stroke="#f4f8fd" stroke-width="4" paint-order="stroke">4 cửa tay giống nhau</text>';
+    if(dM.sl){const q=slPlan(d),bar=(x,a,b)=>'<rect x="'+(X(x)-2.5)+'" y="'+Y(a)+'" width="5" height="'+(b-a)*sc+'" fill="#d9f3fb" stroke="#0e7490" stroke-width="1.4"/>',ar=(x,a,T)=>{const b=a+T,g=Math.sign(T)*7;return '<path d="M'+x+' '+Y(a)+'V'+Y(b)+'M'+(x-4)+' '+(Y(b)-g)+'L'+x+' '+Y(b)+'L'+(x+4)+' '+(Y(b)-g)+'" fill="none" stroke="#0e7490" stroke-width="1.6"/>';};h+=bar(q.xi,q.i0,q.i1)+bar(q.xo,q.o0,q.o1)+ar(X(q.xo)-9,q.i0+60,q.Ti*.6)+ar(X(q.xo)-16,q.o1-60,q.To*.6)+ln(d.xo,(d.cs[2]+d.cs[3])/2,d.xw,(d.cs[2]+d.cs[3])/2,'#0e7490',1.8);}
+    else {const w=manW(d);d.cs.forEach(c=>{const y=c-w/2;h+=ln(d.xo,y,d.xo-w,y,'#0e7490',2.4)+'<path d="M'+X(d.xo-w)+' '+Y(y)+'A'+w*sc+' '+w*sc+' 0 0 0 '+X(d.xo)+' '+Y(y+w)+'" fill="none" stroke="#0e7490" stroke-dasharray="3 3"/>';});h+=ln(d.xo,d.Y1,d.xo,d.cs[3]+d.L/2+50,'#0e7490',2.4)+ln(d.xo,(d.cs[2]+d.cs[3])/2,d.xw,(d.cs[2]+d.cs[3])/2,'#0e7490',1.8);}
+    h+=ln(d.xw+8,d.Y0+12,d.xw+8,d.Y1-12,'#e0561b',4)+'<text transform="translate('+(X(d.x0+750)-7)+','+Y(d.Ym)+') rotate(-90)" font-size="9.5" font-weight="700" text-anchor="middle" fill="#b23c0b">Cửa tự động</text><text transform="translate('+(X(d.xo)-34)+','+Y(d.Y1)+') rotate(-90)" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0e7490" stroke="#f4f8fd" stroke-width="4" paint-order="stroke">'+(dM.sl?'2 cánh kéo chồng nhau':'4 cửa tay giống nhau')+'</text>';
     {const y=ngDY(),w=NGDW;h+=ln(NGDX,y,NGDX+w,y,'#0e7490',2.4)+ln(NGDX,y,NGDX,y+w,'#0e7490',1.2)+'<path d="M'+X(NGDX+w)+' '+Y(y)+'A'+w*sc+' '+w*sc+' 0 0 1 '+X(NGDX)+' '+Y(y+w)+'" fill="none" stroke="#0e7490" stroke-dasharray="3 3"/><text x="'+(X(NGDX)+6)+'" y="'+(Y(y)-7)+'" font-size="9.5" font-weight="700" fill="#0e7490">Cửa tay xe NG</text>';}
     if(wtOn){const q=waterPlan(),pw=(p,c,w)=>'<polyline points="'+p.map(v=>X(v.x/mm+CX)+','+Y(v.z/mm+CZ)).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="'+w+'"/>';h+=pw(q.sup,'#2f8bff',3)+pw(q.hum,'#2f8bff',2)+pw(q.ret,'#14b8a6',3.4)+pw(q.wr,'#14b8a6',3.4)+'<text x="'+X(130)+'" y="'+(Y(-178))+'" font-size="10" font-weight="700" fill="#0b4a6f">Điểm đấu nối nước cấp / hồi lưu (khách hàng cấp)</text>';}}
   if(cabOn){const q=cablePlan(),pl=(p,c,w,d)=>'<polyline points="'+p.map(v=>X(v[0])+','+Y(v[1])).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="'+w+'"'+(d?' stroke-dasharray="'+d+'"':'')+'/>',t=(x,y,n)=>'<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="8" fill="#111827"/><text x="'+X(x)+'" y="'+(Y(y)+4)+'" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">'+n+'</text>';
@@ -1677,7 +1701,8 @@ $('tSim').onclick=e=>{sim.on=!sim.on;e.currentTarget.setAttribute('aria-pressed'
 $('tLab').onclick=e=>{const v=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',String(v));labelGroup.visible=v;bl.visible=v;lblOn=v;};   // lblOn: tắt/bật mọi nhãn (nhãn HTML ở mọi nhóm + thẻ số vít)
 $('tCable').onclick=e=>{cabOn=!cabOn;cg.visible=cabOn;e.currentTarget.setAttribute('aria-pressed',String(cabOn));e.currentTarget.textContent=cabOn?'Ẩn máng cáp':'Hiện máng cáp';plan2d();};
 $('tAirL').onclick=e=>{airOn=!airOn;ag.visible=airOn;e.currentTarget.setAttribute('aria-pressed',String(airOn));e.currentTarget.textContent=airOn?'Ẩn ống khí':'Hiện ống khí';plan2d();};
-['A','B'].forEach(t=>{$('tMan'+t).onclick=()=>{hbMan[t].t=0;hbMan[t].tar=hbMan[t].tar>.5?0:1;};$('tOut'+t).onclick=()=>{hbOut[t].t=0;hbOut[t].tar=hbOut[t].tar>.5?0:1;};});
+document.querySelectorAll('[data-dm]').forEach(b=>b.onclick=()=>{const v=b.dataset.dm==='s';if(v!==dM.sl)setDoorMode(v);});
+['A','B'].forEach(t=>{$('tMan'+t).onclick=()=>{if(dM.sl)return void(slDoor.F.tar=slDoor.F.tar>.5?0:1);hbMan[t].t=0;hbMan[t].tar=hbMan[t].tar>.5?0:1;};$('tOut'+t).onclick=()=>{if(dM.sl)return void(slDoor.O.tar=slDoor.O.tar>.5?0:1);hbOut[t].t=0;hbOut[t].tar=hbOut[t].tar>.5?0:1;};});
 $('tOutN').onclick=()=>{hbNG.t=0;hbNG.tar=hbNG.tar>.5?0:1;};
 $('tMist').onclick=e=>{mistOn=!mistOn;e.currentTarget.setAttribute('aria-pressed',String(mistOn));e.currentTarget.textContent=(mistOn?'Ẩn':'Hiện')+' sương ẩm';};
 $('tDrip').onclick=e=>{dripOn=!dripOn;dripG.visible=dripOn;e.currentTarget.setAttribute('aria-pressed',String(dripOn));e.currentTarget.textContent=(dripOn?'Ẩn':'Hiện')+' khay hứng nước';plan2d();};
@@ -1765,6 +1790,12 @@ if(!reduce){$('tSim').click();}
 ["Góc nhìn hộp cấp liệu", "Feed box view", "供料箱視角"],
 ["Mở cửa cấp ", "Open feed door ", "開啟供料門 "],
 ["Đóng cửa cấp ", "Close feed door ", "關閉供料門 "],
+["Cửa bản lề", "Hinged doors", "鉸鏈門"],
+["Mở cửa kéo cấp", "Open feed sliding door", "開啟供料拉門"],
+["Đóng cửa kéo cấp", "Close feed sliding door", "關閉供料拉門"],
+["Mở cửa kéo thu", "Open output sliding door", "開啟出料拉門"],
+["Đóng cửa kéo thu", "Close output sliding door", "關閉出料拉門"],
+["Cửa kéo", "Sliding doors", "拉門"],
 ["Mở cửa thu ", "Open output door ", "開啟出料門 "],
 ["Mở cửa NG", "Open NG door", "開啟 NG 門"],
 ["Đóng cửa NG", "Close NG door", "關閉 NG 門"],
