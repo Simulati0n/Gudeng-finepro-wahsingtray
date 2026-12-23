@@ -209,7 +209,7 @@ const dark=true;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const host=document.getElementById('view');
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
-const AN=renderer.capabilities.getMaxAnisotropy();const Q={lv:-1,acc:0,n:0,cap:99,skip:0};const qLevels=()=>{const d=Math.max(1,Math.round(window.devicePixelRatio||1)),w=host.clientWidth||1,h=host.clientHeight||1;return [d,d*1.5,d*2,d*3].filter((r,i)=>r<=4&&(i===0||w*h*r*r<=12e6));};const PRX=()=>{const L=qLevels();if(Q.lv<0)Q.lv=Math.min(L.length-1,L[0]>=2?0:1);Q.lv=Math.max(0,Math.min(Q.lv,L.length-1));return Q.busy?L[0]:L[Q.lv];};renderer.setPixelRatio(PRX());
+const AN=renderer.capabilities.getMaxAnisotropy();const Q={lv:-1,acc:0,n:0,cap:99,skip:0};const qLevels=()=>{const d=Math.max(1,Math.round(window.devicePixelRatio||1)),w=host.clientWidth||1,h=host.clientHeight||1;return [...new Set([d,Math.max(d,Math.min(d*1.5,window.devicePixelRatio||1)),d*1.5,d*2,d*3])].filter((r,i)=>r<=4&&(i===0||w*h*r*r<=12e6));};const PRX=()=>{const L=qLevels();if(Q.lv<0)Q.lv=Math.min(L.length-1,L[0]>=2?0:1);Q.lv=Math.max(0,Math.min(Q.lv,L.length-1));return Q.busy?L[0]:L[Q.lv];};renderer.setPixelRatio(PRX());
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;let SHF=0,CPK='',TYP=false;
 host.appendChild(renderer.domElement);
 const scene=new THREE.Scene();scene.background=new THREE.Color(dark?0x090f18:0xeef1f5);scene.fog=new THREE.Fog(0x090f18,14,30);
@@ -769,7 +769,7 @@ const fdoors=[],postKeys=new Set();let fenceOn=true;
 const blkm=mat(0x20242b,{roughness:.6,metalness:.3}),footM=mat(0x30343b);
 // ---- Khung nhôm định hình (rãnh T) + tấm mika trong suốt ----
 const alM=mat(0xd3d8df,{roughness:.38,metalness:.45}),alD=mat(0xaab2bd,{roughness:.45,metalness:.4});
-const mikaM=new THREE.MeshPhysicalMaterial({color:0xeaf7f5,roughness:.02,metalness:0,envMapIntensity:1.6,transparent:true,opacity:.13,side:THREE.DoubleSide,depthWrite:false});
+const mikaM=new THREE.MeshStandardMaterial({color:0xeaf7f5,roughness:.02,metalness:0,envMapIntensity:1.6,transparent:true,opacity:.13,side:THREE.DoubleSide,depthWrite:false});
 const mikaEdgeM=new THREE.LineBasicMaterial({color:0xa6e3d6,transparent:true,opacity:.55});
 [alM,alD,mikaM,mikaEdgeM].forEach(m=>{m.userData.keep=true;});
 // ---- RÀO SAU MÁY RỬA: 2 khung nhôm 30×30, kính tháo lắp nhanh từ phía trên + hiển thị vị trí bắn vít ----
@@ -895,10 +895,10 @@ function btnPaint(){if(!BTNB)return;Object.keys(BTNB.lm).forEach(k=>{const m=BTN
 function buildCover(){
  if(!covG){covG=new THREE.Group();scene.add(covG);}clearG(covG);if(SAF.g)SAF.g.visible=!coverOn;if(coverOn){SAF.on=false;SAF.stop=false;SAF.px=SAF.xOut;}if(!coverOn)return;
  const L=ARR[N],cs=centers(L),x=(bx()-CX)*mm,w=.75,H=1,z0=((cs[1]+cs[2])/2-CZ)*mm+.012,z1=(cs[3]+L/2-CZ)*mm+.05,xl=x-w/2-.04,xr=x+w/2+.12,zm=(z0+z1)/2,lz=z1-z0,lx=xr-xl,xm=(xl+xr)/2;
- const sm=new THREE.MeshPhysicalMaterial({color:0xeaf7f5,roughness:.02,metalness:0,transparent:true,opacity:.1,side:THREE.DoubleSide,depthWrite:false});   // kính cover trong suốt
+ const sm=new THREE.MeshStandardMaterial({color:0xeaf7f5,roughness:.02,metalness:0,transparent:true,opacity:.1,side:THREE.DoubleSide,depthWrite:false});   // kính cover trong suốt
  const put=(geo,m,px,py,pz)=>{const o=new THREE.Mesh(geo,m);o.position.set(px,py,pz);covG.add(o);if(m.transparent){o.renderOrder=2;o.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo),mikaEdgeM));}return o;};
  [z0,z1].forEach(z=>{put(new THREE.BoxGeometry(lx,H,.012),sm,xm,H/2,z);put(new THREE.BoxGeometry(.04,H,.04),alM,xr,H/2,z);put(new THREE.BoxGeometry(.02,H,.012),alM,xl+.02,H/2,z);});
- const rm=new THREE.MeshPhysicalMaterial({color:0xeaf7f5,roughness:.02,metalness:0,transparent:true,opacity:.1,side:THREE.DoubleSide,depthWrite:false}),sL=x-w/2+.02,sR=x+w/2-.02,zs0=(cs[2]-L/2-CZ)*mm,zs1=z1-.05,tk=.012;
+ const rm=new THREE.MeshStandardMaterial({color:0xeaf7f5,roughness:.02,metalness:0,transparent:true,opacity:.1,side:THREE.DoubleSide,depthWrite:false}),sL=x-w/2+.02,sR=x+w/2-.02,zs0=(cs[2]-L/2-CZ)*mm,zs1=z1-.05,tk=.012;
  put(new THREE.BoxGeometry(sL-xl,tk,lz),rm,(xl+sL)/2,H,zm);put(new THREE.BoxGeometry(xr-sR,tk,lz),rm,(sR+xr)/2,H,zm);
  put(new THREE.BoxGeometry(sR-sL,tk,zs0-z0),rm,(sL+sR)/2,H,(z0+zs0)/2);put(new THREE.BoxGeometry(sR-sL,tk,z1-zs1),rm,(sL+sR)/2,H,(zs1+z1)/2);
  scrC=new THREE.Group();scrC.visible=screwOn;covG.add(scrC);
@@ -1879,20 +1879,21 @@ const BAT=(()=>{const LY=8,BG=new THREE.Group();BG.name='BAT';BG.matrixAutoUpdat
  const snap=m=>{const s=MP.map(k=>m[k]);s.push(m.color?m.color.r:0,m.color?m.color.g:0,m.color?m.color.b:0,m.emissive?m.emissive.r:0,m.emissive?m.emissive.g:0,m.emissive?m.emissive.b:0);return s;};
  const same=(m,s)=>{for(let i=0;i<10;i++)if(m[MP[i]]!==s[i])return false;const c=m.color,e=m.emissive;return (!c||(c.r===s[10]&&c.g===s[11]&&c.b===s[12]))&&(!e||(e.r===s[13]&&e.g===s[14]&&e.b===s[15]));};
  const plain=m=>!m.__vol&&(m.type==='MeshStandardMaterial'||m.type==='MeshBasicMaterial')&&!m.vertexColors&&!['map','bumpMap','normalMap','roughnessMap','metalnessMap','emissiveMap','alphaMap','aoMap','lightMap','envMap'].some(k=>m[k]);
- const ok=o=>{const m=o.material,g=o.geometry;return o.isMesh&&!o.isInstancedMesh&&!o.isSkinnedMesh&&!Array.isArray(m)&&!m.transparent&&m.visible&&m.isMaterial&&!m.isShaderMaterial&&!m.wireframe&&!(m.clippingPlanes&&m.clippingPlanes.length)&&o.onBeforeRender===OBR&&!o.customDepthMaterial&&o.frustumCulled
+ const okL=o=>{const m=o.material,g=o.geometry;return o.isLineSegments&&!o.children.length&&!Array.isArray(m)&&m.type==='LineBasicMaterial'&&m.visible&&!m.vertexColors&&!m.__vol&&o.onBeforeRender===OBR&&o.frustumCulled&&g.isBufferGeometry&&g.attributes.position&&!g.attributes.color&&g.drawRange.start===0&&g.drawRange.count===Infinity;};
+ const ok=o=>{const m=o.material,g=o.geometry;return o.isLineSegments?okL(o):o.isMesh&&!o.isInstancedMesh&&!o.isSkinnedMesh&&!Array.isArray(m)&&!m.transparent&&m.visible&&m.isMaterial&&!m.isShaderMaterial&&!m.wireframe&&!(m.clippingPlanes&&m.clippingPlanes.length)&&o.onBeforeRender===OBR&&!o.customDepthMaterial&&o.frustumCulled
   &&g.isBufferGeometry&&g.attributes.position&&g.attributes.normal&&!g.attributes.position.isInterleavedBufferAttribute&&!g.attributes.color&&!Object.keys(g.morphAttributes).length&&g.drawRange.start===0&&g.drawRange.count===Infinity;};
- function key(o,b){const m=o.material;return b.root.id+'|'+(o.castShadow?1:0)+(o.receiveShadow?1:0)+'|'+o.renderOrder+'|'+(plain(m)?[m.type,m.roughness,m.metalness,m.envMapIntensity,m.emissive?m.emissive.getHex()+'x'+m.emissiveIntensity:'',m.side,m.shadowSide,m.flatShading,m.toneMapped,m.fog,m.depthWrite,m.depthTest,m.depthFunc,m.polygonOffset,m.polygonOffsetFactor,m.polygonOffsetUnits,m.colorWrite,m.alphaTest].join():m.uuid);}
+ function key(o,b){const m=o.material;if(o.isLineSegments)return b.root.id+'|L|'+o.renderOrder+'|'+[m.opacity,m.transparent,m.linewidth,m.depthWrite,m.depthTest,m.toneMapped,m.fog,m.blending].join();return b.root.id+'|'+(o.castShadow?1:0)+(o.receiveShadow?1:0)+'|'+o.renderOrder+'|'+(plain(m)?[m.type,m.roughness,m.metalness,m.envMapIntensity,m.emissive?m.emissive.getHex()+'x'+m.emissiveIntensity:'',m.side,m.shadowSide,m.flatShading,m.toneMapped,m.fog,m.depthWrite,m.depthTest,m.depthFunc,m.polygonOffset,m.polygonOffsetFactor,m.polygonOffsetUnits,m.colorWrite,m.alphaTest].join():m.uuid);}
  function drop(B){if(!list.delete(B))return;B.src.forEach(o=>{o.layers.mask=o.__b.mask;o.__b.bat=null;o.__b.t=now;});BG.remove(B.mesh);B.mesh.geometry.dispose();if(B.own)B.mesh.material.dispose();}
- function build(root,src){const m0=src[0].material,pl=plain(m0),uv=!pl;let nv=0,ni=0;src.forEach(o=>{const g=o.geometry;nv+=g.attributes.position.count;ni+=g.index?g.index.count:g.attributes.position.count;});
-  const P=new Float32Array(nv*3),N=new Float32Array(nv*3),C=pl?new Float32Array(nv*3):null,U=uv?new Float32Array(nv*2):null,I=nv>65535?new Uint32Array(ni):new Uint16Array(ni);let v=0,q=0;_i.copy(root.matrixWorld).invert();
+ function build(root,src){const m0=src[0].material,ln=!!src[0].isLineSegments,pl=ln||plain(m0),uv=!pl;let nv=0,ni=0;src.forEach(o=>{const g=o.geometry;nv+=g.attributes.position.count;ni+=g.index?g.index.count:g.attributes.position.count;});
+  const P=new Float32Array(nv*3),N=ln?null:new Float32Array(nv*3),C=pl?new Float32Array(nv*3):null,U=uv?new Float32Array(nv*2):null,I=nv>65535?new Uint32Array(ni):new Uint16Array(ni);let v=0,q=0;_i.copy(root.matrixWorld).invert();
   src.forEach(o=>{const g=o.geometry,p=g.attributes.position,n=g.attributes.normal,t=g.attributes.uv,c=o.material.color;_a.multiplyMatrices(_i,o.matrixWorld);_n.getNormalMatrix(_a);const e=_a.elements,f=_n.elements;
    for(let k=0;k<p.count;k++){const x=p.getX(k),y=p.getY(k),z=p.getZ(k),j=(v+k)*3;P[j]=e[0]*x+e[4]*y+e[8]*z+e[12];P[j+1]=e[1]*x+e[5]*y+e[9]*z+e[13];P[j+2]=e[2]*x+e[6]*y+e[10]*z+e[14];
-    const a=n.getX(k),b=n.getY(k),d=n.getZ(k);let X=f[0]*a+f[3]*b+f[6]*d,Y=f[1]*a+f[4]*b+f[7]*d,Z=f[2]*a+f[5]*b+f[8]*d;const l=Math.hypot(X,Y,Z)||1;N[j]=X/l;N[j+1]=Y/l;N[j+2]=Z/l;
+    if(N){const a=n.getX(k),b=n.getY(k),d=n.getZ(k);let X=f[0]*a+f[3]*b+f[6]*d,Y=f[1]*a+f[4]*b+f[7]*d,Z=f[2]*a+f[5]*b+f[8]*d;const l=Math.hypot(X,Y,Z)||1;N[j]=X/l;N[j+1]=Y/l;N[j+2]=Z/l;}
     if(C){C[j]=c.r;C[j+1]=c.g;C[j+2]=c.b;}if(U&&t){U[(v+k)*2]=t.getX(k);U[(v+k)*2+1]=t.getY(k);}}
    if(g.index){const ix=g.index;for(let k=0;k<ix.count;k++)I[q++]=ix.getX(k)+v;}else for(let k=0;k<p.count;k++)I[q++]=k+v;v+=p.count;});
-  const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(P,3));G.setAttribute('normal',new THREE.BufferAttribute(N,3));if(C)G.setAttribute('color',new THREE.BufferAttribute(C,3));if(U)G.setAttribute('uv',new THREE.BufferAttribute(U,2));G.setIndex(new THREE.BufferAttribute(I,1));
+  const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(P,3));if(N)G.setAttribute('normal',new THREE.BufferAttribute(N,3));if(C)G.setAttribute('color',new THREE.BufferAttribute(C,3));if(U)G.setAttribute('uv',new THREE.BufferAttribute(U,2));G.setIndex(new THREE.BufferAttribute(I,1));
   let M=m0;if(pl){M=m0.clone();M.color.setRGB(1,1,1);M.vertexColors=true;}
-  const h=new THREE.Mesh(G,M);h.castShadow=src[0].castShadow;h.receiveShadow=src[0].receiveShadow;h.renderOrder=src[0].renderOrder;h.matrixAutoUpdate=false;h.raycast=noRay;h.matrix.copy(root.matrixWorld);h.matrixWorld.copy(root.matrixWorld);BG.add(h);
+  const h=ln?new THREE.LineSegments(G,M):new THREE.Mesh(G,M);h.castShadow=src[0].castShadow;h.receiveShadow=src[0].receiveShadow;h.renderOrder=src[0].renderOrder;h.matrixAutoUpdate=false;h.raycast=noRay;h.matrix.copy(root.matrixWorld);h.matrixWorld.copy(root.matrixWorld);BG.add(h);
   const B={root,src,mesh:h,own:pl};list.add(B);src.forEach(o=>{const b=o.__b;b.bat=B;b.mask=o.layers.mask;b.geo=o.geometry;b.pv=o.geometry.attributes.position.version;b.mt=o.material;b.cs=o.castShadow;b.rs=o.receiveShadow;b.ms=pl?snap(o.material):null;o.layers.mask=LY;});}
  let now=0;const roots=new Map();
  function walk(o,vis,root,mv){let b=o.__b,e=o.matrix.elements;
@@ -1902,7 +1903,7 @@ const BAT=(()=>{const LY=8,BG=new THREE.Group();BG.name='BAT';BG.matrixAutoUpdat
   b.par=o.parent;b.f=fr;vis=vis&&o.visible;if(b.dyn){root=o;b.vis=vis;}
   if(b.bat){if(mv||b.bat.root!==root)drop(b.bat);else if(b.geo!==o.geometry||b.pv!==o.geometry.attributes.position.version||b.mt!==o.material||b.cs!==o.castShadow||b.rs!==o.receiveShadow)drop(b.bat);
    else if(b.ms&&!same(o.material,b.ms)){o.material.__vol=true;drop(b.bat);}}
-  else if(o.isMesh&&vis&&!b.dyn){if(mv)b.t=now;b.root=root;if(now-b.t>600)free.push(o);}
+  else if((o.isMesh||o.isLineSegments)&&vis&&!b.dyn){if(mv)b.t=now;b.root=root;if(now-b.t>600)free.push(o);}
   const c=o.children;for(let i=0;i<c.length;i++)if(c[i]!==BG)walk(c[i],vis,root,mv);}
  function sync(){if(!on)return;try{now=performance.now();fr++;free.length=0;scene.updateMatrixWorld();scene.__b||(scene.__b={m:new Float64Array(16),v:true,dyn:false,bat:null,t:now,f:fr});scene.__b.vis=true;scene.__b.f=fr;
    const c=scene.children;for(let i=0;i<c.length;i++)if(c[i]!==BG)walk(c[i],true,scene,false);
@@ -1914,9 +1915,9 @@ const BAT=(()=>{const LY=8,BG=new THREE.Group();BG.name='BAT';BG.matrixAutoUpdat
  return {sync,off,list,get on(){return on;}};})();
 const hudEl=$('hud'),clock=new THREE.Clock();
 function qAdapt(dt){if(Q.busy||TYP){Q.acc=0;Q.n=0;return;}Q.acc+=dt;Q.n++;if(Q.acc<1.5)return;const avg=Q.acc/Q.n*1000,L=qLevels(),now=performance.now();Q.acc=0;Q.n=0;
-  const mn=0;if(avg>28&&performance.now()>4000&&Q.lv>mn){Q.lv--;Q.cap=Q.lv;fitSize();}
+  const mn=0;if(avg>21&&performance.now()>4000&&Q.lv>mn){Q.lv--;Q.cap=Q.lv;fitSize();}
   else if(avg<17&&Q.lv<Math.min(L.length-1,Q.cap)&&now>Q.skip){Q.lv++;Q.skip=now+2500;fitSize();}}
-(function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.1);qAdapt(dt);if((SHF++&1)===0)renderer.shadowMap.needsUpdate=true;tick(dt);safeUpd(dt);feedUpd(dt);pose(sim.pos);
+(function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.1);qAdapt(dt);if((SHF++%(TYP?3:2))===0)renderer.shadowMap.needsUpdate=true;tick(dt);safeUpd(dt);feedUpd(dt);pose(sim.pos);
   ['A','B'].forEach(t=>{const d=doors[t],st=Math.min(Math.abs(d.tar-d.cur),dt*(sim.on?sim.speed:1)/1.2);d.cur+=Math.sign(d.tar-d.cur)*st;d.leaves.forEach(L=>{if(L.slide)L.g.position.x=L.x0+L.sx*L.T*d.cur;else if(L.roll)L.g.scale.y=1-.97*d.cur;else L.g.rotation.y=L.dir*(Math.PI/2)*d.cur;});});
   fdoors.forEach(d=>{const st=Math.min(Math.abs(d.tar-d.cur),dt/1.2);d.cur+=Math.sign(d.tar-d.cur)*st;d.leaves.forEach(L=>fpose(L,d.cur));});
   if(TW){const op=fdoors.some(d=>d.cur>.05);TW.g.emissiveIntensity=sim.on&&!op?1.3:.06;TW.a.emissiveIntensity=sim.on?.06:1.1;TW.r.emissiveIntensity=op?(.6+.7*Math.sin(clock.elapsedTime*8)):.06;}
