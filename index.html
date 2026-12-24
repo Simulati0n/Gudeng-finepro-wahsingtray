@@ -59,6 +59,22 @@ input[type=number]{width:60px;padding:3px 5px;border:1px solid var(--line);borde
 #view canvas{display:block;width:100%;height:100%}
 #err{display:none;position:absolute;inset:20px;padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
 #hud{white-space:pre-line;position:absolute;left:12px;bottom:10px;max-width:calc(100% - 24px);padding:7px 12px;background:#0d1520e6;border:1px solid var(--line);border-radius:10px;font:600 12.5px ui-monospace,Consolas,monospace;color:#d7e6f7}
+#vbtn{position:absolute;top:18px;right:18px;z-index:2;display:flex;align-items:center;gap:17px;padding:13px 28px 13px 16px;border:1.5px solid var(--teal);border-radius:18px;background:#202a36f5;color:var(--ink);font:inherit;text-align:left;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .15s}
+#vbtn[hidden]{display:none}#vbtn:hover{background:#2a3746}#vbtn:focus-visible,#vdoX:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+#vbtn i{flex:none;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--teal);transition:transform .15s}#vbtn:hover i{transform:scale(1.06)}
+#vbtn svg{display:block;width:34%;margin-left:7%;fill:#06212b}
+#vbtn b{display:block;font-size:19px;line-height:1.3;font-weight:700;white-space:nowrap}#vbtn small{display:block;font:600 15px/1.35 ui-monospace,Consolas,monospace;color:var(--mut)}
+@media (max-width:1240px){#vbtn{gap:13px;padding:10px 20px 10px 12px;border-radius:15px;top:14px;right:14px}#vbtn i{width:44px;height:44px}#vbtn b{font-size:16px}#vbtn small{font-size:13.5px}}
+@media (max-width:700px){#vbtn{gap:10px;padding:7px 14px 7px 8px;border-radius:13px;top:10px;right:10px}#vbtn i{width:34px;height:34px}#vbtn b{font-size:14px}#vbtn small{font-size:12px}}
+html.xemvideo{overflow:hidden;scrollbar-gutter:stable}
+#vdo{position:fixed;inset:0;z-index:50;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#060b12eb;color:var(--ink);overflow:hidden}
+#vdo::backdrop{background:transparent}#vdo:not([open]){display:none}#vdo[open]{display:grid;place-items:center}
+#vbox{position:relative;--h:100vh}@supports (height:100dvh){#vbox{--h:100dvh}}
+#vdoV{display:block;aspect-ratio:9/16;height:min(calc(var(--h) - 36px),calc((100vw - 140px)*16/9));background:#e9ecea;border-radius:14px;outline:0}
+#vdoX{position:absolute;left:calc(100% + 14px);top:0;width:46px;height:46px;padding:0;display:grid;place-items:center;border:1px solid #4a5d76;border-radius:50%;background:#202a36;color:var(--ink);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}#vdoX:hover{background:#33435a}
+#vdoX svg{width:18px;height:18px;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}#vdoX span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#vdoE{position:absolute;left:16px;right:16px;top:50%;transform:translateY(-50%);margin:0;padding:14px 16px;border-radius:12px;background:var(--panel);border:1px solid var(--line);font-size:15px;line-height:1.5;text-align:center}#vdoE[hidden]{display:none}#vdoE a{color:var(--acc)}
+@media (max-width:700px) and (orientation:portrait){#vbox{margin-top:56px}#vdoV{height:min(calc(var(--h) - 68px),calc(100vw*16/9));border-radius:0}#vdoX{left:auto;right:8px;top:-52px}}
 #plan2d{display:none;background:#f4f7fb;border-radius:14px;border:1px solid var(--line);padding:10px;overflow:auto;color:#1d2433}#plan2d svg{display:block;margin:auto;max-width:100%;height:auto}
 .tbl{width:100%;border-collapse:collapse;font-size:13px}.tbl th{color:var(--mut);font-weight:600;text-align:left;border-bottom:1px solid var(--line);padding:6px 8px}.tbl td{border-bottom:1px solid #1d2b3f;padding:6px 8px;vertical-align:top}.tbl td:first-child{font-weight:600}.tbl .num{font-family:ui-monospace,Consolas,monospace;white-space:nowrap}
 .cards{display:flex;flex-wrap:wrap;gap:10px}.card{flex:1;min-width:200px;border:1px solid var(--line);background:#0f1927;border-radius:12px;padding:10px 12px}.card.hot{border-color:var(--acc);background:#0b2a40}
@@ -183,7 +199,8 @@ input[type=number]{width:60px;padding:3px 5px;border:1px solid var(--line);borde
       <div class="cfmrow"><button class="chip" id="pOk" type="button">✔ Xác nhận thay đổi</button><button class="chip" id="pUndo" type="button">Hoàn tác</button><span id="pSt"></span></div>
     </div>
   </section>
-  <section id="stage"><div id="view"><div id="hud">Sẵn sàng</div><div id="err">Không mở được mô hình 3D. Hãy tải lại trang.</div></div><div id="plan2d"></div></section>
+  <section id="stage"><div id="view"><div id="hud">Sẵn sàng</div><div id="err">Không mở được mô hình 3D. Hãy tải lại trang.</div></div><div id="plan2d"></div>
+    <button type="button" id="vbtn" aria-haspopup="dialog"><i aria-hidden="true"><svg viewBox="0 0 18 20"><path d="M1 1v18l16-9z"/></svg></i><span><b id="vbT">Video giới thiệu</b><small>1:30</small></span></button></section>
   <section class="panel" id="prod"><h2>Tính sản lượng</h2>
     <div class="row" style="margin-bottom:8px"><label>Giờ làm/ca <input autocomplete="off" data-gramm="false" data-lpignore="true" data-1p-ignore id="shH" type="number" value="8" min="1" max="24"></label><label>Số ca/ngày <input autocomplete="off" data-gramm="false" data-lpignore="true" data-1p-ignore id="shN" type="number" value="2" min="1" max="3"></label><label>Hiệu suất OEE (%) <input autocomplete="off" data-gramm="false" data-lpignore="true" data-1p-ignore id="oee" type="number" value="85" min="10" max="100"></label><span style="font-size:12px;color:var(--mut)">Thời gian rửa/đo/sấy chỉnh ở hàng "Quy trình" phía trên, bấm "Xác nhận thay đổi" để áp dụng.</span></div>
     <div id="prodOut" class="cards"></div></section>
@@ -203,6 +220,42 @@ input[type=number]{width:60px;padding:3px 5px;border:1px solid var(--line);borde
   </section>
   <section class="panel"><h2>Ghi chú kỹ thuật &amp; cảnh báo</h2><div id="stats"></div></section>
 </div>
+<dialog id="vdo" aria-labelledby="vbT">
+  <div id="vbox">
+    <video id="vdoV" controls playsinline preload="none"></video>
+    <p id="vdoE" hidden>Chưa tải được video. Hãy kiểm tra mạng rồi mở lại, hoặc <a id="vdoL" target="_blank" rel="noopener">xem video ở trang riêng</a></p>
+    <button type="button" id="vdoX"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16"/></svg><span>Đóng video</span></button>
+  </div>
+</dialog>
+<script>
+/* Video giới thiệu: chỉ tải khi bấm nút. Trong lúc xem, mô hình 3D tạm dừng vẽ (window.__xemVideo). */
+(function(){
+const $=id=>document.getElementById(id),dlg=$('vdo'),vid=$('vdoV'),btn=$('vbtn'),err=$('vdoE');
+const FILE='video-gioi-thieu.mp4?v=7',WEB='https://gudeng-finepro-wahsingtray.pages.dev/',GIT='https://simulati0n.github.io/Gudeng-finepro-wahsingtray/';  // đổi video thì đổi số sau v= để máy đã xem không dùng lại bản cũ
+$('vdoL').href=(location.protocol==='file:'?WEB:'')+FILE;
+function nap(){  // lấy file nằm cạnh trang, không được thì lấy ở hai trang công khai
+  err.hidden=true;vid.textContent='';vid.poster=(location.protocol==='file:'?WEB:'')+'video-gioi-thieu.jpg?v=7';
+  const urls=[...new Set([new URL(FILE,location.href).href,WEB+FILE,GIT+FILE])];
+  urls.forEach((u,i)=>{const s=document.createElement('source');s.src=u;s.type='video/mp4';if(i===urls.length-1)s.onerror=()=>{err.hidden=false;};vid.appendChild(s);});
+  vid.load();}
+function mo(){
+  if(dlg.hasAttribute('open'))return;
+  if(!vid.firstChild||!err.hidden||vid.error)nap();
+  window.__xemVideo=true;document.documentElement.classList.add('xemvideo');
+  if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
+  if(vid.ended)vid.currentTime=0;
+  vid.focus({preventScroll:true});
+  const p=vid.play();if(p)p.catch(()=>{});}
+function xong(){vid.pause();window.__xemVideo=false;document.documentElement.classList.remove('xemvideo');}
+function dong(){if(dlg.close)dlg.close();else{dlg.removeAttribute('open');xong();btn.focus({preventScroll:true});}}
+btn.addEventListener('click',mo);
+vid.addEventListener('error',()=>{err.hidden=false;});
+$('vdoX').addEventListener('click',dong);
+dlg.addEventListener('close',xong);
+dlg.addEventListener('click',e=>{if(e.target===dlg)dong();});
+dlg.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape'&&!dlg.showModal)dong();});  // Esc chỉ đóng video, không bỏ chọn thiết bị trong mô hình
+})();
+</script>
 <script>
 /**
  * @license
@@ -2888,7 +2941,7 @@ document.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>setSpeed(+b.data
 $('spd').oninput=e=>setSpeed(+e.target.value);
 $('tMore').onclick=()=>{const o=$('ctl').classList.toggle('more'),b=$('tMore');b.setAttribute('aria-expanded',o);b.setAttribute('aria-pressed',o);b.textContent=o?'Thu gọn tuỳ chỉnh ▴':'Tuỳ chỉnh thêm ▾';};
 $('tReset').onclick=()=>resetSim();
-function showTab(t){const d=t==='2d';$('plan2d').style.display=d?'block':'none';$('view').style.display=d?'none':'block';setPressed('#tab3d,#tab2d',b=>b.id==='tab'+t);if(d)plan2d();else fitSize();}
+function showTab(t){const d=t==='2d';$('vbtn').hidden=d;$('plan2d').style.display=d?'block':'none';$('view').style.display=d?'none':'block';setPressed('#tab3d,#tab2d',b=>b.id==='tab'+t);if(d)plan2d();else fitSize();}
 $('tab3d').onclick=()=>showTab('3d');$('tab2d').onclick=()=>showTab('2d');
 {let ct=0;['shH','shN','oee'].forEach(id=>$(id).addEventListener('input',()=>{clearTimeout(ct);ct=setTimeout(calcProd,250);}));}
 {let pt=0;const pLater=()=>{clearTimeout(pt);pt=setTimeout(pRefresh,120);};['pWash','pWait','pMeas','pDry','pNG'].forEach(id=>{$(id).addEventListener('input',pLater);$(id).addEventListener('change',pRefresh);$(id).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();pApply();}});});}
@@ -2947,6 +3000,10 @@ if(!reduce){$('tSim').click();}
 // ---------- đa ngôn ngữ: Tiếng Việt / English / 繁體中文 (臺灣) ----------
 {const D=[
 ['Layout 3D – Cell rửa, sấy, kiểm tra tấm thép','Layout 3D – Steel plate wash, dry & inspection cell','3D 佈局 – 鋼板清洗、烘乾、檢測工作站'],
+["Video giới thiệu", "Introduction video", "介紹影片"],
+["Đóng video", "Close video", "關閉影片"],
+["Chưa tải được video. Hãy kiểm tra mạng rồi mở lại, hoặc", "The video could not be loaded. Check your connection and open it again, or", "影片無法載入，請檢查網路後重新開啟，或"],
+["xem video ở trang riêng", "open the video on its own page", "在新頁面觀看影片"],
 ["Cấp liệu, nước", "Feeding, water", "供料、用水"],
 ["Góc nhìn hộp cấp liệu", "Feed box view", "供料箱視角"],
 ["Mở cửa cấp ", "Open feed door ", "開啟供料門 "],
@@ -3135,7 +3192,7 @@ const hudEl=$('hud'),clock=new THREE.Clock();
 function qAdapt(dt){if(Q.busy||TYP){Q.acc=0;Q.n=0;return;}Q.acc+=dt;Q.n++;if(Q.acc<1.5)return;const avg=Q.acc/Q.n*1000;FAV=avg;const L=qLevels(),now=performance.now();Q.acc=0;Q.n=0;
   const mn=0;if(avg>21&&performance.now()>4000&&Q.lv>mn){Q.lv--;Q.cap=Q.lv;fitSize();}
   else if(avg<17&&Q.lv<Math.min(L.length-1,Q.cap)&&now>Q.skip){Q.lv++;Q.skip=now+2500;fitSize();}}
-(function loop(){requestAnimationFrame(loop);const _t=performance.now(),_k=_t<KEYT;if(TYP&&_t-LFR<(_k?(FAV>60?1e4:Math.max(40,FAV*2.6)):Math.max(28,Math.min(FAV*1.6,250)))){if(_k&&FAV>60)clock.getDelta();return;}LFR=_t;const dt=Math.min(clock.getDelta(),.1);qAdapt(dt);if((SHF++%(TYP?4:2))===0&&!_k)renderer.shadowMap.needsUpdate=true;tick(dt);safeUpd(dt);feedUpd(dt);pose(sim.pos);
+(function loop(){requestAnimationFrame(loop);if(window.__xemVideo){clock.getDelta();LFR=performance.now();return;}const _t=performance.now(),_k=_t<KEYT;if(TYP&&_t-LFR<(_k?(FAV>60?1e4:Math.max(40,FAV*2.6)):Math.max(28,Math.min(FAV*1.6,250)))){if(_k&&FAV>60)clock.getDelta();return;}LFR=_t;const dt=Math.min(clock.getDelta(),.1);qAdapt(dt);if((SHF++%(TYP?4:2))===0&&!_k)renderer.shadowMap.needsUpdate=true;tick(dt);safeUpd(dt);feedUpd(dt);pose(sim.pos);
   ['A','B'].forEach(t=>{const d=doors[t],st=Math.min(Math.abs(d.tar-d.cur),dt*(sim.on?sim.speed:1)/1.2);d.cur+=Math.sign(d.tar-d.cur)*st;d.leaves.forEach(L=>{if(L.slide)L.g.position.x=L.x0+L.sx*L.T*d.cur;else if(L.roll)L.g.scale.y=1-.97*d.cur;else L.g.rotation.y=L.dir*(Math.PI/2)*d.cur;});});
   fdoors.forEach(d=>{const st=Math.min(Math.abs(d.tar-d.cur),dt/1.2);d.cur+=Math.sign(d.tar-d.cur)*st;d.leaves.forEach(L=>fpose(L,d.cur));});
   if(TW){const op=fdoors.some(d=>d.cur>.05);TW.g.emissiveIntensity=sim.on&&!op?1.3:.06;TW.a.emissiveIntensity=sim.on?.06:1.1;TW.r.emissiveIntensity=op?(.6+.7*Math.sin(clock.elapsedTime*8)):.06;}
