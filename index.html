@@ -175,10 +175,10 @@ input[type=number]{width:60px;padding:3px 5px;border:1px solid var(--line);borde
       <span id="oSt"></span>
     </div>
     <div class="row"><b>Quy trình</b>
-      <label>Rửa kín cửa (s) <input autocomplete="off" data-gramm="false" data-lpignore="true" data-1p-ignore id="pWash" type="number" value="1500" min="0.1" step="any"></label>
+      <label>Rửa kín cửa (s) <input autocomplete="off" data-gramm="false" data-lpignore="true" data-1p-ignore id="pWash" type="number" value="5" min="0.1" step="any"></label>
       <label>Chờ rồi mới gắp (s) <input autocomplete="off" data-gramm="false" data-lpignore="true" data-1p-ignore id="pWait" type="number" value="0" min="0" max="120"></label>
-      <label>Đo 3D (s) <input autocomplete="off" data-gramm="false" data-lpignore="true" data-1p-ignore id="pMeas" type="number" value="180" min="0.1" step="any"></label><label>NG: cứ mỗi n tấm đo có 1 tấm NG (0 = không) <input autocomplete="off" data-gramm="false" data-lpignore="true" data-1p-ignore id="pNG" type="number" value="4" min="0" max="12"></label>
-      <label>Sấy (s) <input autocomplete="off" data-gramm="false" data-lpignore="true" data-1p-ignore id="pDry" type="number" value="12" min="2" max="60"></label><span id="pDryN" class="mono" style="font-size:12px;color:var(--mut)"></span>
+      <label>Đo 3D (s) <input autocomplete="off" data-gramm="false" data-lpignore="true" data-1p-ignore id="pMeas" type="number" value="2" min="0.1" step="any"></label><label>NG: cứ mỗi n tấm đo có 1 tấm NG (0 = không) <input autocomplete="off" data-gramm="false" data-lpignore="true" data-1p-ignore id="pNG" type="number" value="4" min="0" max="12"></label>
+      <label>Sấy (s) <input autocomplete="off" data-gramm="false" data-lpignore="true" data-1p-ignore id="pDry" type="number" value="2" min="2" max="60"></label><span id="pDryN" class="mono" style="font-size:12px;color:var(--mut)"></span>
       <div class="cfmrow"><button class="chip" id="pOk" type="button">✔ Xác nhận thay đổi</button><button class="chip" id="pUndo" type="button">Hoàn tác</button><span id="pSt"></span></div>
     </div>
   </section>
@@ -195,7 +195,7 @@ input[type=number]{width:60px;padding:3px 5px;border:1px solid var(--line);borde
         <p style="margin:6px 0;color:var(--mut)">Người mở cửa tay để đổi xe, robot lấy tấm qua cửa tự động trên nóc hộp. Hai cửa của cùng một khoang không bao giờ cùng mở, nên người không với được vào vùng robot.</p>
         <p style="margin:4px 0">Đèn trên cửa: xanh là được mở cửa tay, đỏ là robot đang lấy liệu, vàng là cửa tay đang mở. Đổi xe khoang A thì robot vẫn lấy được khoang B. Với phương án cửa kéo, một cánh che cả 2 xe nên robot phải chờ cả hai khoang.</p></div>
       <div style="border:1px solid var(--line);border-radius:12px;padding:10px 14px"><b style="color:var(--acc)">Ra liệu: xe đẩy + cửa tay + cover</b>
-        <p style="margin:6px 0;color:var(--mut)">Giữ thiết kế xe đẩy, cửa mở tay giống bên cấp liệu, che bằng cover chừa miệng trên. Cửa bị khóa khi robot đang đưa tấm vào khoang đó. Xe hàng NG có cửa mở tay cùng kiểu, khóa khi robot đang đặt tấm NG. Chỉ khi giỏ ra liệu hoặc giỏ hàng NG đầy, công nhân mới đẩy xe để thay giỏ.</p>
+        <p style="margin:6px 0;color:var(--mut)">Giữ thiết kế xe đẩy, cửa mở tay giống bên cấp liệu, che bằng cover chừa miệng trên. Cửa bị khóa khi robot đang đưa tấm vào khoang đó. Xe hàng NG có cửa mở tay cùng kiểu, khóa khi robot đang đặt tấm NG. Xe nào hết tấm hoặc đầy thì công nhân thay riêng xe đó, robot vẫn chạy với các xe còn lại.</p>
         <p style="margin:4px 0">Mỗi lần thay giỏ phải dừng vùng đó; cần nút xin vào, đèn báo và quy trình rõ ràng.</p></div>
     </div>
     <p style="font-size:12px;color:var(--mut);margin:8px 0 0">Phương án cuối cùng cần bộ phận an toàn máy duyệt theo tiêu chuẩn áp dụng.</p>
@@ -699,32 +699,32 @@ function buildBaskets(){
   defs.forEach((d,i)=>{
     const [tp,dir,zh,vi]=d,cy=cs[i],b={tp,dir,cy,plates:[]};B[tp+dir]=b;
     const trayM=mat(dark?0x56627a:0x8d99ae),postM=mat(dark?0x7a869e:0x5c6880);
-    const x=(bx()-CX)*mm,z=(cy-CZ)*mm,w=.75,l=L*mm;
-    mesh(w,.06,l,trayM,x,.03,z,bg);
-    [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(s=>mesh(.03,.78,.03,postM,x+s[0]*(w/2-.015),.39,z+s[1]*(l/2-.015),bg));
-    [-1,1].forEach(s=>mesh(.02,.02,l,postM,x+s*(w/2-.015),.78,z,bg));
+    const x=(bx()-CX)*mm,z=(cy-CZ)*mm,w=.75,l=L*mm,mb=cartGrp(bg),mc=cartGrp(cartG),ml=cartGrp(bl);LOG.mv[tp+dir]=[mb,mc,ml];
+    mesh(w,.06,l,trayM,x,.03,z,mb);
+    [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(s=>mesh(.03,.78,.03,postM,x+s[0]*(w/2-.015),.39,z+s[1]*(l/2-.015),mb));
+    [-1,1].forEach(s=>mesh(.02,.02,l,postM,x+s*(w/2-.015),.78,z,mb));
     {// xe rổ: bánh, tay đẩy phía nhân viên (trái), băng sàn vàng, chốt chặn + cảm biến phía robot (phải)
       const cm=mat(0x2a3345),ty=mat(0xf2c200,{roughness:.7}),or=mat(0xff7a1a,{roughness:.5}),led=mat(0x1fe08a,{emissive:0x14c070,emissiveIntensity:.9});
-      [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(q=>{const wh=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,.025,32),cm);wh.rotation.z=rad;wh.position.set(x+q[0]*(w/2+.012),.04,z+q[1]*(l/2-.06));cartG.add(wh);});
-      [-1,1].forEach(q=>mesh(.025,.17,.025,postM,x-w/2+.015,.865,z+q*(l/2-.015),cartG));
-      mesh(.025,.025,l,postM,x-w/2+.015,.95,z,cartG);
+      [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(q=>{const wh=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,.025,32),cm);wh.rotation.z=rad;wh.position.set(x+q[0]*(w/2+.012),.04,z+q[1]*(l/2-.06));mc.add(wh);});
+      [-1,1].forEach(q=>mesh(.025,.17,.025,postM,x-w/2+.015,.865,z+q*(l/2-.015),mc));
+      mesh(.025,.025,l,postM,x-w/2+.015,.95,z,mc);
       const e=.03;[-1,1].forEach(q=>{mesh(.025,.004,l+2*e,ty,x+q*(w/2+e),.002,z,cartG);mesh(w+2*e,.004,.025,ty,x,.002,z+q*(l/2+e),cartG);});
       [-1,1].forEach(q=>mesh(.05,.05,.12,or,x+w/2+.07,.025,z+q*l/4,cartG));
       mesh(.05,.04,.05,dk,x+w/2+.07,.02,z,cartG);mesh(.03,.012,.03,led,x+w/2+.07,.046,z,cartG);}
     for(let j=0;j<N;j++){
       const pz=slotZ(b,j);
       const dh=(j%2===0)?.08:0;(b.dy=b.dy||[])[j]=dh;   // xếp phôi xen kẽ cao / thấp (chênh 80 mm) ở rổ cấp liệu
-      const p=wpMesh('N',mat(COL[tp],{roughness:.35,metalness:.35}),x,.06+.375+dh,pz,bg,0x1a2233,.5);
-      if(dh)mesh(.5,dh,.02,postM,x,.06+dh/2,pz,bg);   // khối kê dưới phôi cao
+      const p=wpMesh('N',mat(COL[tp],{roughness:.35,metalness:.35}),x,.06+.375+dh,pz,mb,0x1a2233,.5);
+      if(dh)mesh(.5,dh,.02,postM,x,.06+dh/2,pz,mb);   // khối kê dưới phôi cao
       if(dir==='out'){p.visible=false;
         const gh=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(.65,.75,.032)),new THREE.LineBasicMaterial({color:COL[tp],transparent:true,opacity:.55}));
-        gh.position.set(x,.435+dh,pz);bg.add(gh);}
+        gh.position.set(x,.435+dh,pz);mb.add(gh);}
       if(dir==='in'){const pre=(N-1-j)<PREN();mesh(.06,.003,.026,pre?mat(0x1fb36b,{emissive:0x0e7a45,emissiveIntensity:.7}):mat(0xf5f7fa,{roughness:.6}),.25,.3765,0,p);
         if(!pre)mesh(.048,.0012,.016,dk,.25,.3785,0,p);}   // nhãn mã vạch trên mép trên tấm (xanh = đã rửa)
       b.plates.push(p);
     }
     b.x=x;
-    const lb=label(zh,(cartOn?vi.replace('Rổ','Xe rổ'):vi)+' · '+N+' tấm',{s:dir==='in'?.42:.6});lb.position.set(x-.62,dir==='in'?.62:.98,z);KEEP.add(lb);bl.add(lb);
+    const lb=label(zh,(cartOn?vi.replace('Rổ','Xe rổ'):vi)+' · '+N+' tấm',{s:dir==='in'?.42:.6});lb.position.set(x-.62,dir==='in'?.62:.98,z);KEEP.add(lb);ml.add(lb);
     // đường nét đứt hướng về robot
     const ln=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new V((bx()+385-CX)*mm,.012,z),new V((bx()+665-CX)*mm,.012,z)]),new THREE.LineDashedMaterial({color:dark?0x8f9bb0:0x6f7b90,dashSize:.05,gapSize:.05}));
     ln.computeLineDistances();bg.add(ln);
@@ -737,24 +737,24 @@ const NG_N=6,NG_L=310;let NG_CX=1914,NG_CY=2690,ngObjs=[];   // mm: tâm X, tâm
 function buildNG(){
   const _c=[bg.children.length,cartG.children.length,bl.children.length];
   const trayM=mat(dark?0x56627a:0x8d99ae),postM=mat(dark?0x7a869e:0x5c6880),cm=mat(0x2a3345),ty=mat(0xf2c200,{roughness:.7}),or=mat(0xff7a1a,{roughness:.5}),led=mat(0xe03a3a,{emissive:0xc02020,emissiveIntensity:.9});
-  const x=(NG_CX-CX)*mm,z=(NG_CY-CZ)*mm,w=.75,l=NG_L*mm;
-  mesh(w,.06,l,trayM,x,.03,z,bg);
-  [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(s=>mesh(.03,.78,.03,postM,x+s[0]*(w/2-.015),.39,z+s[1]*(l/2-.015),bg));
-  [-1,1].forEach(s=>mesh(.02,.02,l,postM,x+s*(w/2-.015),.78,z,bg));
-  [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(q=>{const wh=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,.025,32),cm);wh.rotation.z=rad;wh.position.set(x+q[0]*(w/2+.012),.04,z+q[1]*(l/2-.06));cartG.add(wh);});
+  const x=(NG_CX-CX)*mm,z=(NG_CY-CZ)*mm,w=.75,l=NG_L*mm,mb=cartGrp(bg,1),mc=cartGrp(cartG,1),ml=cartGrp(bl,1);LOG.mv.NG=[mb,mc,ml];
+  mesh(w,.06,l,trayM,x,.03,z,mb);
+  [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(s=>mesh(.03,.78,.03,postM,x+s[0]*(w/2-.015),.39,z+s[1]*(l/2-.015),mb));
+  [-1,1].forEach(s=>mesh(.02,.02,l,postM,x+s*(w/2-.015),.78,z,mb));
+  [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(q=>{const wh=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,.025,32),cm);wh.rotation.z=rad;wh.position.set(x+q[0]*(w/2+.012),.04,z+q[1]*(l/2-.06));mc.add(wh);});
   // tay đẩy: phía phải (+x) – hướng ra cánh cửa hàng rào; hai trụ đứng + hai tay đòn nhô ra ngoài 60 mm + thanh cầm
   const hx=x+w/2+.06;
-  [-1,1].forEach(q=>{mesh(.025,.17,.025,postM,x+w/2-.015,.865,z+q*(l/2-.015),cartG);mesh(.075,.025,.025,postM,x+w/2+.0225,.95,z+q*(l/2-.015),cartG);});
-  mesh(.03,.03,l,mat(0x2a3345),hx,.95,z,cartG);
+  [-1,1].forEach(q=>{mesh(.025,.17,.025,postM,x+w/2-.015,.865,z+q*(l/2-.015),mc);mesh(.075,.025,.025,postM,x+w/2+.0225,.95,z+q*(l/2-.015),mc);});
+  mesh(.03,.03,l,mat(0x2a3345),hx,.95,z,mc);
   const e=.03;[-1,1].forEach(q=>{mesh(.025,.004,l+2*e,ty,x+q*(w/2+e),.002,z,cartG);mesh(w+2*e,.004,.025,ty,x,.002,z+q*(l/2+e),cartG);});
   // chốt chặn + cảm biến: phía trái (+robot)
   [-1,1].forEach(q=>mesh(.05,.05,.12,or,x-w/2-.07,.025,z+q*l/4,cartG));
   mesh(.05,.04,.05,dk,x-w/2-.07,.02,z,cartG);mesh(.03,.012,.03,led,x-w/2-.07,.046,z,cartG);
   for(let j=0;j<NG_N;j++){const pz=z+(j-(NG_N-1)/2)*PITCH*mm;   // 6 vị trí chờ tấm NG (khung đỏ)
     const gh=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(.65,.75,.032)),new THREE.LineBasicMaterial({color:0xe05252,transparent:true,opacity:.75}));
-    gh.position.set(x,.435+(j%2===0?.08:0),pz);bg.add(gh);if(j%2===0)mesh(.5,.08,.02,postM,x,.1,pz,bg);}
-  ngPlates=[];for(let j=0;j<NG_N;j++){const pp=wpMesh('N',mat(0xe05252,{roughness:.35,metalness:.35}),x,.435+(j%2===0?.08:0),z+(j-(NG_N-1)/2)*PITCH*mm,bg,0x5a1010,.6);pp.visible=false;ngPlates.push(pp);}
-  const lb=label('NG 不良','Xe hàng NG · '+NG_N+' tấm',{s:.78});lb.position.set(x,.98,z);KEEP.add(lb);bl.add(lb);
+    gh.position.set(x,.435+(j%2===0?.08:0),pz);mb.add(gh);if(j%2===0)mesh(.5,.08,.02,postM,x,.1,pz,mb);}
+  ngPlates=[];for(let j=0;j<NG_N;j++){const pp=wpMesh('N',mat(0xe05252,{roughness:.35,metalness:.35}),x,.435+(j%2===0?.08:0),z+(j-(NG_N-1)/2)*PITCH*mm,mb,0x5a1010,.6);pp.visible=false;ngPlates.push(pp);}
+  const lb=label('NG 不良','Xe hàng NG · '+NG_N+' tấm',{s:.78});lb.position.set(x,.98,z);KEEP.add(lb);ml.add(lb);
   ngObjs=[].concat(bg.children.slice(_c[0]),cartG.children.slice(_c[1]),bl.children.slice(_c[2]));
 }
 
@@ -1186,6 +1186,63 @@ function setLidMode(v){lM.fl=v;['A','B'].forEach(t=>{const l=hbLid[t];l.um=0;l.c
 function lidPose(t){const d=hbDim(),q=hbLid[t];if(q.fl){q.fl.g.position.z=ZM(q.fl.y0+q.fl.T*q.cur);return;}q.sl.forEach((m,i)=>{const p=lidPath(d,(i+.5)*LIDL/LIDN+LIDT*q.cur);m.position.x=YM(p[0]);m.position.y=p[1];m.rotation.z=p[2];});}
 function manPose(t){doorPose(hbMan[t]);}
 function doorPose(m){m.leaves.forEach(l=>{if(l.sl)l.g.position.z=ZM(l.y0+l.T*m.cur);else l.g.rotation.y=l.dir*Math.PI/2*m.cur;});}
+// ---------- CÔNG NHÂN ĐẨY XE: bắt đầu với cell trống, đẩy vào lần lượt 5 xe, sau đó thay từng xe khi hết tấm / đầy ----------
+const LOGK=['Ain','Bin','Aout','Bout','NG'],LOGN={Ain:'xe cấp liệu A',Bin:'xe cấp liệu B',Aout:'xe thu liệu A',Bout:'xe thu liệu B',NG:'xe hàng NG'};
+const LOG={on:false,run:false,t0:0,msg:'',mv:{},off:{},ready:{},jobs:[],q:[],hold:null,w:null,zone:null,ph:0,arm:0};
+// nhóm di chuyển được của 1 xe; nested: thêm nhóm ngoài để chức năng dời vị trí xe NG không đụng vào chuyển động đẩy xe
+function cartGrp(par,nested){const g=new THREE.Group();if(nested){const o=new THREE.Group();o.add(g);par.add(o);}else par.add(g);return g;}
+// hình học 1 lối xe: tâm xe, chiều kéo ra (s = -1 trái, +1 phải), quãng kéo ra D, tay đẩy, chỗ đứng mở cửa
+function lane(k){const d=hbDim(),ng=k==='NG',i=LOGK.indexOf(k),s=ng?1:-1,cx=ng?YM(NG_CX):YM(bx()),cz=ZM(ng?NG_CY:d.cs[i]),end=ng?YM(NGDX+NGDW):YM(d.xo-4-manW(d));
+  return {s,cx,cz,D:(end+s*.8-(cx-s*.375))*s,hx:ng?.435:.36,sx:end+s*.3,wz:cz+(ng?.05:0),sz:cz+.12,by:cz+(ng?NG_L:d.L)*mm/2+.4};}
+const holdX=(L,off)=>L.cx+L.s*(off+L.hx+.52);
+const logDoor=k=>k==='NG'?hbNG:k.endsWith('in')?hbMan[k[0]]:hbOut[k[0]];
+function logSetDoor(k,v){if(dM.sl&&k!=='NG'){const o=slDoor[k.endsWith('in')?'F':'O'];if((o.tar>.5)!==!!v)o.tar=v;}else{const o=logDoor(k);o.t=0;o.tar=v;}}
+function logPose(k,off,vis){const s=k==='NG'?1:-1;LOG.off[k]=off;(LOG.mv[k]||[]).forEach(g=>{g.position.x=s*off;g.visible=vis;});}
+function logFill(k){const t=k[0];if(k==='NG'){sim.ngc=0;ngPlates.forEach(p=>p.visible=false);}else if(k.endsWith('in')){sim.pick[t]=0;B[k].plates.forEach(p=>p.visible=true);}else{sim.put[t]=0;B[k].plates.forEach(p=>p.visible=false);}}
+const logNeed=k=>{const t=k[0];return k==='NG'?sim.ngc>=NG_N&&!hbNG.busy:k.endsWith('in')?sim.pick[t]>=N&&hbLid[t].cur<.01&&hbLid[t].tar<.5:sim.put[t]>=N&&!hbOut[t].busy;};
+// tấm sắp lấy khỏi máy đo sẽ vào xe nào (cùng quy tắc với taskInspUnload)
+function nextOut(){return APPL.ng>0&&(sim.mc+1)%APPL.ng===0?'NG':sim.insp.type+'out';}
+function logConfirm(k,v){if(k==='NG')return;CF[k]=v;btnPaint();}
+function buildWorker(){const W=new THREE.Group(),sk=HM(0xe8c39e,{roughness:.8,metalness:0}),ve=HM(0xff7a1a,{roughness:.8,metalness:0}),pt=HM(0x27436b,{roughness:.85,metalness:0}),sh=HM(0x1b1f27,{roughness:.8,metalness:0}),he=HM(0xf7c600,{roughness:.45,metalness:.05}),st=HM(0xf4f6f8,{roughness:.6,metalness:0});
+  const ad=(g,geo,m,x,y,z)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=true;g.add(o);return o;},cy=(a,b,h)=>new THREE.CylinderGeometry(a,b,h,14);
+  ad(W,new THREE.BoxGeometry(.2,.54,.36),ve,0,1.13,0);[1.02,1.2].forEach(y=>ad(W,new THREE.BoxGeometry(.206,.035,.366),st,0,y,0));ad(W,cy(.05,.055,.09),sk,0,1.43,0);
+  ad(W,new THREE.SphereGeometry(.105,18,14),sk,0,1.56,0);ad(W,new THREE.SphereGeometry(.122,20,10,0,Math.PI*2,0,Math.PI/2),he,0,1.585,0);ad(W,cy(.14,.14,.012),he,.02,1.588,0);
+  const limb=(y,z)=>{const g=new THREE.Group();g.position.set(0,y,z);W.add(g);return g;};
+  W.legs=[-1,1].map(k=>{const g=limb(.88,k*.09);ad(g,cy(.075,.055,.82),pt,0,-.41,0);ad(g,new THREE.BoxGeometry(.24,.08,.1),sh,.04,-.84,0);return g;});
+  W.arms=[-1,1].map(k=>{const g=limb(1.36,k*.215);g.rotation.order='YZX';ad(g,cy(.05,.042,.58),ve,0,-.27,0);ad(g,new THREE.SphereGeometry(.045,12,10),sk,0,-.6,0);return g;});
+  const l=label('作業員','Công nhân',{s:.42,w:360});l.position.set(0,1.95,0);KEEP.add(l);W.add(l);W.visible=false;scene.add(W);return W;}
+function logZone(){if(!LOG.zone){LOG.zone=new THREE.Group();scene.add(LOG.zone);}const z=LOG.zone;clearG(z);const d=hbDim(),m=new THREE.MeshBasicMaterial({color:0xe0a800,toneMapped:false}),bar=(x0,x1,z0,z1)=>mesh(x1-x0,.002,z1-z0,m,(x0+x1)/2,.002,(z0+z1)/2,z).castShadow=false;
+  [[lane('Ain'),ZM(d.cs[0]-d.L/2-30),ZM(d.cs[3]+d.L/2+30)],[lane('NG'),ZM(NG_CY-NG_L/2-30),ZM(NG_CY+NG_L/2+30)]].forEach(([L,z0,z1])=>{const c=L.cx+L.s*L.D,a=c-.41,b=c+.41;bar(a,b,z0-.02,z0+.02);bar(a,b,z1-.02,z1+.02);bar(a-.02,a+.02,z0,z1);bar(b-.02,b+.02,z0,z1);
+    const l=label('換車區','Khu đổi xe',{s:.6});l.position.set(c,.12,z1+.2);KEEP.add(l);z.add(l);});}
+function logReset(){LOG.on=false;LOG.run=false;LOG.t0=0;LOG.jobs=[];LOG.q=[];LOG.hold=null;LOG.msg='';logZone();if(!LOG.w)LOG.w=buildWorker();LOG.w.visible=false;LOGK.forEach(k=>{LOG.ready[k]=true;logPose(k,0,true);logConfirm(k,true);});if(sim.on)logBegin();}
+function logBegin(){LOG.on=true;LOG.run=false;LOG.w.visible=true;const L=lane('Ain');LOG.w.position.set(L.sx-.9,0,L.cz-.9);LOG.w.rotation.y=0;LOG.jobs=[];LOG.q=[];LOGK.forEach(k=>{LOG.ready[k]=false;logPose(k,0,false);logConfirm(k,false);LOG.jobs.push([k,true]);});}
+// các bước cho 1 xe: first = xe đầu tiên (chưa có xe cũ để kéo ra)
+function logJob(k,first){const L=lane(k),n=LOGN[k],q=LOG.q,go=(x,z,m)=>q.push({go:[x,z],m}),fw=-L.s;
+  const s0=Math.sign(LOG.w.position.x)||-1;if(s0!==L.s){go(s0*2.35,2.95,'Đi vòng phía trước tới '+n);go(L.s*2.35,2.95);}
+  go(L.sx,L.sz,'Đi tới cửa '+n);q.push({door:k,v:1,face:fw,m:'Mở cửa '+n});
+  if(first)q.push({fn:()=>{logFill(k);logPose(k,L.D,true);}});
+  if(first){go(L.sx+L.s*.12,L.by,'Ra khu đổi xe lấy '+n);go(holdX(L,L.D),L.by);go(holdX(L,L.D),L.wz);}
+  else{go(holdX(L,0),L.wz,'Vào nắm tay đẩy '+n);q.push({fn:()=>logConfirm(k,false)});q.push({cart:k,to:L.D,face:fw,m:'Kéo '+n+(k.endsWith('in')?' đã hết tấm ra':' đã đầy ra')});
+    q.push({wait:.5,face:fw,m:'Đổi '+n});q.push({fn:()=>logPose(k,L.D,false)});q.push({wait:.7,face:fw});q.push({fn:()=>{logFill(k);logPose(k,L.D,true);}});q.push({wait:.3,face:fw});}
+  q.push({cart:k,to:0,face:fw,m:'Đẩy '+n+(k.endsWith('in')?' đầy tấm vào':' rỗng vào')});q.push({wait:.3,face:fw,fn:()=>logConfirm(k,true)});
+  go(L.sx,L.sz,'Lùi ra, đóng cửa '+n);q.push({door:k,v:0,face:fw,m:'Đóng cửa '+n});q.push({fn:()=>{LOG.ready[k]=true;if(!LOG.run&&LOGK.every(x=>LOG.ready[x])){LOG.run=true;LOG.t0=sim.clock;}}});}
+function logUpd(dt){if(!LOG.on)logBegin();const W=LOG.w,p=W.position,turn=a=>{let d=(a-W.rotation.y)%(2*Math.PI);if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;W.rotation.y+=d*Math.min(1,dt*9);};
+  if(LOG.run)LOGK.forEach(k=>{if(LOG.ready[k]&&logNeed(k)){LOG.ready[k]=false;LOG.jobs.push([k,false]);}});
+  if(LOG.hold)logSetDoor(LOG.hold,1);   // xe đang ở giữa cửa thì cửa luôn được giữ mở
+  if(!LOG.q.length&&LOG.jobs.length)logJob(...LOG.jobs.shift());
+  let left=dt,mv=0,push=false,reach=false;
+  for(let g=0;left>1e-6&&LOG.q.length&&g<12;g++){const s=LOG.q[0];if(s.m)LOG.msg=s.m;
+    if(s.go){const dx=s.go[0]-p.x,dz=s.go[1]-p.z,r=Math.hypot(dx,dz),st=Math.min(r,left*1.5);if(r>1e-4){p.x+=dx/r*st;p.z+=dz/r*st;mv+=st;turn(Math.atan2(-dz,dx));}left-=st/1.5;if(r-st>1e-4)break;}
+    else if(s.cart){const L=lane(s.cart),o=LOG.off[s.cart],d=s.to-o,st=Math.min(Math.abs(d),left*1.1),n=o+Math.sign(d)*st;logPose(s.cart,n,true);p.x=holdX(L,n);p.z=L.wz;mv+=Math.sign(d)*-1*st;push=true;left-=st/1.1;if(Math.abs(d)-st>1e-4)break;}
+    else if(s.door){logSetDoor(s.door,s.v);if(s.v)LOG.hold=s.door;else LOG.hold=null;reach=true;const c=logDoor(s.door).cur;if(s.v?c<.985:c>.01){s.t=(s.t||0)+left;if(LOG.run&&s.v&&c<.01&&s.t>.6)LOG.msg='Chờ robot xong ở '+LOGN[s.door]+' rồi mở cửa';left=0;break;}}
+    else if(s.wait){push=!s.fn;s.t=(s.t||0)+left;if(s.t<s.wait){left=0;break;}left=s.t-s.wait;s.fn&&s.fn();}
+    else s.fn();
+    LOG.q.shift();}
+  const cur=LOG.q[0];if(cur&&cur.face)turn(cur.face>0?0:Math.PI);if(cur&&cur.cart)push=true;
+  if(!LOG.q.length&&!LOG.jobs.length)LOG.msg=LOG.run?'Đứng chờ xe cần thay':LOG.msg;
+  LOG.ph+=mv*4.2;const am=Math.min(1,Math.abs(mv)/Math.max(1e-6,dt)/1.1),sw=Math.sin(LOG.ph)*.48*am,A=Math.min(1,dt*10);
+  W.legs[0].rotation.z=sw;W.legs[1].rotation.z=-sw;const ta=push?.9:reach?1.15:0;LOG.arm+=(ta-LOG.arm)*A;
+  W.arms.forEach((a,i)=>{const k=i?1:-1,f=reach&&!i?.15:1;a.rotation.z=LOG.arm*f+(push||reach?0:k*sw*.8);a.rotation.y=push?k*.27:0;});}
 // PHƯƠNG ÁN CỬA KÉO: 2 cánh trượt thấp 950 mm. Cánh trong che 2 xe cấp, cánh ngoài che 2 xe thu; mở cánh nào thì cánh đó trượt chồng lên cánh kia.
 const dM={sl:false},slAl=HM(0xd3d8df,{roughness:.38,metalness:.45}),slGl=HM(0xeaf7f5,{roughness:.02,metalness:0,envMapIntensity:1.6,transparent:true,opacity:.16,side:THREE.DoubleSide,depthWrite:false});
 // 2 xe cùng một cánh nên trạng thái A, B luôn đi cùng nhau; mở bên này thì bên kia tự đóng
@@ -1360,9 +1417,9 @@ const P=(x,y,z)=>new V(x,y,z),at=(b,j,y)=>new V(b.x,y,slotZ(b,j));
 const fresh=()=>({ngc:0,mc:0,ch:{A:{st:'empty',timer:0,open:0},B:{st:'empty',timer:0,open:0}},insp:{st:'empty',timer:0,type:null,res:false,side:0},qr:false,qrRes:null});
 const sim=Object.assign({on:false,speed:1,queue:[],seg:null,pos:home.clone(),o:{tilt:0,yaw:0,fz:-1},next:'B',pick:{A:0,B:0},put:{A:0,B:0},blow:false,scan:false,ph:0,msg:'Sẵn sàng',pr:null,clock:0,total:0},fresh());
 // Thông số quy trình: ô nhập chỉ là bản nháp, mô phỏng + tính sản lượng chỉ dùng giá trị đã bấm "Xác nhận thay đổi" (APPL)
-const APPL={wash:1500,wait:0,meas:180,dryS:12,ng:4},DRY_CYC=1.2;   // 1 lần sấy lên/xuống = 1,2 s trong mô phỏng
+const APPL={wash:5,wait:0,meas:2,dryS:2,ng:4},DRY_CYC=1.2;   // 1 lần sấy lên/xuống = 1,2 s trong mô phỏng
 const prm=()=>({wash:APPL.wash,wait:APPL.wait,meas:APPL.meas,dryS:APPL.dryS,dry:Math.max(1,Math.round(APPL.dryS/DRY_CYC))});
-function pDraft(){const cl=(v,a,b)=>Math.max(a,Math.min(b,v));return {wash:Math.max(.1,+$('pWash').value||1500),wait:cl(+$('pWait').value||0,0,120),meas:Math.max(.1,+$('pMeas').value||180),dryS:cl(+$('pDry').value||12,2,60),ng:cl(Math.round(+$('pNG').value||0),0,12)};}
+function pDraft(){const cl=(v,a,b)=>Math.max(a,Math.min(b,v));return {wash:Math.max(.1,+$('pWash').value||5),wait:cl(+$('pWait').value||0,0,120),meas:Math.max(.1,+$('pMeas').value||2),dryS:cl(+$('pDry').value||2,2,60),ng:cl(Math.round(+$('pNG').value||0),0,12)};}
 function pDirty(){const d=pDraft();return Object.keys(APPL).some(k=>d[k]!==APPL[k]);}
 function pRefresh(){const d=pDraft(),dirty=pDirty(),st=$('pSt');
   $('pOk').disabled=!dirty;$('pUndo').disabled=!dirty;
@@ -1375,7 +1432,7 @@ function pApply(){if(!pDirty())return;Object.assign(APPL,pDraft());
 function pUndo(){$('pWash').value=APPL.wash;$('pWait').value=APPL.wait;$('pMeas').value=APPL.meas;$('pDry').value=APPL.dryS;$('pNG').value=APPL.ng;pRefresh();}
 function resetPlates(){['A','B'].forEach(t=>{B[t+'in']&&B[t+'in'].plates.forEach(p=>p.visible=true);B[t+'out']&&B[t+'out'].plates.forEach(p=>p.visible=false);sim.pick[t]=0;sim.put[t]=0;washPlate[t].visible=false;doors[t].tar=0;});
   Object.assign(sim,fresh());carry.visible=false;inspPlate.visible=false;sim.scan=false;sim.blow=false;sim.next='B';ngPlates.forEach(q=>q.visible=false);}
-function resetSim(){['A','B'].forEach(t=>{hbLid[t].tar=0;hbLid[t].um=0;hbLid[t].cur=0;hbMan[t].t=0;hbOut[t].t=0;hbOut[t].busy=false;lidPose(t);});hbNG.t=0;hbNG.busy=false;sim.wet=false;sim.clock=0;sim.total=0;sim.queue=[];sim.seg=null;sim.pos.copy(home);sim.o={tilt:0,yaw:0,fz:-1};sim.msg='Sẵn sàng';['A','B'].forEach(t=>{doors[t].cur=0;});resetPlates();}
+function resetSim(){['A','B'].forEach(t=>{hbLid[t].tar=0;hbLid[t].um=0;hbLid[t].cur=0;hbMan[t].t=0;hbOut[t].t=0;hbOut[t].busy=false;lidPose(t);});hbNG.t=0;hbNG.busy=false;[hbMan.A,hbMan.B,hbOut.A,hbOut.B,hbNG].forEach(o=>{o.tar=0;o.cur=0;doorPose(o);});sim.wet=false;sim.clock=0;sim.total=0;sim.queue=[];sim.seg=null;sim.pos.copy(home);sim.o={tilt:0,yaw:0,fz:-1};sim.msg='Sẵn sàng';['A','B'].forEach(t=>{doors[t].cur=0;});resetPlates();logReset();}
 
 // --- các bước con ---
 function placeInsp(t){const k=sim.queue,f0=sim.pos.clone();
@@ -1403,8 +1460,7 @@ function taskInspFlip(){const k=sim.queue,t=sim.insp.type,FL={tilt:-1,yaw:Math.P
   k.push({p:P(IC.x,I_UP,I_IN),d:.9,sm:1,m:'Robot nâng tool lên, ra khỏi máy đo – bắt đầu đo mặt dưới',fn:()=>{const I=sim.insp;I.st='meas';I.timer=0;I.side=2;sim.scan=true;}});}
 function deliver(t){sim.insp.res=true;placeInsp(t);}
 function taskInspUnload(){const k=sim.queue,t=sim.insp.type,nEv=APPL.ng;sim.mc++;
-  const ng=nEv>0&&sim.mc%nEv===0&&sim.ngc<NG_N,o=B[t+'out'],jo=ORD(N,0)[sim.put[t]]??0,jn=ORD(NG_N,0)[sim.ngc]??0,dyo=(o.dy||[])[jo]||0,dyn=jn%2===0?.08:0;
-  const fin=()=>{if(sim.put.A+sim.put.B+sim.ngc>=2*N)k.push({p:home.clone(),d:1.5,w:.5,m:'Hoàn tất – người mở cửa tay, nạp xe cấp và lấy xe thu'+(sim.ngc?', xe NG':''),fn:()=>{const ngN=sim.ngc;resetPlates();['A','B'].forEach(t=>[hbMan[t],hbOut[t]].forEach(q=>{q.tar=1;q.t=4;}));if(ngN){hbNG.tar=1;hbNG.t=4;}},gate:()=>hbNG.tar<.5&&hbNG.cur<.01&&['A','B'].every(t=>[hbMan[t],hbOut[t]].every(q=>q.tar<.5&&q.cur<.01)),gm:'Chờ người đổi xe xong và đóng cửa tay'});};
+  const ng=nEv>0&&sim.mc%nEv===0,o=B[t+'out'],jo=ORD(N,0)[sim.put[t]]??0,jn=ORD(NG_N,0)[sim.ngc]??0,dyo=(o.dy||[])[jo]||0,dyn=jn%2===0?.08:0;
   k.push({p:P(IC.x,I_UP,I_IN),d:1.9,o:FLATI,m:'Đo xong ('+(ng?'NG':'OK')+') – robot tới máy đo gắp tấm '+t});
   k.push({p:P(IC.x,INSP_Y+.06,I_IN),d:.9});
   k.push({p:P(IC.x,INSP_Y,I_IN),d:.4,fn:()=>{inspPlate.visible=false;carry.material.color.setHex(COL[t]);carry.visible=true;sim.insp.st='empty';}});
@@ -1414,11 +1470,11 @@ function taskInspUnload(){const k=sim.queue,t=sim.insp.type,nEv=APPL.ng;sim.mc++
     k.push({p:P(nx,HS,nz),d:1.6,m:'Tấm '+t+' NG → đưa sang xe NG'});
     k.push({p:P(nx,.835+dyn,nz),d:.9,m:'Hạ tấm '+t+' vào vị trí '+(jn+1)+'/'+NG_N+' xe NG'});
     k.push({p:P(nx,.835+dyn,nz),d:.01,w:.3,fn:()=>{carry.visible=false;const q=ngPlates[jn];q.material.color.setHex(COL[t]);q.visible=true;sim.ngc++;sim.total++;}});
-    k.push({p:P(nx,HS,nz),d:.6,fn:()=>{hbNG.busy=false;fin();}});}
+    k.push({p:P(nx,HS,nz),d:.6,fn:()=>{hbNG.busy=false;}});}
   else{k.push({p:at(o,jo,HT),d:2.1,m:'Tấm '+t+' OK → đưa đến xe rổ thu liệu'});
     k.push({p:at(o,jo,.835+dyo),d:1.2});
     k.push({p:at(o,jo,.835+dyo),d:.01,w:.3,fn:()=>{carry.visible=false;o.plates[jo].visible=true;sim.put[t]++;sim.total++;}});
-    k.push({p:at(o,jo,HS),d:.6,fn:()=>{hbOut[t].busy=false;fin();}});}}
+    k.push({p:at(o,jo,HS),d:.6,fn:()=>{hbOut[t].busy=false;}});}}
 function taskLoad(t,planned,fp){const k=sim.queue,i=B[t+'in'],jp=ORD(N,1)[sim.pick[t]]??0,x=WX[t],pre=(fp===undefined?sim.pick[t]<PREN():fp),dyp=(i.dy||[])[jp]||0,at=(b,j,y)=>new V(b.x,y<1.2?y+dyp:y,slotZ(b,j));
   k.push({p:at(i,jp,1.3),d:.9,o:UP,m:'Robot đến hộp cấp liệu '+t+' – mở cửa tự động',st:()=>{hbLid[t].tar=1;},gate:()=>hbLid[t].cur>.98,gm:'Chờ cửa tự động khoang '+t+' mở hết (cửa tay phải đang đóng)'});
   k.push({p:at(i,jp,.93),d:.5,m:'Hạ tool tới vị trí quét: máy quét nằm trên mã vạch ở mép trên tấm '+t});
@@ -1441,20 +1497,20 @@ function taskUnloadWash(t,planned){const k=sim.queue,pr=sim.pr,x=WX[t],hi=P(DRY.
   k.push({p:P(x,2.12,Z_CLR+.05),d:1.5,o:UP,ow:[.65,1],m:'Xoay tấm treo thẳng đứng, nâng lên – đóng cửa '+t,fn:()=>{doors[t].tar=0;},gate:()=>doors[t].cur<.02,gm:'Chờ cửa '+t+' đóng hẳn rồi mới đưa tấm sang máy sấy'});
   k.push({p:hi,d:2.6,o:DRYO,m:'Nâng tấm '+t+' lên cao, đưa sang máy sấy'});
   k.push({p:P(DRY.x,.8,DRY.z),d:.9,m:'Hạ tấm vào khe vòi thổi chữ U',st:()=>{sim.blow=true;}});
-  for(let n=1;n<=pr.dry;n++){const m='Sấy tấm '+t+': lên/xuống '+n+'/'+pr.dry;k.push({p:P(DRY.x,1.55,DRY.z),d:.6,m});k.push({p:P(DRY.x,.8,DRY.z),d:.6,m});}
+  for(let n=1;n<=pr.dry;n++){const m='Sấy tấm '+t+': lên/xuống '+n+'/'+pr.dry,hd=pr.dryS/pr.dry/2;k.push({p:P(DRY.x,1.55,DRY.z),d:hd,m});k.push({p:P(DRY.x,.8,DRY.z),d:hd,m});}
   k.push({p:hi.clone(),d:.9,m:'Thổi xong – nhấc tấm ra khỏi máy sấy',fn:()=>{sim.blow=false;sim.wet=false;deliver(t,planned);}});}
 // --- điều phối: robot rảnh thì chọn việc ưu tiên ---
 function plan(){
   const pr=sim.pr,I=sim.insp,k=sim.queue;
-  if(I.st==='done'){if(I.side===1)taskInspFlip();else taskInspUnload();return;}
+  if(I.st==='done'&&(I.side===1||LOG.ready[nextOut()])){if(I.side===1)taskInspFlip();else taskInspUnload();return;}   // xe nhận tấm đang được thay thì robot làm việc khác trước
   const free=()=>I.st==='empty'&&!I.res;
   const rd=['A','B'].filter(t=>{const c=sim.ch[t];return c.st==='done'&&c.open>=pr.wait&&free();});
   if(rd.length){rd.sort((a,b)=>sim.ch[b].open-sim.ch[a].open);I.res=true;taskUnloadWash(rd[0],'insp');return;}
-  for(const t of(sim.next==='A'?['A','B']:['B','A'])){if(sim.pick[t]>=N)continue;
+  for(const t of(sim.next==='A'?['A','B']:['B','A'])){if(!LOG.ready[t+'in']||sim.pick[t]>=N)continue;
     if(sim.pick[t]<PREN()){if(!free())continue;I.res=true;sim.next=t==='A'?'B':'A';taskLoad(t,'insp');return;}
     if(sim.ch[t].st==='empty'){sim.ch[t].st='loading';sim.next=t==='A'?'B':'A';taskLoad(t,null);return;}}
   const near=sim.pos.clone().sub(home).length()<.05;
-  k.push({p:home.clone(),d:near?.01:1.2,o:UP,w:.25,m:'Robot chờ – các máy đang chạy'});
+  k.push({p:home.clone(),d:near?.01:1.2,o:UP,w:.25,m:I.st==='done'?'Robot chờ công nhân thay xe':'Robot chờ – các máy đang chạy'});
 }
 function advance(dt){const pr=sim.pr;
   ['A','B'].forEach(t=>{const c=sim.ch[t];
@@ -1471,7 +1527,7 @@ function detour(s,f){if(s.bz||s.d<.3)return;const t=s.p,ax=base.x,az=base.z,dx=t
   const R=carry.visible?1.05:.85,vy=Math.max(f.y,t.y,carry.visible?HS:1.7),V0=new V(ax+bx/bl*R,vy,az+bz/bl*R),Q=V0.clone().multiplyScalar(8).sub(f).sub(t).multiplyScalar(1/6);
   s.bz=[Q,Q.clone()];s.sm=1;s.d*=1.25;}
 function tick(dt){
-  if(!sim.on)return;if(SAF.stop){if(!SAF.held){SAF.held=true;SAF.m=sim.msg;}sim.msg='⚠ Dừng an toàn: phát hiện người ở khu cấp liệu';return;}if(SAF.held){SAF.held=false;sim.msg=SAF.m;}dt*=sim.speed;sim.clock+=dt;sim.pr=prm();advance(dt);
+  if(!sim.on)return;if(SAF.stop){if(!SAF.held){SAF.held=true;SAF.m=sim.msg;}sim.msg='⚠ Dừng an toàn: phát hiện người ở khu cấp liệu';return;}if(SAF.held){SAF.held=false;sim.msg=SAF.m;}dt*=sim.speed;sim.clock+=dt;sim.pr=prm();logUpd(dt);if(!LOG.run){sim.msg='Chờ công nhân đẩy đủ 5 xe vào vị trí';return;}advance(dt);
   if(!sim.seg){if(!sim.queue.length)plan();
     const s=sim.queue.shift();detour(s,sim.pos);sim.seg={s,from:sim.pos.clone(),fo:{tilt:sim.o.tilt,yaw:sim.o.yaw,fz:sim.o.fz},t:0,w:0,arr:false};s.st&&s.st();if(s.m)sim.msg=s.m;}
   const g=sim.seg,s=g.s;
@@ -1484,11 +1540,11 @@ function tick(dt){
 }
 function hudText(){const pr=sim.pr||prm(),f=t=>{const c=sim.ch[t];return c.st==='wash'?'rửa còn '+Math.max(0,Math.ceil(pr.wash-c.timer))+'s':c.st==='done'?(c.open<pr.wait?'xong, chờ '+Math.ceil(pr.wait-c.open)+'s':'xong, chờ robot'):c.st==='loading'?'đang nạp':'trống';},I=sim.insp,
   it=I.st==='meas'?'đo '+I.type+(I.side===2?' mặt dưới':' mặt trên')+' còn '+Math.max(0,Math.ceil(pr.meas-I.timer))+'s':I.st==='done'?'đo xong, chờ robot':'trống';
-  return 'Robot: '+sim.msg+'\nMáy rửa A: '+f('A')+' · B: '+f('B')+' | Máy đo: '+it+' | Xe NG: '+sim.ngc+'/'+NG_N+'\nHộp cấp liệu '+['A','B'].map(t=>t+': cửa robot '+(hbLid[t].cur>.02?'mở':'đóng')+', cửa tay '+(hbMan[t].cur>.02?'mở':'đóng')).join(' · ')+'\nCửa tay thu liệu '+['A','B'].map(t=>t+': '+(hbOut[t].cur>.02?'mở':'đóng')).join(' · ')+' | Cửa tay xe NG: '+(hbNG.cur>.02?'mở':'đóng');}
+  return 'Công nhân: '+(LOG.on?LOG.msg:'chờ bắt đầu')+'\nRobot: '+sim.msg+'\nMáy rửa A: '+f('A')+' · B: '+f('B')+' | Máy đo: '+it+' | Xe NG: '+sim.ngc+'/'+NG_N+'\nHộp cấp liệu '+['A','B'].map(t=>t+': cửa robot '+(hbLid[t].cur>.02?'mở':'đóng')+', cửa tay '+(hbMan[t].cur>.02?'mở':'đóng')).join(' · ')+'\nCửa tay thu liệu '+['A','B'].map(t=>t+': '+(hbOut[t].cur>.02?'mở':'đóng')).join(' · ')+' | Cửa tay xe NG: '+(hbNG.cur>.02?'mở':'đóng');}
 
 function ioRows(){const pr=sim.pr||prm(),I=sim.insp,p=sim.pos,R=[];
   const inW=t=>p.z<Z_OUT-.04&&Math.abs(p.x-WX[t])<.3,inI=p.z>I_OUT+.05&&Math.abs(p.x-IC.x)<.5&&p.y<1.45;
-  ['A','B'].forEach(t=>{R.push(['Rổ '+t+' nạp','Xe rổ vào đúng vị trí (chốt + cảm biến)','Cảm biến → PLC',true]);R.push(['Rổ '+t+' nạp','Còn tấm trong rổ (cảm biến khe)','Cảm biến → PLC',sim.pick[t]<N]);R.push(['Hộp cấp liệu '+t,'Cửa tay phía người đã đóng + khóa','Hộp → PLC',hbMan[t].cur<.01]);R.push(['Rổ '+t+' thu','Cửa tay phía người đã đóng → cho phép robot đặt tấm','Cảm biến → PLC',hbOut[t].cur<.01]);R.push(['Hộp cấp liệu '+t,'Yêu cầu mở cửa tự động (robot đến)','Robot → Hộp',hbLid[t].tar>.5]);R.push(['Hộp cấp liệu '+t,'Cửa tự động mở hết hành trình → cho phép gắp','Hộp → Robot',hbLid[t].cur>.98]);});
+  ['A','B'].forEach(t=>{R.push(['Rổ '+t+' nạp','Xe rổ vào đúng vị trí (chốt + cảm biến)','Cảm biến → PLC',!!LOG.ready[t+'in']]);R.push(['Rổ '+t+' nạp','Còn tấm trong rổ (cảm biến khe)','Cảm biến → PLC',sim.pick[t]<N]);R.push(['Hộp cấp liệu '+t,'Cửa tay phía người đã đóng + khóa','Hộp → PLC',hbMan[t].cur<.01]);R.push(['Rổ '+t+' thu','Cửa tay phía người đã đóng → cho phép robot đặt tấm','Cảm biến → PLC',hbOut[t].cur<.01]);R.push(['Hộp cấp liệu '+t,'Yêu cầu mở cửa tự động (robot đến)','Robot → Hộp',hbLid[t].tar>.5]);R.push(['Hộp cấp liệu '+t,'Cửa tự động mở hết hành trình → cho phép gắp','Hộp → Robot',hbLid[t].cur>.98]);});
   R.push(['Xe hàng NG','Cửa tay phía người đã đóng → cho phép robot đặt tấm','Cảm biến → PLC',hbNG.cur<.01]);
   R.push(['Đầu đọc QR','Robot yêu cầu đọc (trigger)','Robot → QR',sim.qr]);
   R.push(['Đầu đọc QR','Kết quả: ĐÃ RỬA → bỏ qua rửa + sấy','QR → PLC',sim.qrRes==='washed']);
@@ -1521,7 +1577,7 @@ function estimate(){const pr=prm(),sv={pr:sim.pr,ty:sim.insp.type,r:sim.insp.res
   const tL=sumQ(()=>taskLoad('A',null,false)),tLp=sumQ(()=>taskLoad('A','insp',true)),tU=sumQ(()=>taskUnloadWash('A','insp')),tI=sumQ(()=>taskInspUnload()),tP=sumQ(()=>placeInsp('A')),tF=sumQ(()=>taskInspFlip());
   sim.pr=sv.pr;sim.insp.type=sv.ty;sim.insp.res=sv.r;
   // tP (đặt lên máy đo) được thêm vào hàng đợi lúc chạy (deliver) nên sumQ(taskUnloadWash) không chứa nó → cộng riêng; gC: chờ cửa máy rửa đóng
-  const f=PREN()/N,gC=1.2,Rreg=tL+tU+tP+tI+tF+gC,Rpre=tLp+tI+tF,R=Rreg*(1-f)+Rpre*f,tDry=pr.dry*1.2+1.5,Cw=pr.wash+pr.wait+tL+6,Wt=(1-f)*Cw/2,
+  const f=PREN()/N,gC=1.2,Rreg=tL+tU+tP+tI+tF+gC,Rpre=tLp+tI+tF,R=Rreg*(1-f)+Rpre*f,tDry=pr.dryS+1.5,Cw=pr.wash+pr.wait+tL+6,Wt=(1-f)*Cw/2,
     // robot chỉ có 1 tay gắp và chỉ lấy tấm khỏi máy rửa khi máy đo trống → máy đo đứng chờ trọn chuỗi: lấy tấm đã đo ra xe thu + lấy tấm ở máy rửa + sấy + đặt vào
     X=(1-f)*(tU+gC+tP)+f*tLp,Cx=tI+X,Ci=2*pr.meas+tF+Cx;
   const st=[['Robot (gắp, nạp, sấy, đo, thu)',R],['Máy rửa (÷ 2 khoang A/B)',Wt],['Máy đo 3D',Ci]],mx=st.reduce((a,b)=>b[1]>a[1]?b:a);
@@ -1529,11 +1585,11 @@ function estimate(){const pr=prm(),sv={pr:sim.pr,ty:sim.insp.type,r:sim.insp.res
   return {R,Rreg,Rpre,tDry,Cw,Wt,Ci,Cx,tF,takt:mx[1],bn:mx[0],st,lead,lot:lead+(2*N-1)*mx[1],f,pr};}
 function fmt(x,d){return (+x).toLocaleString('vi-VN',{minimumFractionDigits:d||0,maximumFractionDigits:d||0});}
 function calcProd(){const E=estimate(),oee=Math.max(.1,Math.min(1,(+$('oee').value||85)/100)),h=+$('shH').value||8,n=+$('shN').value||1,
-  perH=3600/E.takt*oee,perS=perH*h,perD=perS*n,meas=sim.total>=2&&sim.clock>0?3600*sim.total/sim.clock:null,mt=sim.total>=2?sim.clock/sim.total:null;
+  perH=3600/E.takt*oee,perS=perH*h,perD=perS*n,ck=Math.max(.001,sim.clock-LOG.t0),meas=sim.total>=2?3600*sim.total/ck:null,mt=sim.total>=2?ck/sim.total:null;
   $('k1').textContent=fmt(perH,1)+' tấm/giờ';$('k1s').textContent='Cận trên lý thuyết · OEE '+fmt(oee*100)+'% · '+fmt(perS)+' tấm/ca';
   $('k2').textContent=fmt(E.takt,1)+' s/tấm';$('k2s').textContent='Chu kỳ (takt) · nút cổ chai: '+E.bn.split(' (')[0];
   $('k4').textContent='4 rổ × '+N+' tấm';$('k4s').textContent='Khung 2.400 × 4.200 mm · '+2*N+' tấm nạp/lô';
-  $('k5').textContent=meas?fmt(meas,1)+' tấm/giờ':'đang đo…';$('k5s').textContent='Đo từ mô phỏng · đã xong '+sim.total+' tấm / '+fmt(sim.clock/60,1)+' phút (chưa tính OEE)';
+  $('k5').textContent=meas?fmt(meas,1)+' tấm/giờ':'đang đo…';$('k5s').textContent='Đo từ mô phỏng · đã xong '+sim.total+' tấm / '+fmt(ck/60,1)+' phút (chưa tính OEE)';
   const mx=Math.max(...E.st.map(x=>x[1]));
   $('prodOut').innerHTML=[['Sản lượng/giờ',fmt(perH,1)+' tấm','Cận trên lý thuyết × OEE '+fmt(oee*100)+'%',1],['Sản lượng/ca',fmt(perS)+' tấm',h+' giờ/ca',0],['Sản lượng/ngày',fmt(perD)+' tấm',n+' ca/ngày',0],['Chu kỳ (takt)',fmt(E.takt,1)+' s/tấm','= max(robot, máy rửa ÷ 2, máy đo)',0],['Thời gian hết 1 lô',fmt(E.lot/60,1)+' phút',2*N+' tấm (A+B) · gồm thời gian tấm đầu chạy hết dây chuyền',0],['Đo từ mô phỏng',meas?fmt(meas,1)+' tấm/giờ':'…',mt?fmt(mt,1)+' s/tấm trung bình':'chạy mô phỏng để đo',0]].map(c=>'<div class="card'+(c[3]?' hot':'')+'"><small>'+c[0]+'</small><div class="v">'+c[1]+'</div><small>'+c[2]+'</small></div>').join('');
   const cards=[['Robot ABB','Bận '+fmt(E.R,1)+' s/tấm','Tấm chưa rửa '+fmt(E.Rreg,1)+' s · đã rửa (QR) '+fmt(E.Rpre,1)+' s',E.R,E.R],['Máy rửa A+B',fmt(E.Wt,1)+' s/tấm','1 khoang: rửa '+E.pr.wash+' s + chờ '+E.pr.wait+' s + nạp/lấy ≈ '+fmt(E.Cw,0)+' s, chạy song song 2 khoang',E.Wt,E.Wt],['Máy sấy','Robot '+fmt(E.tDry,1)+' s/tấm',E.pr.dry+' lần lên/xuống (nằm trong thời gian robot)',E.tDry,0],['Máy đo 3D','Chiếm '+fmt(E.Ci,1)+' s/tấm','Đo 2 mặt 2 × '+E.pr.meas+' s + lật '+fmt(E.tF,1)+' s + đổi tấm '+fmt(E.Cx,1)+' s (lấy tấm đã đo ra → lấy tấm ở máy rửa, sấy → đặt vào)',E.Ci,E.Ci],['Lead time','1 tấm '+fmt(E.lead,0)+' s','Từ gắp ở rổ nạp tới đặt vào rổ thu (rửa + sấy + đo 2 mặt, chưa tính thời gian chờ máy đo)',E.lead,0]];
@@ -1819,6 +1875,9 @@ if(!reduce){$('tSim').click();}
 ["Đóng cửa cấp ", "Close feed door ", "關閉供料門 "],
 ["Cửa bản lề", "Hinged doors", "鉸鏈門"],
 ["Cửa nan gập xuống", "Roll-down shutter", "下捲式捲門"],
+["Công nhân", "Operator", "作業員"],
+["Khu đổi xe", "Cart exchange area", "換車區"],
+["Xe nào hết tấm hoặc đầy thì công nhân thay riêng xe đó, robot vẫn chạy với các xe còn lại.", "The operator replaces each cart on its own when it is empty or full, while the robot keeps working with the other carts.", "哪台車空了或滿了，作業員就單獨更換該車，機器人繼續使用其餘料車。"],
 ["Nắp trượt ngang", "Sideways sliding lids", "橫向滑蓋"],
 ["Mở nắp ", "Open lid ", "開啟上蓋 "],
 ["Đóng nắp ", "Close lid ", "關閉上蓋 "],
@@ -2014,7 +2073,7 @@ function qAdapt(dt){if(Q.busy||TYP){Q.acc=0;Q.n=0;return;}Q.acc+=dt;Q.n++;if(Q.a
   {const h=hudText();if(hudEl.textContent!==h)hudEl.textContent=h;}
   {const q=Math.floor(clock.elapsedTime*4);if(q!==ioT){ioT=q;ioUpdate();{const ck=[N,$('oee').value,$('shH').value,$('shN').value,JSON.stringify(APPL),sim.total,Math.floor(sim.clock/6),RB.x,RB.y,DR.X,DR.Y,NG_CX,NG_CY,WSH,WSY,coverOn].join('|');if(ck!==CPK){CPK=ck;calcProd();}}
    const c=Math.floor(sim.clock);$('clk').textContent=String(Math.floor(c/60)).padStart(2,'0')+':'+String(c%60).padStart(2,'0');
-   const dn=sim.put.A+sim.put.B;$('progI').style.width=Math.min(100,100*dn/(2*N))+'%';$('progT').textContent=dn+'/'+2*N+' tấm';}}
+   const dn=sim.put.A+sim.put.B;$('progI').style.width=Math.min(100,100*dn/(2*N))+'%';$('progT').textContent=sim.total+' tấm';}}
   controls.update();BAT.sync();renderer.render(scene,camera);lblUpdate();})();
 })();
 </script>
