@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjIwLjUgMTMuNSA4OCA4OCI+PHJlY3QgeD0iMjUiIHk9IjE4IiB3aWR0aD0iMTgiIGhlaWdodD0iMTciIHJ4PSI5LjAiIGZpbGw9IiMwMGIyZTMiLz48cmVjdCB4PSIyNSIgeT0iNDQiIHdpZHRoPSIxOCIgaGVpZ2h0PSI1NCIgcng9IjkuMCIgZmlsbD0iIzAwYjJlMyIvPjxyZWN0IHg9IjU2IiB5PSIxOCIgd2lkdGg9IjE3IiBoZWlnaHQ9IjM2IiByeD0iOC41IiBmaWxsPSIjMDBjNGIzIi8+PHJlY3QgeD0iNTYiIHk9IjYyIiB3aWR0aD0iMTciIGhlaWdodD0iMzYiIHJ4PSI4LjUiIGZpbGw9IiMwMGM0YjMiLz48cmVjdCB4PSI4NiIgeT0iMTgiIHdpZHRoPSIxOCIgaGVpZ2h0PSI1NCIgcng9IjkuMCIgZmlsbD0iIzAwYjJlMyIvPjxyZWN0IHg9Ijg2IiB5PSI4MSIgd2lkdGg9IjE4IiBoZWlnaHQ9IjE3IiByeD0iOS4wIiBmaWxsPSIjMDBiMmUzIi8+PC9zdmc+">
 <title>Layout 3D – Cell rửa, sấy, kiểm tra tấm thép</title>
 <meta name="claude:search" content="Mô hình 3D tương tác của một cell tự động hoá 2.400 x 4.200 mm: máy rửa, máy sấy, máy kiểm tra, robot 6 trục, bốn rổ cấp/thu liệu A và B. Xoay, phóng to, đổi số tấm mỗi rổ (5, 8, 10) và chạy mô phỏng gắp thả. Giao diện sáng/tối, kiểu CAD đơn giản.">
 <style>
@@ -83,8 +84,8 @@ input[type=number]{width:60px;padding:3px 5px;border:1px solid var(--line);borde
   <section class="panel" id="ctl">
     <div class="row" id="simbar">
       <button class="chip main" id="tSim" aria-pressed="false">▶ Mô phỏng gắp–thả</button>
-      <span class="seg" id="spdSeg"><button class="chip" data-sp="1" aria-pressed="true">1×</button><button class="chip" data-sp="2" aria-pressed="false">2×</button><button class="chip" data-sp="5" aria-pressed="false">5×</button><button class="chip" data-sp="10" aria-pressed="false">10×</button><button class="chip" data-sp="20" aria-pressed="false">20×</button></span>
-      <input id="spd" type="range" min="0.5" max="20" step="0.5" value="1" aria-label="Tốc độ mô phỏng">
+      <span class="seg" id="spdSeg"><button class="chip" data-sp="1" aria-pressed="false">1×</button><button class="chip" data-sp="2" aria-pressed="true">2×</button><button class="chip" data-sp="5" aria-pressed="false">5×</button><button class="chip" data-sp="10" aria-pressed="false">10×</button><button class="chip" data-sp="20" aria-pressed="false">20×</button></span>
+      <input id="spd" type="range" min="0.5" max="20" step="0.5" value="2" aria-label="Tốc độ mô phỏng">
       <span class="mono" id="clk">00:00</span>
       <span id="prog" title="Tiến độ lô hiện tại"><i id="progI"></i></span><span class="mono" id="progT" style="font-size:12px;color:var(--mut)"></span>
       <button class="chip" id="tReset" aria-pressed="false">⟲ Đặt lại</button>
@@ -2486,7 +2487,7 @@ const UP={tilt:0,yaw:0,fz:-1},FLAT={tilt:1,yaw:0,fz:-1},DRYO={tilt:0,yaw:rad,fz:
 const ORD=(n,hiFirst)=>{const hi=[],lo=[];for(let j=0;j<n;j++)(j%2===0?hi:lo).push(j);return hiFirst?hi.reverse().concat(lo.reverse()):lo.concat(hi);};
 const P=(x,y,z)=>new V(x,y,z),at=(b,j,y)=>new V(b.x,y,slotZ(b,j));
 const fresh=()=>({ngc:0,mc:0,ch:{A:{st:'empty',timer:0,open:0},B:{st:'empty',timer:0,open:0}},insp:{st:'empty',timer:0,type:null,res:false,side:0},qr:false,qrRes:null});
-const sim=Object.assign({on:false,speed:1,queue:[],seg:null,pos:home.clone(),o:{tilt:0,yaw:0,fz:-1},next:'B',pick:{A:0,B:0},put:{A:0,B:0},blow:false,scan:false,ph:0,msg:'Sẵn sàng',pr:null,clock:0,total:0},fresh());
+const sim=Object.assign({on:false,speed:2,queue:[],seg:null,pos:home.clone(),o:{tilt:0,yaw:0,fz:-1},next:'B',pick:{A:0,B:0},put:{A:0,B:0},blow:false,scan:false,ph:0,msg:'Sẵn sàng',pr:null,clock:0,total:0},fresh());
 // Thông số quy trình: ô nhập chỉ là bản nháp, mô phỏng + tính sản lượng chỉ dùng giá trị đã bấm "Xác nhận thay đổi" (APPL)
 const APPL={wash:5,wait:0,meas:2,dryS:2,ng:4},DRY_CYC=1.2;   // 1 lần sấy lên/xuống = 1,2 s trong mô phỏng
 const prm=()=>({wash:APPL.wash,wait:APPL.wait,meas:APPL.meas,dryS:APPL.dryS,dry:Math.max(1,Math.round(APPL.dryS/DRY_CYC))});
