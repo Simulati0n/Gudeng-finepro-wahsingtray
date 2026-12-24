@@ -22,6 +22,7 @@ input:disabled,#rReset:disabled,#eReset:disabled{opacity:.45;cursor:not-allowed}
 #oOk:disabled,#oFactory:disabled{background:transparent;color:var(--mut);border-color:var(--line);font-weight:400;cursor:default;opacity:.7}
 #oSt{font-size:12.5px;color:var(--mut)}#oSt.dirty{color:#f0b429;font-weight:600}
 #rMsg,#eMsg,#oSt{display:none!important}
+#ctl:not(.more) .xrow{display:none!important}
 </style>
 </head>
 <body>
@@ -117,16 +118,17 @@ input[type=number]{width:60px;padding:3px 5px;border:1px solid var(--line);borde
       <button class="chip" id="tDim" aria-pressed="true">Kích thước</button>
       <button class="chip" id="tAir" aria-pressed="true">Luồng gió máy sấy</button>
     </div>
-    <div class="row"><b>Máng cáp</b>
+    <div class="row"><button class="chip" id="tMore" type="button" aria-expanded="false" aria-pressed="false">Tuỳ chỉnh thêm ▾</button></div>
+    <div class="row xrow"><b>Máng cáp</b>
       <button class="chip" id="tCable" aria-pressed="true">Ẩn máng cáp</button>
       <button class="chip" data-view="cable" aria-pressed="false">Góc nhìn máng cáp</button>
       <span style="font-size:12.5px;color:var(--mut)"><i style="color:#ff6a00">■</i> 380VAC 3 pha &nbsp; <i style="color:#e11d48">■</i> Nguồn 24VDC &nbsp; <i style="color:#2563eb">■</i> Tín hiệu I/O &nbsp; <i style="color:#16a34a">■</i> Truyền thông &nbsp; <i style="color:#9333ea">■</i> Nguồn động cơ robot &nbsp; <i style="color:#06b6d4">■</i> Encoder</span>
     </div>
-    <div class="row"><b>Khí nén</b>
+    <div class="row xrow"><b>Khí nén</b>
       <button class="chip" id="tAirL" aria-pressed="true">Ẩn ống khí</button>
       <span style="font-size:12.5px;color:var(--mut)"><i style="color:#facc15">■</i> Ống khí nén</span>
     </div>
-    <div class="row"><b>Cấp liệu, nước</b>
+    <div class="row xrow"><b>Cấp liệu, nước</b>
       <button class="chip" data-view="feed" aria-pressed="false">Góc nhìn hộp cấp liệu</button>
       <span class="seg"><button class="chip" data-dm="h" type="button" aria-pressed="true">Cửa bản lề</button><button class="chip" data-dm="s" type="button" aria-pressed="false">Cửa kéo</button></span>
       <button class="chip" id="tManA" aria-pressed="false">Mở cửa cấp A</button>
@@ -142,7 +144,7 @@ input[type=number]{width:60px;padding:3px 5px;border:1px solid var(--line);borde
       <button class="chip" id="tWater" aria-pressed="true">Ẩn đường nước</button>
       <span style="font-size:12.5px;color:var(--mut)"><i style="color:#2f8bff">■</i> Nước cấp &nbsp; <i style="color:#14b8a6">■</i> Nước hồi lưu</span>
     </div>
-    <div class="row" id="paRow"><b>Phương án an toàn</b>
+    <div class="row xrow" id="paRow"><b>Phương án an toàn</b>
       
       <button class="chip" id="paCover" type="button" aria-pressed="true">Cover vùng ra liệu</button>
     </div>
@@ -153,14 +155,14 @@ input[type=number]{width:60px;padding:3px 5px;border:1px solid var(--line);borde
       <button class="chip" id="tZone" aria-pressed="true">Khu nhân viên thao tác</button>
       <button class="chip" id="tRing" aria-pressed="true">Vùng với tới robot</button>
     </div>
-    <div class="row"><b>Robot</b>
+    <div class="row xrow"><b>Robot</b>
       <button class="chip" id="tRSel" aria-pressed="false">Chọn robot</button>
       <label>X (mm) <input autocomplete="off" data-gramm="false" data-lpignore="true" data-1p-ignore id="rX" type="number" value="1447" step="10" min="470" max="1930"></label>
       <label>Y (mm) <input autocomplete="off" data-gramm="false" data-lpignore="true" data-1p-ignore id="rY" type="number" value="2126" step="10" min="480" max="3720"></label>
       <button class="chip" id="rReset" type="button">Về vị trí gốc</button>
       <span id="rMsg" style="font-size:12.5px;color:var(--mut)">Đế tròn Ø500 × 500 mm · bấm "Chọn robot" rồi mới kéo được robot trên sàn</span>
     </div>
-    <div class="row"><b>Thiết bị</b>
+    <div class="row xrow"><b>Thiết bị</b>
       <button class="chip" id="tWash" aria-pressed="false">Chọn máy rửa</button>
       <button class="chip" id="tDry" aria-pressed="false">Chọn máy sấy</button>
       <button class="chip" id="tNG" aria-pressed="false">Chọn xe NG</button>
@@ -169,7 +171,7 @@ input[type=number]{width:60px;padding:3px 5px;border:1px solid var(--line);borde
       <button class="chip" id="eReset" type="button">Về vị trí gốc</button>
       <span id="eMsg" style="font-size:12.5px;color:var(--mut)"></span>
     </div>
-    <div class="row"><b>Vị trí gốc</b>
+    <div class="row xrow"><b>Vị trí gốc</b>
       <button class="chip" id="oOk" type="button">✔ Xác nhận vị trí làm gốc</button>
       <button class="chip" id="oFactory" type="button">Khôi phục gốc ban đầu</button>
       <span id="oSt"></span>
@@ -182,7 +184,7 @@ input[type=number]{width:60px;padding:3px 5px;border:1px solid var(--line);borde
       <div class="cfmrow"><button class="chip" id="pOk" type="button">✔ Xác nhận thay đổi</button><button class="chip" id="pUndo" type="button">Hoàn tác</button><span id="pSt"></span></div>
     </div>
   </section>
-  <section id="stage"><div id="view"><div id="hud">Sẵn sàng</div><div id="err">Không tải được thư viện three.js (cần kết nối tới cdn.jsdelivr.net). Hãy tải lại trang.</div></div><div id="plan2d"></div></section>
+  <section id="stage"><div id="view"><div id="hud">Sẵn sàng</div><div id="err">Không mở được mô hình 3D. Hãy tải lại trang.</div></div><div id="plan2d"></div></section>
   <section class="panel" id="prod"><h2>Tính sản lượng</h2>
     <div class="row" style="margin-bottom:8px"><label>Giờ làm/ca <input autocomplete="off" data-gramm="false" data-lpignore="true" data-1p-ignore id="shH" type="number" value="8" min="1" max="24"></label><label>Số ca/ngày <input autocomplete="off" data-gramm="false" data-lpignore="true" data-1p-ignore id="shN" type="number" value="2" min="1" max="3"></label><label>Hiệu suất OEE (%) <input autocomplete="off" data-gramm="false" data-lpignore="true" data-1p-ignore id="oee" type="number" value="85" min="10" max="100"></label><span style="font-size:12px;color:var(--mut)">Thời gian rửa/đo/sấy chỉnh ở hàng "Quy trình" phía trên, bấm "Xác nhận thay đổi" để áp dụng.</span></div>
     <div id="prodOut" class="cards"></div></section>
@@ -2871,6 +2873,7 @@ document.querySelectorAll('[data-ds]').forEach(b=>b.onclick=()=>{DSTYLE=b.datase
 function setSpeed(v){sim.speed=v;$('spd').value=v;setPressed('[data-sp]',b=>+b.dataset.sp===v);}
 document.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>setSpeed(+b.dataset.sp));
 $('spd').oninput=e=>setSpeed(+e.target.value);
+$('tMore').onclick=()=>{const o=$('ctl').classList.toggle('more'),b=$('tMore');b.setAttribute('aria-expanded',o);b.setAttribute('aria-pressed',o);b.textContent=o?'Thu gọn tuỳ chỉnh ▴':'Tuỳ chỉnh thêm ▾';};
 $('tReset').onclick=()=>resetSim();
 function showTab(t){const d=t==='2d';$('plan2d').style.display=d?'block':'none';$('view').style.display=d?'none':'block';setPressed('#tab3d,#tab2d',b=>b.id==='tab'+t);if(d)plan2d();else fitSize();}
 $('tab3d').onclick=()=>showTab('3d');$('tab2d').onclick=()=>showTab('2d');
@@ -2996,6 +2999,8 @@ if(!reduce){$('tSim').click();}
 ['▶ Mô phỏng gắp–thả','▶ Simulate pick & place','▶ 模擬取放'],
 ['⏸ Dừng mô phỏng','⏸ Pause simulation','⏸ 暫停模擬'],
 ['⟲ Đặt lại','⟲ Reset','⟲ 重置'],
+['Thu gọn tuỳ chỉnh ▴','Fewer options ▴','收合選項 ▴'],
+['Tuỳ chỉnh thêm ▾','More options ▾','更多選項 ▾'],
 ['Mô hình 3D','3D model','3D 模型'],
 ['Bản vẽ 2D','2D drawing','2D 圖面'],
 ['Góc nhìn','View','視角'],
