@@ -231,10 +231,10 @@ html.xemvideo{overflow:hidden;scrollbar-gutter:stable}
 /* Video giới thiệu: chỉ tải khi bấm nút. Trong lúc xem, mô hình 3D tạm dừng vẽ (window.__xemVideo). */
 (function(){
 const $=id=>document.getElementById(id),dlg=$('vdo'),vid=$('vdoV'),btn=$('vbtn'),err=$('vdoE');
-const FILE='video-gioi-thieu.mp4?v=7',WEB='https://gudeng-finepro-wahsingtray.pages.dev/',GIT='https://simulati0n.github.io/Gudeng-finepro-wahsingtray/';  // đổi video thì đổi số sau v= để máy đã xem không dùng lại bản cũ
+const FILE='video-gioi-thieu.mp4?v=8',WEB='https://gudeng-finepro-wahsingtray.pages.dev/',GIT='https://simulati0n.github.io/Gudeng-finepro-wahsingtray/';  // đổi video thì đổi số sau v= để máy đã xem không dùng lại bản cũ
 $('vdoL').href=(location.protocol==='file:'?WEB:'')+FILE;
 function nap(){  // lấy file nằm cạnh trang, không được thì lấy ở hai trang công khai
-  err.hidden=true;vid.textContent='';vid.poster=(location.protocol==='file:'?WEB:'')+'video-gioi-thieu.jpg?v=7';
+  err.hidden=true;vid.textContent='';vid.poster=(location.protocol==='file:'?WEB:'')+'video-gioi-thieu.jpg?v=8';
   const urls=[...new Set([new URL(FILE,location.href).href,WEB+FILE,GIT+FILE])];
   urls.forEach((u,i)=>{const s=document.createElement('source');s.src=u;s.type='video/mp4';if(i===urls.length-1)s.onerror=()=>{err.hidden=false;};vid.appendChild(s);});
   vid.load();}
