@@ -127,7 +127,7 @@ html.xemvideo{overflow:hidden;scrollbar-gutter:stable}
     </div>
     <div class="row"><b>Yêu cầu khách</b>
       <button class="chip" id="tCart" aria-pressed="true">Xe rổ + chốt định vị</button>
-      <button class="chip" id="tGrip" aria-pressed="false">🔍 Theo dõi gripper</button>
+      <button class="chip" id="tGrip" aria-pressed="false">🔍 Theo dõi tool robot</button>
       <input id="qPre" type="hidden" value="0">
     </div>
     <div class="row"><b>Hiển thị</b>
@@ -229,10 +229,10 @@ html.xemvideo{overflow:hidden;scrollbar-gutter:stable}
 /* Video giới thiệu: chỉ tải khi bấm nút. Trong lúc xem, mô hình 3D tạm dừng vẽ (window.__xemVideo). */
 (function(){
 const $=id=>document.getElementById(id),dlg=$('vdo'),vid=$('vdoV'),btn=$('vbtn'),err=$('vdoE');
-const FILE='video-gioi-thieu.mp4?v=9',WEB='https://gudeng-finepro-wahsingtray.pages.dev/',GIT='https://simulati0n.github.io/Gudeng-finepro-wahsingtray/';  // đổi video thì đổi số sau v= để máy đã xem không dùng lại bản cũ
+const FILE='video-gioi-thieu.mp4?v=10',WEB='https://gudeng-finepro-wahsingtray.pages.dev/',GIT='https://simulati0n.github.io/Gudeng-finepro-wahsingtray/';  // đổi video thì đổi số sau v= để máy đã xem không dùng lại bản cũ
 $('vdoL').href=(location.protocol==='file:'?WEB:'')+FILE;
 function nap(){  // lấy file nằm cạnh trang, không được thì lấy ở hai trang công khai
-  err.hidden=true;vid.textContent='';vid.poster=(location.protocol==='file:'?WEB:'')+'video-gioi-thieu.jpg?v=9';
+  err.hidden=true;vid.textContent='';vid.poster=(location.protocol==='file:'?WEB:'')+'video-gioi-thieu.jpg?v=10';
   const urls=[...new Set([new URL(FILE,location.href).href,WEB+FILE,GIT+FILE])];
   urls.forEach((u,i)=>{const s=document.createElement('source');s.src=u;s.type='video/mp4';if(i===urls.length-1)s.onerror=()=>{err.hidden=false;};vid.appendChild(s);});
   vid.load();}
@@ -1411,7 +1411,7 @@ const floor=mesh(2.4,0.02,4.2,mat(dark?0x2a3242:0xf8fafc,{roughness:.9,metalness
 
 // ---------- thiết bị (toạ độ mm đọc từ bản vẽ: gốc = góc trên-trái khung) ----------
 const labelGroup=new THREE.Group();scene.add(labelGroup);
-const rad=Math.PI/2,WASH_Y=.925,INSP_Y=.91;
+const rad=Math.PI/2,WASH_Y=.925,INSP_Y=.925;
 let WX={B:(530-CX)*mm,A:(1330-CX)*mm},WBK=106,DYW=52,WYF=979-106+DYW,Z_FRONT=(979-106+DYW-CZ)*mm,Z_IN=(940-106+DYW-CZ)*mm,Z_OUT=(1060-106+DYW-CZ)*mm,Z_PLATE=(565-106+DYW-CZ)*mm,DRY={x:(2039-CX)*mm,z:(1852-CZ)*mm},DR={X:1789,Y:1402},dryG=new THREE.Group();scene.add(dryG);
 const INSPW=1.3,INSPD=1.2,IC={x:(1637-CX)*mm,z:(3470-CZ)*mm},I_OUT=(2760-CZ)*mm,I_IN=(2950-CZ)*mm;   // (4) tâm tấm trên bàn đo lùi 145 mm về phía robot: cổ tay ở ngoài mép trước máy đo khi đặt/lấy tấm
 const COLp={A:0x4f7fe6,B:0xe3913a},doors={},washPlate={};let nozMat=null,inspPlate=null,gantry=null,headG=null,scanBeam=null,inspFX=null;
@@ -1456,9 +1456,9 @@ function buildWasher(sh,style){
    {const fm=mat(0x7d8798,{roughness:.45,metalness:.6}),pad=mat(0x2fae5f,{roughness:.5});
     mesh(.2,.05,.8,fm,x,.575,Z_PLATE);                                   // đế gá (mặt trên cao 0,60 m)
     [-1,1].forEach(q=>mesh(.012,.045,.78,fm,x+q*.026,.6225,Z_PLATE));    // 2 thành máng, khe 40 mm cho tấm dày 32
-    [-1,1].forEach(a=>[-1,1].forEach(q=>{const zz=Z_PLATE+a*.3;
+    [-1,1].forEach(a=>[-1,1].forEach(q=>{const zz=Z_PLATE+(a>0?.265:-.3);
       mesh(.02,.42,.04,fm,x+q*.04,.81,zz);                               // trụ dẫn hướng đứng
-      mesh(.012,.07,.03,pad,x+q*.0275,.72,zz);}));                       // má đệm tựa hai mặt tấm (thấp hơn vùng má kẹp gripper)
+      mesh(.012,.07,.03,pad,x+q*.0275,.72,zz);}));                       // má đệm tựa hai mặt tấm (thấp hơn vùng má kẹp)
     mesh(.1,.3,.02,fm,x,.75,Z_PLATE-.395);                               // chặn cuối phía sau
     mesh(.1,.02,.02,mat(0xf2c200),x,.91,Z_PLATE-.395);}
    const l=label('門 '+t,'Chỉ liệu '+t,{s:.5});l.position.set(x,.36,Z_FRONT+.1);wgl.add(l);
@@ -1580,10 +1580,10 @@ let TW=null;
   C(LR+.003,GP,blk,x,y0+2*(LH+GP)+LH/2+GP/2,z);C(.045,.02,blk,x,y0+2*(LH+GP)+LH/2+.02,z);}
  const rl=label('Tủ robot ABB','IRC5 Single Cabinet · 725×710×970',{s:.8});rl.position.set(cx,.5,cz+F+.55);KEEP.add(rl);labelGroup.add(rl);}
 // ---- MÁY SẤY: khe phía trên + vòi thổi khí chữ U (nằm ngang, nhìn từ trên là chữ U); tấm đi lên/xuống qua vòi ----
-{mesh(.1,.004,.72,dk,DRY.x,1.002,DRY.z,dryG);
+{mesh(.14,.004,.72,dk,DRY.x,1.002,DRY.z,dryG);
  nozMat=mat(0x35c9e6,{emissive:0x0e7f99,emissiveIntensity:.15,roughness:.3});
- [-.05,.05].forEach(dx=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.66,24),nozMat);c.rotation.x=rad;c.position.set(DRY.x+dx,.7,DRY.z);dryG.add(c);});
- const cb=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.1,24),nozMat);cb.rotation.z=rad;cb.position.set(DRY.x,.7,DRY.z+.33);dryG.add(cb);
+ [-.05,.05].forEach(dx=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.66,24),nozMat);c.rotation.x=rad;c.position.set(DRY.x+dx,.74,DRY.z);dryG.add(c);});
+ const cb=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.1,24),nozMat);cb.rotation.z=rad;cb.position.set(DRY.x,.74,DRY.z+.344);dryG.add(cb);
  const nl=label('吹氣管','Vòi thổi chữ U',{s:.55});nl.position.set(DRY.x+.55,.7,DRY.z);labelGroup.add(nl);dryNozLab=[nl,nl.position.clone()];}
 // ---- LUỒNG GIÓ trong máy sấy: hạt khí phun từ 2 nhánh chữ U vào khe giữa, va nhau rồi tỏa lên/xuống dọc mặt tấm ----
 const AIR=(()=>{
@@ -1594,7 +1594,7 @@ const AIR=(()=>{
  pts.frustumCulled=false;pts.visible=false;scene.add(pts);
  const R=Math.random;
  function spawn(i){side[i]=R()<.5?-1:1;dir[i]=R()<.5?-1:1;defl[i]=0;age[i]=0;life[i]=.55+.6*R();
-  pos[i*3]=DRY.x+side[i]*.038;pos[i*3+1]=.7+(R()-.5)*.02;pos[i*3+2]=DRY.z+(R()-.5)*.62;
+  pos[i*3]=DRY.x+side[i]*.038;pos[i*3+1]=.74+(R()-.5)*.02;pos[i*3+2]=DRY.z+(R()-.5)*.62;
   vel[i*3]=-side[i]*(.55+.35*R());vel[i*3+1]=(R()-.5)*.04;vel[i*3+2]=(R()-.5)*.06;}
  const A={pts,k:0,on:true,update(dt,want){
   A.k+=((A.on&&want?1:0)-A.k)*Math.min(1,dt*6);
@@ -1672,8 +1672,8 @@ const AIR=(()=>{
  {const bgm=new THREE.BufferGeometry();bgm.setAttribute('position',new THREE.BufferAttribute(new Float32Array([0,-.274,0, 0,-.408,-.14, 0,-.408,.14]),3));
   scanBeam.add(new THREE.Mesh(bgm,new THREE.MeshBasicMaterial({color:0x38d6ff,transparent:true,opacity:.3,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,depthWrite:false})));
   const ln=new THREE.Mesh(new THREE.BoxGeometry(.008,.003,.28),laserM);ln.position.set(0,-.407,0);scanBeam.add(ln);}
- scanBeam.visible=false;
- inspPlate=wpMesh('H',mat(0xffffff,{roughness:.35,metalness:.35}),cx,.876,cz,null,0x1a2233,.5);inspPlate.visible=false;inspPlate.position.z=I_IN+.375;
+ scanBeam.position.y=.049;scanBeam.visible=false;
+ inspPlate=wpMesh('H',mat(0xffffff,{roughness:.35,metalness:.35}),cx,INSP_Y,cz,null,0x1a2233,.5);inspPlate.visible=false;[[-.29,.12],[.29,.12],[-.29,.7],[.29,.7]].forEach(q=>cyl(.012,.0474,chr,cx+q[0],.8857,I_IN+q[1]));inspPlate.position.z=I_IN+.375;
  // --- cột + màn hình HMI (canvas động) ---
  mesh(.03,.5,.03,ano,cx+.4,.7,cz+hz+.03);mesh(.52,.32,.03,gphD,cx+.4,1.12,cz+hz+.06);
  const hc=document.createElement('canvas');hc.width=768;hc.height=464;const hg=hc.getContext('2d');
@@ -1711,7 +1711,7 @@ const AIR=(()=>{
  };}
 
 // ---------- robot ABB IRB 4600-60/2.05: mô hình CAD thật (STEP) – đế + 6 khâu, khung chuyển động J1–J6 ----------
-const RB={x:1447,y:2126},PED=.5,base=new V((1447-CX)*mm,PED,(2126-CZ)*mm),TOOL=.225;   // TOOL = từ tâm J5 tới đầu gắp (mặt bích 0,135 + thân kẹp 0,09)
+const RB={x:1447,y:2126},PED=.5,base=new V((1447-CX)*mm,PED,(2126-CZ)*mm),TOOL=.331;   // TOOL = từ tâm J5 tới mép trên tấm (mặt bích robot 0,135 + mặt bích tool 0,014 + trụ 0,045 + thanh 0,012 + cụm kẹp/hút 0,125)
 const robot=new THREE.Group();robot.position.copy(base);scene.add(robot);
 // ---- ĐẾ THÉP CAO 500 mm dưới chân robot ----
 const pedG=new THREE.Group();pedG.position.set(base.x,0,base.z);scene.add(pedG);
@@ -1752,12 +1752,27 @@ const g3=new THREE.Group();g3.position.copy(PJ3).sub(PJ2);g2.add(g3);rbPart(3,PJ
 const g4=new THREE.Group();g4.position.copy(PJ5).sub(PJ3);g3.add(g4);rbPart(4,PJ5,orange,g4);             // J4 (link 4, trục cẳng tay)
 const g5=new THREE.Group();g4.add(g5);rbPart(5,PJ5,orange,g5);                                            // J5 (link 5, cổ tay)
 const g6=new THREE.Group();g5.add(g6);rbPart(6,PJ5,steel,g6);                                             // J6 (link 6, mặt bích)
-// gripper kẹp mép trên tấm: thân + xi lanh khí + 2 má dày 5 mm (khe giữa 2 tấm chỉ 13 mm)
+// TOOL ROBOT (theo ảnh thiết kế của Dương 30/12/2026): mặt bích tròn → trụ giữa → thanh ngang; 4 cốc hút thẳng xuống cạnh trên tấm xen kẽ 4 cụm kẹp khí nén, đầu đọc RFID ở đầu thanh
+// gốc toạ độ gripG = giữa mép trên tấm; kích thước là ước lượng từ ảnh, chờ file STEP
 const gripG=new THREE.Group();scene.add(gripG);
-{const gm=mat(0x2a3345,{roughness:.4,metalness:.5}),jm=mat(0xe23b3b,{roughness:.35,metalness:.5});
- mesh(.2,.04,.05,gm,0,.02,0,gripG);mesh(.05,.05,.05,lgrey,0,.065,0,gripG);
- [-1,1].forEach(q=>mesh(.045,.03,.05,lgrey,q*.07,-.005,0,gripG));}
-const jaws=[-1,1].map(q=>{const j=mesh(.16,.1,.005,mat(0xe23b3b,{roughness:.35,metalness:.5}),0,-.05,q*.0235,gripG);return j;});
+const TCUP=[-.21,-.105,.105,.2],TGRP=[-.1575,-.0525,.0525,.1525],TBAR=.125,jaws=[],cupG=new THREE.Group();gripG.add(cupG);
+{const pu=mat(0x7a10a0,{roughness:.5,metalness:.1,envMapIntensity:.6}),nb=mat(0x34479a,{roughness:.5,metalness:.15,envMapIntensity:.6}),pb=mat(0x3d5c78,{roughness:.45,metalness:.4}),go=mat(0xa07010,{roughness:.4,metalness:.5}),cy=mat(0x3f82c0,{roughness:.35,metalness:.35}),
+  gy=mat(0xb4b7bb,{roughness:.35,metalness:.55}),te=mat(0x057a74,{roughness:.5,metalness:.1,envMapIntensity:.6}),og=mat(0xf06a00,{roughness:.6,metalness:0,envMapIntensity:.4}),fk=mat(0x14181f,{roughness:.6}),ft=mat(0xc3c8e0,{roughness:.3,metalness:.4});
+ const C=(r,h,m,x,y,z,g,r2)=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(r,r2===undefined?r:r2,h,24),m);c.position.set(x,y,z);c.castShadow=true;(g||gripG).add(c);return c;};
+ const T=TBAR+.012;
+ C(.07,.014,pu,0,T+.052,0);                                                                 // mặt bích tím Ø140, bắt vào mặt bích robot
+ mesh(.05,.045,.046,pb,0,T+.0225,0,gripG);[-1,1].forEach(q=>mesh(.007,.045,.054,go,q*.0285,T+.0225,0,gripG));   // trụ giữa
+ mesh(.016,.03,.012,go,.02,T+.0225,-.031,gripG);
+ mesh(.45,.012,.05,nb,0,TBAR+.006,0,gripG);                                                  // thanh ngang 450 × 50 × 12
+ TGRP.forEach(x=>{mesh(.032,.064,.05,gy,x,TBAR-.032,0,gripG);mesh(.03,.006,.044,lgrey,x,TBAR-.067,0,gripG);   // xy lanh kẹp song song
+  [[.012,-.014],[.012,-.042]].forEach(q=>{const c=C(.0045,.016,ft,x-.004,TBAR+q[1],.031);c.rotation.x=rad;c.rotation.z=.5;});});
+ TCUP.forEach(x=>{C(.0095,.06,cy,x,TBAR-.03,0);C(.005,.05,ft,x,.05,0,cupG);C(.0065,.018,cy,x,.03,0,cupG);{const c=C(.004,.02,ft,x+.002,.03,.012,cupG);c.rotation.x=rad*.7;}   // xy lanh lò xo + đầu nối ống
+  C(.007,.007,fk,x,.0155,0,cupG);C(.0075,.012,fk,x,.006,0,cupG,.0125);});                    // cốc hút Ø25 trên cạnh tấm dày 31,2
+ const shp=new THREE.Shape();shp.moveTo(-.0125,.004);shp.lineTo(.0125,.004);shp.lineTo(.0125,-.0525);shp.absarc(0,-.0525,.0125,0,-Math.PI,true);shp.closePath();   // má kẹp cam đầu bo tròn, ăn xuống 65 mm
+ const pg=new THREE.ExtrudeGeometry(shp,{depth:.008,bevelEnabled:false,curveSegments:14});pg.translate(0,0,-.004);
+ [-1,1].forEach(q=>{const g=new THREE.Group();gripG.add(g);jaws.push(g);
+  TGRP.forEach(x=>{mesh(.034,.03,.018,te,x,TBAR-.085,q*.007,g);mesh(.03,.072,.009,te,x,.018,q*.0125,g);
+   const p=new THREE.Mesh(pg,og);p.castShadow=true;p.position.set(x,0,q*.004);g.add(p);});});}
 let gripOpen=1;
 const rl=label('機器人','ABB IRB 4600-60/2.05',{s:.85});rl.position.set(base.x,2.35+base.y,base.z);KEEP.add(rl);labelGroup.add(rl);
 const Y0=new V(0,1,0),XA=new V(1,0,0),ZA=new V(0,0,1);
@@ -1826,8 +1841,8 @@ function buildBaskets(){
       if(dir==='out'){p.visible=false;
         const gh=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(.65,.75,.032)),new THREE.LineBasicMaterial({color:COL[tp],transparent:true,opacity:.55}));
         gh.position.set(x,.435+dh,pz);mb.add(gh);}
-      if(dir==='in'){const pre=(N-1-j)<PREN();mesh(.06,.003,.026,pre?mat(0x1fb36b,{emissive:0x0e7a45,emissiveIntensity:.7}):mat(0x171c24,{roughness:.55}),.25,.3765,0,p);
-        if(!pre)mesh(.044,.0012,.012,mat(0x35b4ff,{emissive:0x1470c0,emissiveIntensity:.5}),.25,.3785,0,p);}   // thẻ RFID trên mép trên tấm (xanh = đã rửa)
+      if(dir==='in'){const pre=(N-1-j)<PREN();mesh(.06,.003,.026,pre?mat(0x1fb36b,{emissive:0x0e7a45,emissiveIntensity:.7}):mat(0x171c24,{roughness:.55}),.272,.3765,0,p);
+        if(!pre)mesh(.044,.0012,.012,mat(0x35b4ff,{emissive:0x1470c0,emissiveIntensity:.5}),.272,.3785,0,p);}   // thẻ RFID trên mép trên tấm (xanh = đã rửa)
       b.plates.push(p);
     }
     b.x=x;
@@ -2496,22 +2511,18 @@ function feedRows(){const d=hbDim(),r=dripRects(),R=Math.round;return [
 
 // ---------- mô phỏng quy trình (điều phối song song A/B) ----------
 const home=new V(base.x-.5,1.35,base.z-.6);
-let HS=1.75,HD=1.85,HT=2.1,Z_CLR=Z_FRONT+.83;   // HS: cao độ đầu gắp khi mang tấm treo (đáy tấm ≥ 0,98 m, cao hơn rổ/xe NG 0,81); HD: trên miệng máy sấy; Z_CLR: tấm đứng ra hẳn khỏi mặt máy rửa
+let HS=1.75,HD=1.85,HT=1.98,Z_CLR=Z_FRONT+.775;   // HS: cao độ đầu gắp khi mang tấm treo (đáy tấm ≥ 0,98 m, cao hơn rổ/xe NG 0,81); HD: trên miệng máy sấy; Z_CLR: tấm đứng ra hẳn khỏi mặt máy rửa
 const carry=wpMesh('N',mat(0xffffff,{roughness:.35,metalness:.35}),0,0,0,null,0x1a2233,.5);carry.visible=false;
 const PREN=()=>Math.max(0,Math.min(N,Math.round(+$('qPre').value||0)));
 // đầu đọc RFID tầm gần gắn trên tool robot: tay đỡ nhô sang bên (+x) để ăng-ten nằm ngay trên thẻ RFID ở đầu mép trên tấm
-const BCX=.25,RFY=.845;   // thẻ nằm trên mép trên tấm, lệch 250 mm so với tâm tấm (ngoài vùng kẹp); RFY: cao độ tool khi đọc, ăng-ten cách thẻ ≈ 80 mm
-const qrBeam=(function(){const bm=mat(0x1b2231,{roughness:.45,metalness:.3}),fa=mat(0x2f6fd0,{roughness:.55,metalness:.05}),GAP=.078;
-  mesh(.17,.02,.04,bm,.185,.03,0,gripG);mesh(.03,.05,.04,bm,.265,.06,0,gripG);          // tay đỡ bắt vào thân gripper
-  const x=BCX+.005,y0=.047;mesh(.076,.03,.05,bm,x,y0+.021,0,gripG);mesh(.07,.006,.046,fa,x,y0+.003,0,gripG);   // thân đầu đọc + mặt ăng-ten
-  mesh(.008,.006,.008,mat(0x2fe07a,{emissive:0x2fe07a,emissiveIntensity:1}),x+.026,y0+.038,.016,gripG);   // đèn trạng thái
-  {const c=new THREE.Mesh(new THREE.CylinderGeometry(.006,.006,.03,12),bm);c.rotation.z=rad;c.position.set(x-.05,y0+.021,0);gripG.add(c);}   // giắc cáp M12
-  const g=new THREE.Group();g.position.set(x,y0,0);gripG.add(g);const wm=new THREE.MeshBasicMaterial({color:0x18b8ff,toneMapped:false,transparent:true,opacity:.95,side:THREE.DoubleSide,depthWrite:false});
-  for(let i=0;i<4;i++){const r=new THREE.Mesh(new THREE.TorusGeometry(.036-i*.006,.0022,8,36),wm);r.rotation.x=rad;r.position.y=-.012-i*(GAP-.018)/3;g.add(r);}
-  const c=new THREE.Mesh(new THREE.CylinderGeometry(.036,.014,GAP,28,1,true),new THREE.MeshBasicMaterial({color:0x4fd0ff,toneMapped:false,transparent:true,opacity:.28,side:THREE.DoubleSide,depthWrite:false}));c.position.y=-GAP/2;g.add(c);
-  g.visible=false;return g;})();
+const BCX=.272,RFY=.82;   // thẻ nằm trên mép trên tấm, lệch 272 mm so với tâm tấm (ngoài vùng hút và kẹp); RFY: cao độ tool khi đọc, đầu đọc cách thẻ ≈ 80 mm
+const qrBeam=(function(){const ye=mat(0xddd22a,{roughness:.6,metalness:0,envMapIntensity:.4}),bk=mat(0x3a3f2a,{roughness:.6}),y0=.0735,h=.0635;
+  mesh(.1,h,.05,ye,BCX,y0+h/2,0,gripG);mesh(.03,.008,.0506,bk,BCX-.012,y0+.03,0,gripG);mesh(.06,.002,.03,bk,BCX,y0-.0005,0,gripG);   // vỏ vàng đầu đọc RFID, bắt vào đầu thanh ngang
+  const g=new THREE.Group();gripG.add(g);const m=new THREE.MeshBasicMaterial({color:0xe5141c,toneMapped:false,transparent:true,opacity:.45,depthWrite:false});
+  const bs=[-1,1].map(q=>mesh(.008,1,.014,m,BCX+q*.0085,0,0,g));bs.forEach(b=>{b.castShadow=false;b.receiveShadow=false;});   // 2 vạch đỏ = vùng đọc thẻ
+  let st=null;g.userData.set=on=>{if(on===st)return;st=on;const L=on?.079:.069;bs.forEach(b=>{b.scale.y=L;b.position.y=y0-L/2;});m.opacity=on?1:.4;};g.userData.set(false);return g;})();
 const qrl=label('RFID','Đầu đọc RFID (trên tay robot)',{s:.65});qrl.position.set(base.x,2.05+base.y,base.z);labelGroup.add(qrl);
-{mesh(.06,.003,.026,mat(0x171c24,{roughness:.55}),.25,.3765,0,carry);mesh(.044,.0012,.012,mat(0x35b4ff,{emissive:0x1470c0,emissiveIntensity:.5}),.25,.3785,0,carry);}
+{mesh(.06,.003,.026,mat(0x171c24,{roughness:.55}),BCX,.3765,0,carry);mesh(.044,.0012,.012,mat(0x35b4ff,{emissive:0x1470c0,emissiveIntensity:.5}),BCX,.3785,0,carry);}
 const UP={tilt:0,yaw:0,fz:-1},FLAT={tilt:1,yaw:0,fz:-1},DRYO={tilt:0,yaw:rad,fz:-1},FLATI={tilt:-1,yaw:0,fz:-1},FLATV={tilt:1,yaw:rad,fz:-1};   // FLATV: tool nằm ngang, xoay 90° quanh trục tool → tấm ĐỨNG, cấp vào dọc theo chiều dài tấm
 // thứ tự khe: vị trí chẵn = phôi CAO (kê 80 mm), lẻ = THẤP. Gắp: cao trước rồi thấp; đặt ra liệu: thấp trước rồi cao
 const ORD=(n,hiFirst)=>{const hi=[],lo=[];for(let j=0;j<n;j++)(j%2===0?hi:lo).push(j);return hiFirst?hi.reverse().concat(lo.reverse()):lo.concat(hi);};
@@ -2544,13 +2555,13 @@ function placeInsp(t){const k=sim.queue,f0=sim.pos.clone();
   k.push({p:P(IC.x,INSP_Y+.06,I_IN),d:1.0,m:'Hạ thẳng đứng tấm '+t+' xuống bàn đo (xa thân robot)'});
   k.push({p:P(IC.x,INSP_Y,I_IN),d:.4});
   k.push({p:P(IC.x,INSP_Y,I_IN),d:.01,w:.4,fn:()=>{carry.visible=false;inspPlate.material.color.setHex(COL[t]);inspPlate.visible=true;}});
-  k.push({p:P(IC.x,I_UP,I_IN),d:.9,sm:1,m:'Robot nâng tool thẳng lên, ra khỏi máy đo',fn:()=>{const I=sim.insp;I.st='meas';I.timer=0;I.type=t;I.res=false;I.side=1;sim.scan=true;}});}
+  k.push({p:P(IC.x,INSP_Y,I_IN-.075),d:.35,m:'Nhả hút, nhả kẹp – rút tool ngang ra khỏi mép tấm'});k.push({p:P(IC.x,I_UP,I_IN-.075),d:.55,sm:1,m:'Robot nâng tool thẳng lên, ra khỏi máy đo',fn:()=>{const I=sim.insp;I.st='meas';I.timer=0;I.type=t;I.res=false;I.side=1;sim.scan=true;}});}
 // điểm xoay/lật tấm: phía trên máy đo, cao 2,1 m (đáy tấm treo ≈ 1,33 m, trên ray 1,2 m), cách trục robot ≈ 0,87 m
 const FLIPP=new V(IC.x,2.1,I_IN+.32),I_UP=1.55;
 // đo xong mặt trên → robot gắp tấm, đưa lên trên máy đo, lật 180° (xoay quanh trục đứng khi tấm treo), đặt lại nằm ngang để đo mặt dưới
 function taskInspFlip(){const k=sim.queue,t=sim.insp.type,FL={tilt:-1,yaw:Math.PI,fz:-1};
-  k.push({p:P(IC.x,I_UP,I_IN),d:1.9,o:FLATI,m:'Đo xong mặt trên – robot tới gắp tấm '+t+' để lật'});
-  k.push({p:P(IC.x,INSP_Y+.06,I_IN),d:.9});
+  k.push({p:P(IC.x,I_UP,I_IN-.075),d:1.9,o:FLATI,m:'Đo xong mặt trên – robot tới gắp tấm '+t+' để lật'});
+  k.push({p:P(IC.x,INSP_Y,I_IN-.075),d:.9});
   k.push({p:P(IC.x,INSP_Y,I_IN),d:.4,fn:()=>{inspPlate.visible=false;carry.material.color.setHex(COL[t]);carry.visible=true;sim.insp.st='flip';}});
   k.push({p:P(IC.x,I_UP,I_IN),d:1.1,m:'Nâng thẳng tấm lên khỏi bàn đo để lật (không kéo về phía robot)'});
   k.push({p:FLIPP.clone(),d:1.8,o:UP,m:'Đưa tấm lên phía trên máy đo, xoay treo thẳng đứng'});
@@ -2559,23 +2570,23 @@ function taskInspFlip(){const k=sim.queue,t=sim.insp.type,FL={tilt:-1,yaw:Math.P
   k.push({p:P(IC.x,INSP_Y+.06,I_IN),d:1.0,m:'Hạ thẳng tấm xuống lại bàn đo'});
   k.push({p:P(IC.x,INSP_Y,I_IN),d:.4});
   k.push({p:P(IC.x,INSP_Y,I_IN),d:.01,w:.4,fn:()=>{carry.visible=false;inspPlate.visible=true;}});
-  k.push({p:P(IC.x,I_UP,I_IN),d:.9,sm:1,m:'Robot nâng tool lên, ra khỏi máy đo – bắt đầu đo mặt dưới',fn:()=>{const I=sim.insp;I.st='meas';I.timer=0;I.side=2;sim.scan=true;}});}
+  k.push({p:P(IC.x,INSP_Y,I_IN-.075),d:.35,m:'Nhả hút, nhả kẹp – rút tool ngang ra khỏi mép tấm'});k.push({p:P(IC.x,I_UP,I_IN-.075),d:.55,sm:1,m:'Robot nâng tool lên, ra khỏi máy đo – bắt đầu đo mặt dưới',fn:()=>{const I=sim.insp;I.st='meas';I.timer=0;I.side=2;sim.scan=true;}});}
 function deliver(t){sim.insp.res=true;placeInsp(t);}
 function taskInspUnload(){const k=sim.queue,t=sim.insp.type,nEv=APPL.ng;sim.mc++;
   const ng=nEv>0&&sim.mc%nEv===0,o=B[t+'out'],jo=ORD(N,0)[sim.put[t]]??0,jn=ORD(NG_N,0)[sim.ngc]??0,dyo=(o.dy||[])[jo]||0,dyn=jn%2===0?.08:0;
-  k.push({p:P(IC.x,I_UP,I_IN),d:1.9,o:FLATI,m:'Đo xong ('+(ng?'NG':'OK')+') – robot tới máy đo gắp tấm '+t});
-  k.push({p:P(IC.x,INSP_Y+.06,I_IN),d:.9});
+  k.push({p:P(IC.x,I_UP,I_IN-.075),d:1.9,o:FLATI,m:'Đo xong ('+(ng?'NG':'OK')+') – robot tới máy đo gắp tấm '+t});
+  k.push({p:P(IC.x,INSP_Y,I_IN-.075),d:.9});
   k.push({p:P(IC.x,INSP_Y,I_IN),d:.4,fn:()=>{inspPlate.visible=false;carry.material.color.setHex(COL[t]);carry.visible=true;sim.insp.st='empty';}});
   k.push({p:P(IC.x,I_UP,I_IN),d:1.1,m:'Nâng thẳng tấm phẳng lên khỏi bàn đo (không kéo về phía robot)'});
   k.push({p:FLIPP.clone(),d:1.8,o:UP,m:'Đưa tấm lên phía trên máy đo, xoay treo thẳng đứng (xa thân robot)',st:()=>{(ng?hbNG:hbOut[t]).busy=true;},gate:()=>(ng?hbNG:hbOut[t]).cur<.01,gm:'Chờ người đóng cửa tay '+(ng?'xe NG':'thu '+t)+' rồi mới đưa tấm vào'});
   if(ng){const nx=(NG_CX-CX)*mm,nz=(NG_CY-CZ)*mm+(jn-(NG_N-1)/2)*PITCH*mm;
     k.push({p:P(nx,HS,nz),d:1.6,m:'Tấm '+t+' NG → đưa sang xe NG'});
-    k.push({p:P(nx,.835+dyn,nz),d:.9,m:'Hạ tấm '+t+' vào vị trí '+(jn+1)+'/'+NG_N+' xe NG'});
-    k.push({p:P(nx,.835+dyn,nz),d:.01,w:.3,fn:()=>{carry.visible=false;const q=ngPlates[jn];q.material.color.setHex(COL[t]);q.visible=true;sim.ngc++;sim.total++;}});
+    k.push({p:P(nx,.81+dyn,nz),d:.9,m:'Hạ tấm '+t+' vào vị trí '+(jn+1)+'/'+NG_N+' xe NG'});
+    k.push({p:P(nx,.81+dyn,nz),d:.01,w:.3,fn:()=>{carry.visible=false;const q=ngPlates[jn];q.material.color.setHex(COL[t]);q.visible=true;sim.ngc++;sim.total++;}});
     k.push({p:P(nx,HS,nz),d:.6,fn:()=>{hbNG.busy=false;}});}
   else{k.push({p:at(o,jo,HT),d:2.1,m:'Tấm '+t+' OK → đưa đến xe rổ thu liệu'});
-    k.push({p:at(o,jo,.835+dyo),d:1.2});
-    k.push({p:at(o,jo,.835+dyo),d:.01,w:.3,fn:()=>{carry.visible=false;o.plates[jo].visible=true;sim.put[t]++;sim.total++;}});
+    k.push({p:at(o,jo,.81+dyo),d:1.2});
+    k.push({p:at(o,jo,.81+dyo),d:.01,w:.3,fn:()=>{carry.visible=false;o.plates[jo].visible=true;sim.put[t]++;sim.total++;}});
     k.push({p:at(o,jo,HS),d:.6,fn:()=>{hbOut[t].busy=false;}});}}
 // LUP: cao độ chờ nắp mở và cao độ nhấc tấm, đáy tấm cao hơn nóc hộp
 const LUP=1.86;
@@ -2586,25 +2597,25 @@ function taskLoad(t,planned,fp){const k=sim.queue,i=B.Fin,jp=ORD(N,1)[sim.pick.F
   k.push({p:at(i,jp,RFY),d:.3});
   k.push({p:at(i,jp,RFY),d:.01,w:.6,m:'Đọc thẻ RFID tấm '+t+': '+(pre?'ĐÃ RỬA → bỏ qua rửa + sấy, sang máy đo':'CHƯA RỬA → đưa vào khoang rửa '+t),st:()=>{sim.qr=true;sim.qrRes=pre?'washed':'new';i.plates[jp].material.color.setHex(COL[t]);}});
   k.push({p:at(i,jp,RFY),d:.01,st:()=>{sim.qr=false;}});
-  k.push({p:at(i,jp,.835),d:.3,m:'Đọc xong → hạ xuống kẹp vùng gắp tấm '+t,fn:()=>{i.plates[jp].visible=false;carry.material.color.setHex(COL[t]);carry.visible=true;sim.pick.F++;}});
+  k.push({p:at(i,jp,.81),d:.3,m:'Đọc xong → hạ xuống, cốc hút giữ rồi kẹp tấm '+t,fn:()=>{i.plates[jp].visible=false;carry.material.color.setHex(COL[t]);carry.visible=true;sim.pick.F++;}});
   k.push({p:at(i,jp,LUP),d:.8,m:'Nhấc tấm '+t+' ra khỏi hộp'});
   const shut=()=>{hbLid.F.tar=0;};   // tấm đã ra khỏi tầm quét của nắp thì đóng nắp giữ ẩm
   if(pre){const n=k.length;deliver(t,planned);k[n].fn=shut;return;}
-  k.push({p:P(x,2.12,Z_CLR+.05),d:2.4,o:UP,R:.93,m:'Mang tấm '+t+' tới trước máy rửa (tấm treo ngang, không chĩa về thân robot), mở cửa '+t,st:()=>{doors[t].tar=1;},mid:[.7,t==='A'?shut:()=>{}],gate:()=>doors[t].cur>.98,gm:'Chờ cửa '+t+' mở hết hành trình rồi mới cấp liệu'});
+  k.push({p:P(x,2.12,Z_CLR),d:2.4,o:UP,R:.93,m:'Mang tấm '+t+' tới trước máy rửa (tấm treo ngang, không chĩa về thân robot), mở cửa '+t,st:()=>{doors[t].tar=1;},mid:[.7,t==='A'?shut:()=>{}],gate:()=>doors[t].cur>.98,gm:'Chờ cửa '+t+' mở hết hành trình rồi mới cấp liệu'});
   k.push({p:P(x,WASH_Y,Z_CLR),d:1.5,o:FLATV,ow:[0,.35],m:'Nghiêng tấm đứng, thẳng hàng gá định vị khoang '+t+' (tấm luôn ở giữa cửa, không chạm cánh)'});
   k.push({p:P(x,WASH_Y,Z_IN),d:1.6,mid:[.6,shut],m:'Trượt tấm đứng dọc vào gá định vị khoang '+t});
   k.push({p:P(x,WASH_Y,Z_IN),d:.01,w:.4,fn:()=>{carry.visible=false;washPlate[t].visible=true;}});
   k.push({p:P(x,WASH_Y,Z_OUT),d:.9,m:'Robot rút tay ra khỏi khoang '+t});
   k.push({p:P(x,WASH_Y,Z_CLR),d:1.0,m:'Robot lùi ra ngoài vùng quét cánh cửa – đóng cửa '+t,fn:()=>{doors[t].tar=0;const c=sim.ch[t];c.st='wash';c.timer=0;}});}   // (3) chỉ đóng cửa khi robot đã ra khỏi vùng quét cánh cửa
 function taskUnloadWash(t,planned){const k=sim.queue,pr=sim.pr,x=WX[t],hi=P(DRY.x,HD,DRY.z);
-  k.push({p:P(x,WASH_Y,Z_CLR),d:1.9,o:FLATV,st:()=>{doors[t].tar=1;},m:'Robot tới trước cửa '+t+' (ngoài vùng quét cánh cửa) – mở cửa '+t,gate:()=>doors[t].cur>.98,gm:'Chờ cửa '+t+' mở hết hành trình rồi mới lấy liệu'});
-  k.push({p:P(x,WASH_Y,Z_OUT),d:1.0,m:'Cửa '+t+' đã mở – robot đi thẳng vào gắp tấm '+t+' đã rửa'});
+  k.push({p:P(x,1.9,Z_CLR-.12),d:1.5,o:FLATV,st:()=>{doors[t].tar=1;},m:'Robot tới trước cửa '+t+' (ngoài vùng quét cánh cửa) – mở cửa '+t,gate:()=>doors[t].cur>.98,gm:'Chờ cửa '+t+' mở hết hành trình rồi mới lấy liệu'});
+  k.push({p:P(x,WASH_Y,Z_CLR-.35),d:.9,m:'Cửa '+t+' đã mở – hạ tool ngang tầm gá'});k.push({p:P(x,WASH_Y,Z_OUT),d:.5,m:'Cửa '+t+' đã mở – robot đi thẳng vào gắp tấm '+t+' đã rửa'});
   k.push({p:P(x,WASH_Y,Z_IN),d:.9,fn:()=>{sim.wet=true;washPlate[t].visible=false;carry.material.color.setHex(COL[t]);carry.visible=true;sim.ch[t].st='empty';}});
   k.push({p:P(x,WASH_Y,Z_CLR),d:1.6,m:'Kéo tấm đứng ra hẳn khỏi máy rửa '+t});
-  k.push({p:P(x,2.12,Z_CLR+.05),d:1.5,o:UP,ow:[.65,1],m:'Xoay tấm treo thẳng đứng, nâng lên – đóng cửa '+t,fn:()=>{doors[t].tar=0;},gate:()=>doors[t].cur<.02,gm:'Chờ cửa '+t+' đóng hẳn rồi mới đưa tấm sang máy sấy'});
+  k.push({p:P(x,2.12,Z_CLR),d:1.5,o:UP,ow:[.65,1],m:'Xoay tấm treo thẳng đứng, nâng lên – đóng cửa '+t,fn:()=>{doors[t].tar=0;},gate:()=>doors[t].cur<.02,gm:'Chờ cửa '+t+' đóng hẳn rồi mới đưa tấm sang máy sấy'});
   k.push({p:hi,d:2.6,o:DRYO,m:'Nâng tấm '+t+' lên cao, đưa sang máy sấy'});
-  k.push({p:P(DRY.x,.8,DRY.z),d:.9,m:'Hạ tấm vào khe vòi thổi chữ U',st:()=>{sim.blow=true;}});
-  for(let n=1;n<=pr.dry;n++){const m='Sấy tấm '+t+': lên/xuống '+n+'/'+pr.dry,hd=pr.dryS/pr.dry/2;k.push({p:P(DRY.x,1.55,DRY.z),d:hd,m});k.push({p:P(DRY.x,.8,DRY.z),d:hd,m});}
+  k.push({p:P(DRY.x,.84,DRY.z),d:.9,m:'Hạ tấm vào khe vòi thổi chữ U',st:()=>{sim.blow=true;}});
+  for(let n=1;n<=pr.dry;n++){const m='Sấy tấm '+t+': lên/xuống '+n+'/'+pr.dry,hd=pr.dryS/pr.dry/2;k.push({p:P(DRY.x,1.55,DRY.z),d:hd,m});k.push({p:P(DRY.x,.84,DRY.z),d:hd,m});}
   k.push({p:hi.clone(),d:.9,m:'Thổi xong – nhấc tấm ra khỏi máy sấy',fn:()=>{sim.blow=false;sim.wet=false;deliver(t,planned);}});}
 // --- điều phối: robot rảnh thì chọn việc ưu tiên ---
 function plan(){
@@ -2625,13 +2636,13 @@ function advance(dt){const pr=sim.pr;
     else if(c.st==='done')c.open+=dt;});
   const I=sim.insp;if(I.st==='meas'){I.timer+=dt;if(I.timer>=pr.meas){I.st='done';sim.scan=false;}}}
 // (6) tránh gập tay khi đi ngang sát chân robot: nếu đoạn thẳng đi vào trong bán kính RS quanh trục J1 thì uốn thành cung Bezier vòng ra ngoài, nâng cao
-const RS=.7;
+const RS=.75;
 function detour(s,f){if(s.bz||s.d<.3)return;const t=s.p,ax=base.x,az=base.z,dx=t.x-f.x,dz=t.z-f.z,L2=dx*dx+dz*dz;if(L2<.04)return;
   const u=Math.max(0,Math.min(1,((ax-f.x)*dx+(az-f.z)*dz)/L2)),cx=f.x+dx*u,cz=f.z+dz*u,dm=Math.hypot(cx-ax,cz-az),r0=Math.hypot(f.x-ax,f.z-az),r1=Math.hypot(t.x-ax,t.z-az);
   const rs=carry.visible?.95:RS;   // đang mang tấm: giữ tấm cách trục J1 ≥ 0,95 m để tấm không quét vào đế/bệ robot
   if(u<.08||u>.92||dm>=rs||dm>Math.min(r0,r1)-.1)return;
   let bx=cx-ax,bz=cz-az,bl=Math.hypot(bx,bz);if(bl<1e-3){bx=-dz;bz=dx;bl=Math.hypot(bx,bz);}
-  const R=s.R||(carry.visible?1.05:.85),vy=Math.max(f.y,t.y,carry.visible?HS:1.7),V0=new V(ax+bx/bl*R,vy,az+bz/bl*R),Q=V0.clone().multiplyScalar(8).sub(f).sub(t).multiplyScalar(1/6);
+  const R=s.R||(carry.visible?1.05:.9),vy=Math.max(f.y,t.y,carry.visible?HS:1.9),V0=new V(ax+bx/bl*R,vy,az+bz/bl*R),Q=V0.clone().multiplyScalar(8).sub(f).sub(t).multiplyScalar(1/6);
   s.bz=[Q,Q.clone()];s.sm=1;s.d*=1.25;}
 function tick(dt){
   if(!sim.on)return;if(SAF.stop){if(!SAF.held){SAF.held=true;SAF.m=sim.msg;}sim.msg='⚠ Dừng an toàn: phát hiện người ở khu cấp liệu';return;}if(SAF.held){SAF.held=false;sim.msg=SAF.m;}dt*=sim.speed;sim.clock+=dt;sim.pr=prm();logUpd(dt);if(!LOG.run){sim.msg='Chờ công nhân đẩy đủ 4 xe vào vị trí';return;}advance(dt);
@@ -2678,7 +2689,7 @@ function ioUpdate(){const R=ioRows(),k=R.map(r=>r[3]?1:0).join('')+(sim.pr?sim.p
   let h='<table><tr><th></th><th>Công đoạn</th><th>Tín hiệu</th><th>Hướng</th></tr>';
   R.forEach(r=>{h+='<tr><td class="'+(r[3]?'on':'')+'">'+(r[3]?'●':'○')+'</td><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>';});
   $('ioBody').innerHTML=h+'</table>';}
-function featText(){return '<strong>Yêu cầu khách:</strong> ① Gripper: 2 má kẹp mép trên tấm, mỗi má dày 5 mm vì khe giữa hai tấm chỉ '+(PITCH-32)+' mm (hành trình mở ±5 mm) · ② RFID: robot đọc thẻ của từng tấm lấy từ xe cấp liệu; mọi tấm đều đưa vào máy rửa → sấy → máy đo (không có tuyến đi thẳng từ xe cấp liệu sang máy đo) · ③ Xe rổ có chốt chặn + cảm biến vào vị trí, đẩy vào từ phía nhân viên (xe cấp liệu nằm trong hộp kín có cửa mở tay liên động; xe ra liệu có cửa mở tay cùng kiểu và cover) · ④ '+N+' tấm/rổ '+(N>5?'(đạt yêu cầu >5)':'(CHƯA đạt >5)')+'; mặt bằng cho tối đa ≈ 12 tấm/rổ (rổ dài 580 mm) · ⑤ bảng I/O bên trên.';}
+function featText(){return '<strong>Yêu cầu khách:</strong> ① Tool robot: 4 cốc hút trên cạnh trên của tấm và 4 cụm kẹp khí nén giữ hai mặt tấm; phôi xếp cao thấp xen kẽ 80 mm nên ngón kẹp lọt được với bước '+PITCH+' mm · ② RFID: robot đọc thẻ của từng tấm lấy từ xe cấp liệu; mọi tấm đều đưa vào máy rửa → sấy → máy đo (không có tuyến đi thẳng từ xe cấp liệu sang máy đo) · ③ Xe rổ có chốt chặn + cảm biến vào vị trí, đẩy vào từ phía nhân viên (xe cấp liệu nằm trong hộp kín có cửa mở tay liên động; xe ra liệu có cửa mở tay cùng kiểu và cover) · ④ '+N+' tấm/rổ '+(N>5?'(đạt yêu cầu >5)':'(CHƯA đạt >5)')+'; mặt bằng cho tối đa ≈ 12 tấm/rổ (rổ dài 580 mm) · ⑤ bảng I/O bên trên.';}
 
 function sumQ(f){const sv=sim.queue;sim.queue=[];let t=0;try{f();sim.queue.forEach(q=>t+=(q.d||0)+(q.w||0));}finally{sim.queue=sv;}return t;}
 function estimate(){const pr=prm(),sv={pr:sim.pr,ty:sim.insp.type,r:sim.insp.res};sim.pr=pr;sim.insp.type='A';
@@ -2717,7 +2728,8 @@ function eqRows(){const L=ARR[N],cs=centers(L),yb=cs[3]+L/2;
   ['Gá định vị phôi (trong máy rửa)','Gá đặt dọc trong mỗi khoang: đế + máng 40 mm, 4 trụ dẫn hướng, chặn cuối; tấm ĐỨNG, robot trượt vào dọc theo chiều dài tấm (tool nằm ngang, xoay 90°)','800 × 200 × 600 (tấm cao 650)','tâm mỗi khoang rửa A, B','2','Cửa khoang nâng lên cao 750 mm (trước 660) để tấm đứng 650 + má kẹp đi qua.'],
     ['Xe hàng NG','Như xe cấp liệu, chứa '+NG_N+' tấm không đạt; nằm giữa máy sấy và máy đo','750 × '+NG_L+' × 840',(NG_CX-375)+' ; '+(NG_CY-NG_L/2)+' … '+(NG_CY+NG_L/2),1,'Cách máy sấy '+gapTo('dry')+' mm, cách máy đo '+gapTo('insp')+' mm; cách tâm robot ≈ '+ngReach()+' m. Tay đẩy ở phía phải, hướng ra ô rào cạnh phải; chốt chặn + cảm biến phía robot.'],
     ['Xe rổ thu liệu A / B','Như xe cấp liệu, nhận tấm đã đo OK','750 × '+L+' × 840',(bx()-375)+' ; '+(cs[2]-L/2)+' … '+yb,2,'2 xe thu cách nhau 30 mm, cách xe cấp liệu '+(30+(compact?FGAP:0))+' mm.'],
-  ['Đầu đọc RFID','Đầu đọc tầm gần gắn trên tay robot, nhô sang bên của gripper, ăng-ten nhìn xuống thẻ ở đầu mép trên tấm; đọc trước khi kẹp','≈ 76 × 50 × 36','Trên tool robot',1,'Mỗi tấm 1 thẻ RFID loại gắn trên kim loại, chịu nước rửa và sấy, nằm ngoài vùng kẹp. Khi đọc, ăng-ten cách thẻ khoảng 80 mm. Model và tầm đọc là giả định, cần thử thực tế để không đọc nhầm tấm bên cạnh.'],
+  ['Tool robot (hút + kẹp)','Mặt bích + trụ giữa + thanh ngang; 4 cốc hút Ø25 có lò xo hút lên cạnh trên tấm, 4 cụm kẹp khí nén 2 ngón, má kẹp đầu bo tròn ăn xuống 65 mm','≈ 550 × 77 × 196 (cả ngón kẹp cao 261)','Trên mặt bích robot',1,'Dựng theo ảnh thiết kế tool, kích thước là ước lượng, chờ bản vẽ chính thức. Ngón kẹp mở mỗi bên 5 mm.'],
+  ['Đầu đọc RFID','Đầu đọc tầm gần trong hộp vàng ở đầu thanh ngang của tool, ăng-ten nhìn xuống thẻ ở đầu mép trên tấm; đọc trước khi hút và kẹp','≈ 100 × 50 × 64','Trên tool robot',1,'Mỗi tấm 1 thẻ RFID loại gắn trên kim loại, chịu nước rửa và sấy, nằm ngoài vùng hút và kẹp. Khi đọc, ăng-ten cách thẻ khoảng 80 mm. Model và tầm đọc là giả định, cần thử thực tế để không đọc nhầm tấm bên cạnh.'],
   ['Hàng rào','4 trụ góc + trụ mỗi ~1,2 m nhôm định hình 40×40, kính trong suốt 8 mm cố định; cửa trượt có khóa liên động chỉ ở cạnh trước, lối xe cấp/ra liệu và xe hàng NG có cửa mở tay','Chu vi 2440 × 4240 (tâm trụ)','Xem mô hình 3D',1,'Bao kín quanh máy; chỉ cửa cạnh trước (máy đo / tủ điện) mở được, cạnh sau và cạnh phải đóng kín; lối cấp liệu là hộp kín cửa mở tay, lối ra liệu có cửa mở tay cùng kiểu và cover, lối xe hàng NG có cửa mở tay cùng kiểu (kính phía trên từ cao 1,0 m), các ô còn lại cố định; phía trên đầu có tấm kính cover phủ toàn bộ cell.']];}
 function eqTable(){$('eqTbl').innerHTML='<tr><th>Thiết bị</th><th>Mô tả</th><th>Kích thước R × S × C (mm)</th><th>Vị trí X ; Y (mm, từ góc trái trên khung)</th><th>SL</th><th>Ghi chú</th></tr>'+eqRows().concat(feedRows(),cableRows(),airRows()).map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td class="num">'+r[2]+'</td><td class="num">'+r[3]+'</td><td class="num">'+r[4]+'</td><td>'+r[5]+'</td></tr>').join('');}
 function plan2d(){const el=$('plan2d');if(el.style.display==='none')return;const sc=.22,M=70,W=2400*sc+2*M+30,H=4200*sc+2*M+64,L=ARR[N],cs=centers(L),X=v=>M+v*sc,Y=v=>M+v*sc;
@@ -2829,7 +2841,7 @@ function eUpd(){const I=EQI[eSel];if(!I){eCheck();return;}const [X,Y]=I.get();
  selBoxG.position.set((X+I.w/2-CX)*mm,.014,(Y+I.d/2-CZ)*mm);selBoxG.scale.set(I.w*mm,1,I.d*mm);
  $('eX').value=X;$('eY').value=Y;eCheck();rbCheck();}
 function eMove(X,Y){const I=EQI[eSel];if(!I)return;X=Math.round(Math.min(2400-I.w,Math.max(0,X)));Y=Math.round(Math.min(4200-I.d,Math.max(0,Y)));I.set(X,Y);eUpd();}
-function eDone(){if(eSel==='wash'&&(WSH!==BSH||WSY!==BSY)){buildWasher(WSH,DSTYLE);Z_CLR=Z_FRONT+.83;resetSim();updStats();eUpd();}buildFence();buildCover();rbDone();}
+function eDone(){if(eSel==='wash'&&(WSH!==BSH||WSY!==BSY)){buildWasher(WSH,DSTYLE);Z_CLR=Z_FRONT+.775;resetSim();updStats();eUpd();}buildFence();buildCover();rbDone();}
 function setESel(n){eSel=n;['wash','dry','ng'].forEach(k=>{const b=$(k==='wash'?'tWash':k==='dry'?'tDry':'tNG');b.setAttribute('aria-pressed',String(n===k));b.textContent=(n===k?'Đang chọn ':'Chọn ')+EQI[k].nm;});
  ['eX','eY','eReset'].forEach(id=>{$(id).disabled=!n;});selBoxG.visible=!!n;if(n)setSel(false);eUpd();}
 function eHit(e){const I=EQI[eSel];rbRay(e);if(rbRC.intersectObjects(I.objs(),true).length)return true;
@@ -2864,7 +2876,7 @@ function oSave(){try{localStorage.setItem(O_KEY,JSON.stringify({r:HOMER,dry:EQI.
 function oLoad(){let v=null;try{v=JSON.parse(localStorage.getItem(O_KEY)||'null');}catch(_){}if(!v&&BAKED)v=BAKED;
  if(!v||!Array.isArray(v.r)||!Array.isArray(v.dry)||!Array.isArray(v.ng))return;
  HOMER=v.r.slice();EQI.dry.home=v.dry.slice();EQI.ng.home=v.ng.slice();
- moveRobot(HOMER[0],HOMER[1]);const s=eSel;eSel='dry';eMove(v.dry[0],v.dry[1]);eSel='ng';eMove(v.ng[0],v.ng[1]);if(Array.isArray(v.wash)){EQI.wash.home=v.wash.slice();eSel='wash';eMove(v.wash[0],v.wash[1]);buildWasher(WSH,DSTYLE);Z_CLR=Z_FRONT+.83;}eSel=s;eUpd();eDone();oRefresh();}
+ moveRobot(HOMER[0],HOMER[1]);const s=eSel;eSel='dry';eMove(v.dry[0],v.dry[1]);eSel='ng';eMove(v.ng[0],v.ng[1]);if(Array.isArray(v.wash)){EQI.wash.home=v.wash.slice();eSel='wash';eMove(v.wash[0],v.wash[1]);buildWasher(WSH,DSTYLE);Z_CLR=Z_FRONT+.775;}eSel=s;eUpd();eDone();oRefresh();}
 $('oOk').onclick=()=>{HOMER=[RB.x,RB.y];EQI.dry.home=EQI.dry.get().slice();EQI.ng.home=EQI.ng.get().slice();oSave();oRefresh();};
 $('oFactory').onclick=()=>{HOMER=ORG.r.slice();EQI.dry.home=ORG.dry.slice();EQI.ng.home=ORG.ng.slice();
  moveRobot(ORG.r[0],ORG.r[1]);const s=eSel;eSel='dry';eMove(ORG.dry[0],ORG.dry[1]);eSel='ng';eMove(ORG.ng[0],ORG.ng[1]);eSel=s;eUpd();eDone();try{localStorage.removeItem(O_KEY);}catch(_){}oRefresh();};
@@ -3064,7 +3076,7 @@ if(!reduce){$('tSim').click();}
 ['Dồn rổ về phía tủ điện','Pack baskets toward cabinet','料籃靠近電控櫃'],
 ['Yêu cầu khách','Customer req.','客戶需求'],
 ['Xe rổ + chốt định vị','Basket cart + locating pins','料籃車＋定位銷'],
-['🔍 Theo dõi gripper','🔍 Follow gripper','🔍 跟隨夾爪'],
+['🔍 Theo dõi tool robot','🔍 Follow robot tool','🔍 跟隨機器人工具'],
 ['Hiển thị','Display','顯示'],
 ['Nhãn','Labels','標籤'],
 ['Kích thước','Dimensions','尺寸'],
@@ -3179,10 +3191,10 @@ function qAdapt(dt){if(Q.busy||TYP){Q.acc=0;Q.n=0;return;}Q.acc+=dt;Q.n++;if(Q.a
   if(window.cabHMI)window.cabHMI(clock.elapsedTime);
   {const P0=IC.z+INSPD/2-.13;if(sim.scan){sim.ph+=dt*sim.speed;gantry.position.z=IC.z+.03+.28*Math.sin(sim.ph*1.2);headG.position.x=.32*Math.sin(sim.ph*3.3);}
    else{const k=Math.min(1,dt*(sim.on?sim.speed:1)*3);gantry.position.z+=(P0-gantry.position.z)*k;headG.position.x+=(0-headG.position.x)*k;}}
-  if(carry.visible){const o=sim.o,off=new V(0,-.4,0).lerp(new V(0,0,(o.tilt<0?1:o.fz)*.375),Math.abs(o.tilt));carry.rotation.set(o.tilt*rad,o.yaw,0);carry.position.set(tipW.x+off.x,tipW.y+off.y,tipW.z+off.z);}
+  if(carry.visible){const o=sim.o,off=new V(0,-.375,0).lerp(new V(0,0,(o.tilt<0?1:o.fz)*.375),Math.abs(o.tilt));carry.rotation.set(o.tilt*rad,o.yaw,0);carry.position.set(tipW.x+off.x,tipW.y+off.y,tipW.z+off.z);}
   {gripG.position.copy(tipW);gripG.rotation.set(sim.o.tilt*rad,sim.o.yaw,0);gripG.scale.y=1+sim.o.tilt*(-sim.o.fz-1);
    gripOpen+=((carry.visible?0:1)-gripOpen)*Math.min(1,dt*(sim.on?sim.speed:1)*6);
-   jaws.forEach((j,i)=>j.position.z=(i?1:-1)*(.0185+.005*gripOpen));qrBeam.visible=!!sim.qr;
+   jaws.forEach((j,i)=>j.position.z=(i?1:-1)*(.0156+.005*gripOpen));cupG.position.y=.0005;qrBeam.userData.set(!!sim.qr);
    if(followG){controls.target.lerp(tipW,.15);const w=tipW.clone();w.x+=.9;w.y+=.6;w.z+=1.1;camera.position.lerp(w,.08);}}
   {const h=hudText();if(hudEl.textContent!==h)hudEl.textContent=h;}
   {const q=Math.floor(clock.elapsedTime*4);if(q!==ioT){ioT=q;ioUpdate();{const ck=[N,$('oee').value,$('shH').value,$('shN').value,JSON.stringify(APPL),sim.total,Math.floor(sim.clock/6),RB.x,RB.y,DR.X,DR.Y,NG_CX,NG_CY,WSH,WSY,coverOn].join('|');if(ck!==CPK){CPK=ck;calcProd();}}
