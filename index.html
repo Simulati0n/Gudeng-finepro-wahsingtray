@@ -101,6 +101,8 @@ html.xemvideo{overflow:hidden;scrollbar-gutter:stable}
   </section>
   <section class="panel" id="ctl">
     <div class="row" id="paSel"><b>Phương án layout</b><span class="seg"><button class="chip" type="button" data-pa="1" aria-pressed="true">Phương án 1</button><button class="chip" type="button" data-pa="2" aria-pressed="false">Phương án 2 (khách gửi 30/12)</button></span></div>
+    <div class="row p2o"><b>Số tấm xe cấp liệu</b><button class="chip" type="button" data-n2="5" aria-pressed="true">5</button><button class="chip" type="button" data-n2="8" aria-pressed="false">8</button><button class="chip" type="button" data-n2="10" aria-pressed="false">10</button><button class="chip" type="button" data-n2="12" aria-pressed="false">12</button></div>
+    <div class="row p2o"><b>Đóng mở cửa</b><button class="chip" type="button" data-d2="F" aria-pressed="false">Mở cửa cấp liệu</button><button class="chip" type="button" data-d2="lid" aria-pressed="false">Mở nắp lật</button><button class="chip" type="button" data-d2="O" aria-pressed="false">Mở cửa ra liệu</button><button class="chip" type="button" data-view="out" aria-pressed="false">Góc nhìn xe ra liệu</button></div>
     <div class="row" id="simbar">
       <button class="chip main" id="tSim" aria-pressed="false">▶ Mô phỏng gắp–thả</button>
       <span class="seg" id="spdSeg"><button class="chip" data-sp="1" aria-pressed="false">1×</button><button class="chip" data-sp="2" aria-pressed="true">2×</button><button class="chip" data-sp="5" aria-pressed="false">5×</button><button class="chip" data-sp="10" aria-pressed="false">10×</button><button class="chip" data-sp="20" aria-pressed="false">20×</button></span>
@@ -202,8 +204,8 @@ html.xemvideo{overflow:hidden;scrollbar-gutter:stable}
   </section>
   <section id="stage"><div id="view"><div id="hud">Sẵn sàng</div><div id="err">Không mở được mô hình 3D. Hãy tải lại trang.</div></div><div id="plan2d"></div>
     <button type="button" id="vbtn" aria-haspopup="dialog"><i aria-hidden="true"><svg viewBox="0 0 18 20"><path d="M1 1v18l16-9z"/></svg></i><span><b id="vbT">Video giới thiệu</b><small>1:30</small></span></button></section>
-  <section class="panel p2o" id="pa2w"><h2>Điểm cần xử lý ở phương án 2</h2><div id="pa2"><ol><li>Chiều dài không còn khe hở: 1800 + 1500 + 900 = 4200 mm, đúng bằng khung. Chưa có chỗ cho ống nước, dây điện và bảo trì.</li><li>Khoảng 1500 mm giữa máy rửa và máy đo chưa đủ cho robot IRB 4600 với tool hiện tại: khớp 3 phải gập khoảng 92°, giới hạn là 75°. Tính gần đúng cần khoảng 1900 mm, cần kiểm tra bằng RobotStudio.</li><li>Máy sấy sâu 680 mm, tấm rộng 650 mm: mỗi bên chỉ còn 15 mm, chưa trừ bề dày vỏ máy.</li><li>Giá ra liệu đo theo hình chỉ khoảng 556 × 535 mm, nhỏ hơn tấm 650 × 750 mm. Cần khách cho kích thước thật.</li><li>Hình khách chưa có chỗ để hàng NG và chưa vẽ cửa ra vào. Vị trí cửa máy rửa trong mô hình là tạm tính.</li></ol></div></section>
-  <section class="panel p2o"><h2>Kích thước phương án 2</h2><div style="overflow:auto"><table class="tbl"><tr><th>Hạng mục</th><th>Rộng × sâu (mm)</th><th>Nguồn số liệu</th><th>Ghi chú phương án 2</th></tr><tr><td>Máy rửa (phương án 2)</td><td class="num">1800 × 1800</td><td>Khách ghi trên hình</td><td>Phương án 1 là 1800 × 900. Chiều cao 1500 mm là giả định.</td></tr><tr><td>Máy sấy (phương án 2)</td><td class="num">490 × 680</td><td>Khách ghi trên hình</td><td>Phương án 1 là 500 × 900. Chiều cao 1000 mm là giả định.</td></tr><tr><td>Máy đo 3D (phương án 2)</td><td class="num">1300 × 900</td><td>Khách ghi trên hình</td><td>Phương án 1 là 1300 × 1200. Chiều cao 1350 mm là giả định.</td></tr><tr><td>Khoảng cách máy rửa đến máy đo</td><td class="num">1500</td><td>Khách ghi trên hình</td><td>Phương án 1 là 1945 mm.</td></tr><tr><td>Khung cell</td><td class="num">2400 × 4200</td><td>Khách ghi trên hình</td><td>Trụ khung đặt theo hình khách. Chiều cao 2800 mm lấy theo phương án 1.</td></tr><tr><td>Tủ cấp liệu giữ ẩm</td><td class="num">715 × 1280</td><td class="tt">Tạm tính, chờ khách</td><td>Đo theo tỉ lệ trên hình khách.</td></tr><tr><td>Giá ra liệu</td><td class="num">556 × 535</td><td class="tt">Tạm tính, chờ khách</td><td>Đo theo tỉ lệ trên hình khách, nhỏ hơn tấm 650 × 750 mm.</td></tr><tr><td>Tủ điện (phương án 2)</td><td class="num">725 × 710</td><td class="tt">Tạm tính, chờ khách</td><td>Dùng cỡ tủ của phương án 1 để không chồng lên máy đo.</td></tr><tr><td>Robot ABB IRB 4600 và đế</td><td class="num">Ø500</td><td class="tt">Tạm tính, chờ khách</td><td>Đặt đúng tâm vùng Ø900 trên hình khách. Vùng Ø900 chỉ để minh họa.</td></tr><tr><td>Đầu đọc RFID</td><td class="num">–</td><td>Khách ghi trên hình</td><td>Khách đặt ở góc trái phía trước máy rửa. Phương án 1 đặt trên tool robot.</td></tr></table></div></section>
+  <section class="panel p2o" id="pa2w"><h2>Điểm cần xử lý ở phương án 2</h2><div id="pa2"><ol><li>Chiều dài không còn khe hở: 1800 + 1500 + 900 = 4200 mm, đúng bằng khung. Ống nước và dây điện phải đi hai bên hông và trên cao, chưa có chỗ mở máy để bảo trì.</li><li>Khoảng 1500 mm giữa máy rửa và máy đo chưa đủ cho robot IRB 4600 với tool hiện tại: khớp 3 phải gập khoảng 92°, giới hạn là 75°. Tính gần đúng cần khoảng 1900 mm, cần kiểm tra bằng RobotStudio.</li><li>Máy sấy sâu 680 mm, tấm rộng 650 mm: mỗi bên chỉ còn 15 mm, chưa trừ bề dày vỏ máy.</li><li>Hai bên cell đã kín chỗ. Với 12 tấm, xe ra liệu chỉ cách máy sấy và máy đo khoảng 95 mm mỗi phía, cover của xe cách đế robot khoảng 30 mm.</li><li>Phương án 2 không có xe NG, theo yêu cầu. Cần khách chốt hàng NG để ở đâu. Vị trí cửa máy rửa trong mô hình là tạm tính.</li></ol></div></section>
+  <section class="panel p2o"><h2>Kích thước phương án 2</h2><div style="overflow:auto"><table class="tbl"><tr><th>Hạng mục</th><th>Rộng × sâu (mm)</th><th>Nguồn số liệu</th><th>Ghi chú phương án 2</th></tr><tr><td>Máy rửa (phương án 2)</td><td class="num">1800 × 1800</td><td>Khách ghi trên hình</td><td>Phương án 1 là 1800 × 900. Chiều cao 1500 mm là giả định.</td></tr><tr><td>Máy sấy (phương án 2)</td><td class="num">490 × 680</td><td>Khách ghi trên hình</td><td>Phương án 1 là 500 × 900. Chiều cao 1000 mm là giả định.</td></tr><tr><td>Máy đo 3D (phương án 2)</td><td class="num">1300 × 900</td><td>Khách ghi trên hình</td><td>Phương án 1 là 1300 × 1200. Chiều cao 1350 mm là giả định.</td></tr><tr><td>Khoảng cách máy rửa đến máy đo</td><td class="num">1500</td><td>Khách ghi trên hình</td><td>Phương án 1 là 1945 mm.</td></tr><tr><td>Khung cell</td><td class="num">2400 × 4200</td><td>Khách ghi trên hình</td><td>Trụ khung đặt theo hình khách. Chiều cao 2800 mm lấy theo phương án 1.</td></tr><tr><td>Hộp cấp liệu kín, 1 xe</td><td class="num">843 × 335 / 475 / 555 / 655</td><td>Theo phương án 1</td><td>Chiều sâu theo số tấm 5 / 8 / 10 / 12. Có nắp lật tự động và cửa mở tay.</td></tr><tr><td>Xe ra liệu, 1 xe</td><td class="num">750 × 260 / 400 / 480 / 580</td><td>Theo phương án 1</td><td>Chiều sâu theo số tấm 5 / 8 / 10 / 12, bằng số tấm xe cấp. Người lấy hàng từ bên phải.</td></tr><tr><td>Điện, khí nén, nước, máy tạo ẩm, sàn hứng nước</td><td class="num">–</td><td>Theo phương án 1</td><td>Cùng loại và cùng cách đi như phương án 1, kéo tới vị trí máy mới.</td></tr><tr><td>Tủ điện (phương án 2)</td><td class="num">725 × 710</td><td class="tt">Tạm tính, chờ khách</td><td>Dùng cỡ tủ của phương án 1 để không chồng lên máy đo.</td></tr><tr><td>Robot ABB IRB 4600 và đế</td><td class="num">Ø500</td><td class="tt">Tạm tính, chờ khách</td><td>Đặt đúng tâm vùng Ø900 trên hình khách. Vùng Ø900 chỉ để minh họa.</td></tr><tr><td>Đầu đọc RFID</td><td class="num">–</td><td>Khách ghi trên hình</td><td>Khách đặt ở góc trái phía trước máy rửa. Phương án 1 đặt trên tool robot.</td></tr></table></div></section>
   <section class="panel" id="prod"><h2>Tính sản lượng</h2>
     <div class="row" style="margin-bottom:8px"><label>Giờ làm/ca <input autocomplete="off" data-gramm="false" data-lpignore="true" data-1p-ignore id="shH" type="number" value="8" min="1" max="24"></label><label>Số ca/ngày <input autocomplete="off" data-gramm="false" data-lpignore="true" data-1p-ignore id="shN" type="number" value="2" min="1" max="3"></label><label>Hiệu suất OEE (%) <input autocomplete="off" data-gramm="false" data-lpignore="true" data-1p-ignore id="oee" type="number" value="85" min="10" max="100"></label><span style="font-size:12px;color:var(--mut)">Thời gian rửa/đo/sấy chỉnh ở hàng "Quy trình" phía trên, bấm "Xác nhận thay đổi" để áp dụng.</span></div>
     <div id="prodOut" class="cards"></div></section>
@@ -1863,7 +1865,7 @@ function buildBaskets(){
 }
 // ---------- XE CHỨA HÀNG NG: 6 vị trí, cùng kiểu xe rổ; đặt giữa máy sấy (Y 2352) và máy đo (Y 3154) ----------
 let ngPlates=[];
-const NG_N=6,NG_L=310;let NG_CX=1914,NG_CY=2690,ngObjs=[];   // mm: tâm X, tâm Y (750 × 310, mép phải thẳng hàng với máy sấy/máy đo)
+const NG_N=6;let NG_L=310,NG_CX=1914,NG_CY=2690,ngObjs=[];   // mm: tâm X, tâm Y (750 × 310, mép phải thẳng hàng với máy sấy/máy đo)
 function buildNG(){
   const _c=[bg.children.length,cartG.children.length,bl.children.length];
   const trayM=mat(dark?0x56627a:0x8d99ae),postM=mat(dark?0x7a869e:0x5c6880),cm=mat(0x2a3345),ty=mat(0xf2c200,{roughness:.7}),or=mat(0xff7a1a,{roughness:.5}),led=mat(0xe03a3a,{emissive:0xc02020,emissiveIntensity:.9});
@@ -2996,56 +2998,86 @@ if(!reduce){$('tSim').click();}
 // ---------- đa ngôn ngữ: Tiếng Việt / English / 繁體中文 (臺灣) ----------
 {const D=[
 ["Khoảng 1500 mm giữa máy rửa và máy đo chưa đủ cho robot IRB 4600 với tool hiện tại: khớp 3 phải gập khoảng 92°, giới hạn là 75°. Tính gần đúng cần khoảng 1900 mm, cần kiểm tra bằng RobotStudio.", "The 1500 mm between washer and inspection machine is not enough for the IRB 4600 with the current tool: axis 3 would have to bend to about 92°, the limit is 75°. By approximate calculation about 1900 mm is needed, to be verified in RobotStudio.", "清洗機與檢查機間距 1500 mm，不足以讓 IRB 4600 搭配現有夾具作業：第 3 軸需彎曲約 92°，上限為 75°。概算約需 1900 mm，須以 RobotStudio 驗證。"],
-["Chiều dài không còn khe hở: 1800 + 1500 + 900 = 4200 mm, đúng bằng khung. Chưa có chỗ cho ống nước, dây điện và bảo trì.", "No spare length: 1800 + 1500 + 900 = 4200 mm, exactly the frame length. There is no room for pipes, cables or maintenance.", "長度方向無餘裕：1800 + 1500 + 900 = 4200 mm，剛好等於框架長度，沒有配管、配線與維修空間。"],
-["Giá ra liệu đo theo hình chỉ khoảng 556 × 535 mm, nhỏ hơn tấm 650 × 750 mm. Cần khách cho kích thước thật.", "Scaled from the drawing, the outfeed rack is only about 556 × 535 mm, smaller than the 650 × 750 mm plate. The real size is needed from the customer.", "依圖面比例，出料料架僅約 556 × 535 mm，小於 650 × 750 mm 的板件，需客戶提供實際尺寸。"],
-["Hình khách chưa có chỗ để hàng NG và chưa vẽ cửa ra vào. Vị trí cửa máy rửa trong mô hình là tạm tính.", "The customer drawing shows no place for NG parts and no access doors. The washer door position in this model is an assumption.", "客戶圖面未標示 NG 品放置區與出入門。模型中清洗機門的位置為暫定。"],
+["Chiều dài không còn khe hở: 1800 + 1500 + 900 = 4200 mm, đúng bằng khung. Ống nước và dây điện phải đi hai bên hông và trên cao, chưa có chỗ mở máy để bảo trì.", "No spare length: 1800 + 1500 + 900 = 4200 mm, exactly the frame length. Pipes and cables have to run along the sides and overhead, and there is no room to open the machines for maintenance.", "長度方向無餘裕：1800 + 1500 + 900 = 4200 mm，剛好等於框架長度。水管與電線須走兩側與上方，且無設備維修空間。"],
+["Hai bên cell đã kín chỗ. Với 12 tấm, xe ra liệu chỉ cách máy sấy và máy đo khoảng 95 mm mỗi phía, cover của xe cách đế robot khoảng 30 mm.", "Both sides of the cell are full. With 12 plates the outfeed cart is only about 95 mm from the dryer and from the inspection machine, and its cover is about 30 mm from the robot base.", "工作站兩側空間已滿。12 片時出料車與吹乾機、檢查機各僅約 95 mm，其防護罩距機器人底座約 30 mm。"],
+["Phương án 2 không có xe NG, theo yêu cầu. Cần khách chốt hàng NG để ở đâu. Vị trí cửa máy rửa trong mô hình là tạm tính.", "Option 2 has no NG cart, as requested. The customer needs to decide where NG parts go. The washer door position in this model is an assumption.", "方案 2 依需求不設 NG 車，NG 品放置方式待客戶確認。模型中清洗機門的位置為暫定。"],
 ["Phương án 2 dựng theo hình khách gửi ngày 30/12/2026. Robot đứng yên, chưa có mô phỏng gắp tấm.", "Option 2 follows the drawing sent by the customer on 30 Dec 2026. The robot is static; pick-and-place is not simulated yet.", "方案 2 依客戶 2026/12/30 提供的圖面建立。機器人為靜態，尚未模擬取放。"],
+["Chiều sâu theo số tấm 5 / 8 / 10 / 12, bằng số tấm xe cấp. Người lấy hàng từ bên phải.", "Depth for 5 / 8 / 10 / 12 plates, same count as the infeed cart. Operator unloads from the right.", "深度依 5 / 8 / 10 / 12 片，與入料車相同。人員由右側取料。"],
 ["Máy sấy sâu 680 mm, tấm rộng 650 mm: mỗi bên chỉ còn 15 mm, chưa trừ bề dày vỏ máy.", "The dryer is 680 mm deep and the plate is 650 mm wide: only 15 mm is left on each side, before the housing thickness.", "吹乾機深 680 mm、板件寬 650 mm：每側僅剩 15 mm，且尚未扣除外殼厚度。"],
 ["Khách đặt ở góc trái phía trước máy rửa. Phương án 1 đặt trên tool robot.", "The customer places it at the front left corner of the washer. In option 1 it is on the robot tool.", "客戶置於清洗機左前角。方案 1 則裝在機器人夾具上。"],
+["Chiều sâu theo số tấm 5 / 8 / 10 / 12. Có nắp lật tự động và cửa mở tay.", "Depth for 5 / 8 / 10 / 12 plates. Automatic flip lid and manual door.", "深度依 5 / 8 / 10 / 12 片。附自動掀蓋與手動門。"],
 ["Trụ khung đặt theo hình khách. Chiều cao 2800 mm lấy theo phương án 1.", "Posts placed as on the customer drawing. The 2800 mm height is taken from option 1.", "立柱位置依客戶圖面，高度 2800 mm 沿用方案 1。"],
 ["Đặt đúng tâm vùng Ø900 trên hình khách. Vùng Ø900 chỉ để minh họa.", "Placed at the centre of the Ø900 zone on the customer drawing. The Ø900 zone is schematic.", "置於客戶圖面 Ø900 區域中心。Ø900 為示意區。"],
+["Cùng loại và cùng cách đi như phương án 1, kéo tới vị trí máy mới.", "Same type and routing method as option 1, extended to the new machine positions.", "型式與走線方式同方案 1，延伸至新設備位置。"],
 ["Phương án 1 là 1300 × 1200. Chiều cao 1350 mm là giả định.", "Option 1 is 1300 × 1200. The 1350 mm height is assumed.", "方案 1 為 1300 × 1200。高度 1350 mm 為假設值。"],
 ["Phương án 1 là 1800 × 900. Chiều cao 1500 mm là giả định.", "Option 1 is 1800 × 900. The 1500 mm height is assumed.", "方案 1 為 1800 × 900。高度 1500 mm 為假設值。"],
 ["Phương án 1 là 500 × 900. Chiều cao 1000 mm là giả định.", "Option 1 is 500 × 900. The 1000 mm height is assumed.", "方案 1 為 500 × 900。高度 1000 mm 為假設值。"],
-["Đo theo tỉ lệ trên hình khách, nhỏ hơn tấm 650 × 750 mm.", "Scaled from the customer drawing, smaller than the 650 × 750 mm plate.", "依客戶圖面比例量測，小於 650 × 750 mm 的板件。"],
 ["Dùng cỡ tủ của phương án 1 để không chồng lên máy đo.", "Cabinet size from option 1, so it does not overlap the inspection machine.", "沿用方案 1 的電控櫃尺寸，避免與檢查機重疊。"],
 ["Nét đứt cam: khách chưa ghi kích thước, đang tạm tính", "Orange dashed: size not given by the customer, provisional", "橘色虛線：客戶未標尺寸，為暫定值"],
+["Điện, khí nén, nước, máy tạo ẩm, sàn hứng nước", "Power, compressed air, water, humidifier, drain floor", "電力、壓縮空氣、水、加濕機、接水台"],
 ["Khoảng cách máy rửa đến máy đo", "Washer to inspection machine", "清洗機至檢查機間距"],
-["Đo theo tỉ lệ trên hình khách.", "Scaled from the customer drawing.", "依客戶圖面比例量測。"],
 ["Đầu đọc RFID (trên tay robot)", "RFID reader (on robot tool)", "RFID 讀取器（機器人夾具上）"],
 ["Phương án 2 (khách gửi 30/12)", "Option 2 (customer, 30 Dec)", "方案 2（客戶 12/30 提供）"],
-["Tủ cấp liệu giữ ẩm (tạm tính)", "Humidified infeed cabinet (provisional)", "加濕入料櫃（暫定）"],
+["Ống khí → chốt định vị xe cấp", "Air line → infeed cart docking", "氣管 → 入料車定位"],
 ["Điểm cần xử lý ở phương án 2", "Open points in option 2", "方案 2 待處理事項"],
+["Ống khí máy sấy → xe ra liệu", "Air line dryer → outfeed cart", "吹乾機氣管 → 出料車"],
 ["Robot ABB IRB 4600 và đế", "ABB IRB 4600 robot and base", "ABB IRB 4600 機器人與底座"],
 ["Máy đo 3D (phương án 2)", "3D inspection machine", "3D 檢查機"],
 ["Phương án 1 là 1945 mm.", "Option 1 is 1945 mm.", "方案 1 為 1945 mm。"],
 ["Kích thước phương án 2", "Option 2 dimensions", "方案 2 尺寸"],
-["Giá ra liệu (tạm tính)", "Outfeed rack (provisional)", "出料料架（暫定）"],
+["Hộp cấp liệu kín, 1 xe", "Sealed infeed box, 1 cart", "密閉供料箱，1 台車"],
 ["Máy rửa (phương án 2)", "Washer", "清洗機"],
 ["Máy sấy (phương án 2)", "Dryer", "吹乾機"],
 ["Tủ điện (phương án 2)", "Electrical cabinet", "配電控制箱"],
 ["Vùng robot, minh họa", "Robot zone, schematic", "機器人示意區"],
+["Xe cấp liệu · 10 tấm", "Infeed cart · 10 plates", "入料車 · 10 片"],
+["Xe cấp liệu · 12 tấm", "Infeed cart · 12 plates", "入料車 · 12 片"],
 ["Ghi chú phương án 2", "Notes", "備註"],
 ["Khách ghi trên hình", "Stated on customer drawing", "客戶圖面標示"],
 ["Tạm tính, chờ khách", "Provisional, awaiting customer", "暫定，待客戶確認"],
 ["Máy rửa cách máy đo", "Washer to inspection machine", "清洗機至檢查機"],
-["tạm tính 715 × 1280", "provisional 715 × 1280", "暫定 715 × 1280"],
-["Tủ cấp liệu giữ ẩm", "Humidified infeed cabinet", "加濕器入料櫃"],
+["Góc nhìn xe ra liệu", "Outfeed cart view", "出料車視角"],
+["Xe cấp liệu · 5 tấm", "Infeed cart · 5 plates", "入料車 · 5 片"],
+["Xe cấp liệu · 8 tấm", "Infeed cart · 8 plates", "入料車 · 8 片"],
+["Xe ra liệu · 10 tấm", "Outfeed cart · 10 plates", "出料車 · 10 片"],
+["Xe ra liệu · 12 tấm", "Outfeed cart · 12 plates", "出料車 · 12 片"],
 ["Máy đo kiểm tra 3D", "3D inspection machine", "3D 檢查機"],
 ["Tủ điện (tạm tính)", "Electrical cabinet (provisional)", "配電控制箱（暫定）"],
-["tạm tính 556 × 535", "provisional 556 × 535", "暫定 556 × 535"],
 ["tạm tính 725 × 710", "provisional 725 × 710", "暫定 725 × 710"],
+["Số tấm xe cấp liệu", "Plates per infeed cart", "入料車片數"],
+["Xe ra liệu · 5 tấm", "Outfeed cart · 5 plates", "出料車 · 5 片"],
+["Xe ra liệu · 8 tấm", "Outfeed cart · 8 plates", "出料車 · 8 片"],
+["Đóng cửa cấp liệu", "Close infeed door", "關閉入料門"],
+["Máy tạo ẩm (treo)", "Humidifier (hung)", "加濕機（吊掛）"],
+["Xe ra liệu, 1 xe", "Outfeed cart, 1 unit", "出料車，1 台"],
+["Theo phương án 1", "As option 1", "同方案 1"],
 ["Phương án layout", "Layout option", "佈局方案"],
+["Đóng cửa ra liệu", "Close outfeed door", "關閉出料門"],
+["hộp kín · 10 tấm", "sealed box · 10 plates", "密閉箱 · 10 片"],
+["hộp kín · 12 tấm", "sealed box · 12 plates", "密閉箱 · 12 片"],
 ["Rộng × sâu (mm)", "Width × depth (mm)", "寬 × 深 (mm)"],
+["Mở cửa cấp liệu", "Open infeed door", "開啟入料門"],
+["hộp kín · 5 tấm", "sealed box · 5 plates", "密閉箱 · 5 片"],
+["hộp kín · 8 tấm", "sealed box · 8 plates", "密閉箱 · 8 片"],
 ["Robot đứng yên", "Static robot", "機器人（靜態）"],
+["Mở cửa ra liệu", "Open outfeed door", "開啟出料門"],
 ["Nguồn số liệu", "Source", "數據來源"],
 ["Hiện hàng rào", "Show fence", "顯示圍欄"],
+["· tuyến 3,2 m", "· route 3.2 m", "· 路徑 3.2 m"],
+["1 xe · 10 tấm", "1 cart · 10 plates", "1 台車 · 10 片"],
+["1 xe · 12 tấm", "1 cart · 12 plates", "1 台車 · 12 片"],
 ["Đầu đọc RFID", "RFID reader", "RFID 讀取器"],
-["Giá ra liệu", "Outfeed rack", "出料料架"],
+["Đóng nắp lật", "Close flip lid", "關閉掀蓋"],
+["1 xe · 5 tấm", "1 cart · 5 plates", "1 台車 · 5 片"],
+["1 xe · 8 tấm", "1 cart · 8 plates", "1 台車 · 8 片"],
 ["Máy sấy khô", "Dryer", "吹乾機"],
 ["Ẩn hàng rào", "Hide fence", "隱藏圍欄"],
 ["Phương án 1", "Option 1", "方案 1"],
+["Đóng mở cửa", "Open / close doors", "開關門"],
+["Xe cấp liệu", "Infeed cart", "入料車"],
 ["Khung cell", "Cell frame", "工作站框架"],
+["Mở nắp lật", "Open flip lid", "開啟掀蓋"],
+["Xe ra liệu", "Outfeed cart", "出料車"],
 ["Hạng mục", "Item", "項目"],
 ['Layout 3D – Cell rửa, sấy, kiểm tra tấm thép','Layout 3D – Steel plate wash, dry & inspection cell','3D 佈局 – 鋼板清洗、烘乾、檢測工作站'],
 ["Video giới thiệu", "Introduction video", "介紹影片"],
@@ -3237,9 +3269,10 @@ const BAT=(()=>{const LY=8,BG=new THREE.Group();BG.name='BAT';BG.matrixAutoUpdat
  return {sync,off,list,get on(){return on;}};})();
 const hudEl=$('hud'),clock=new THREE.Clock();
 // ---------- PHƯƠNG ÁN 2: layout khách gửi 30/12/2026. Nhóm vật thể riêng, robot đứng yên; bật thì ẩn vật thể phương án 1 và dừng vòng mô phỏng, tắt thì trả lại nguyên trạng ----------
-PA2=(()=>{const P={on:false,views:{iso:[[3.7,4.8,7.2],[0,.7,.2]],top:[[0,11.5,.31],[0,0,.3]],front:[[0,3,11],[0,.6,.3]],side:[[11,3.2,.3],[0,.6,.3]],wash:[[-2.6,4.4,1.9],[0,.8,-.9]],insp:[[2,2.3,4.7],[.46,.8,1.65]],robot:[[3.3,3.1,.9],[0,1.05,.35]]}},G=new THREE.Group();let hid=null;
+PA2=(()=>{const P={on:false,views:{iso:[[3.7,4.8,7.2],[0,.7,.2]],top:[[0,11.5,.31],[0,0,.3]],front:[[0,3,11],[0,.6,.3]],side:[[11,3.2,.3],[0,.6,.3]],feed:[[-3.4,2.7,2.3],[-.6,.8,.3]],out:[[3.6,2.5,2.4],[.7,.6,.8]],cable:[[3.6,5.2,4.6],[0,1.4,.4]],wash:[[-2.6,4.4,1.9],[0,.8,-.9]],insp:[[2,2.3,4.7],[.46,.8,1.65]],robot:[[3.3,3.1,.9],[0,1.05,.35]]}},G=new THREE.Group();let hid=null;
  // số khách ghi trên hình: W, S, Y, F, R; T = tạm tính (khách chưa ghi số)
- const E={wash:[300,0,1800,1800],dry:[1850,1850,490,680],feed:[85,1850,715,1280],out:[1785,2600,556,535],insp:[1010,3300,1300,900],cab:[10,3480,725,710]},RX2=1211,RY2=2550;
+ const E={wash:[300,0,1800,1800],dry:[1850,1850,490,680],insp:[1010,3300,1300,900],cab:[10,3480,725,710]},RX2=1211,RY2=2550,FY=2195,OX=1985,OY=2915;   // FY: tâm xe cấp; OX, OY: tâm xe ra (mm)
+ let N2=5,D=null,PL={},N1=0;const ACT={lid:0,F:0,O:0},CUR={lid:0,F:0,O:0},LV={};
  const tb='#ffb020',lb=(zh,vi,X,Y,h,s,w)=>{const l=label(zh,vi,{s:s||.7,w:w||640});l.position.set(YM(X),h,ZM(Y));KEEP.add(l);G.add(l);return l;};
  const cl=(o,skip)=>{if(!o.visible||o.isSprite||o.isLight||o.isPoints||o.isInstancedMesh||(skip&&skip(o)))return null;const c=o.isMesh?new THREE.Mesh(o.geometry,o.material):o.isLineSegments?new THREE.LineSegments(o.geometry,o.material):o.isGroup?new THREE.Group():null;if(!c)return null;
   c.position.copy(o.position);c.quaternion.copy(o.quaternion);c.scale.copy(o.scale);c.castShadow=o.castShadow;c.receiveShadow=o.receiveShadow;c.renderOrder=o.renderOrder;o.children.forEach(k=>{const q=cl(k,skip);if(q)c.add(q);});return c;};
@@ -3252,12 +3285,6 @@ PA2=(()=>{const P={on:false,views:{iso:[[3.7,4.8,7.2],[0,.7,.2]],top:[[0,11.5,.3
   // máy sấy 490 × 680
   {const [X,Y,w,d]=E.dry,g=HM(0xf2cf3a,{transparent:true,opacity:.42,depthWrite:false});edges(B(X,X+w,Y,Y+d,0,1,g),0x2a3345,.7);B(X+175,X+w-175,Y+10,Y+d-10,1,1.004,dk);
    [-50,50].forEach(q=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,(d-60)*mm,24),nozMat);c.rotation.x=rad;c.position.set(YM(X+w/2+q),.74,ZM(Y+d/2));G.add(c);});}
-  // tủ cấp liệu giữ ẩm (tạm tính)
-  {const [X,Y,w,d]=E.feed,H=1;edges(B(X,X+w,Y,Y+d,.06,H,hbPC),0xa6e3d6,.7);[[0,0],[1,0],[0,1],[1,1],[0,.5],[1,.5]].forEach(q=>B(X+q[0]*(w-30),X+q[0]*(w-30)+30,Y+q[1]*(d-30),Y+q[1]*(d-30)+30,0,H,hbAl));
-   [Y,Y+d-30].forEach(y=>B(X,X+w,y,y+30,H-.03,H,hbAl));[X,X+w-30].forEach(x=>{B(x,x+30,Y,Y+d,H-.03,H,hbAl);B(x,x+30,Y,Y+d,.03,.06,hbAl);});B(X+10,X+w-10,Y+10,Y+d-10,.05,.06,hbSs);
-   for(let i=0;i<5;i++)wpMesh('N',mat(COL.F,{roughness:.35,metalness:.35}),YM(X+w/2),.45,ZM(Y+d/2+(i-2)*PITCH),G,0x1a2233,.5);}
-  // giá ra liệu (tạm tính)
-  {const [X,Y,w,d]=E.out;[[0,0],[1,0],[0,1],[1,1]].forEach(q=>B(X+q[0]*(w-30),X+q[0]*(w-30)+30,Y+q[1]*(d-30),Y+q[1]*(d-30)+30,0,.8,grn2));[.06,.42].forEach(h=>B(X,X+w,Y,Y+d,h,h+.025,grn2));}
   // máy đo 1300 × 900 (thu độ sâu từ mô hình 1300 × 1200), tủ điện
   {const g=new THREE.Group();PI1.forEach(o=>{const c=cl(o);if(c)g.add(c);});g.scale.z=.75;g.position.set((1660-1637)*mm,0,ZM(3750)-.75*ZM(3470));G.add(g);G.add(cl(CABG));}
   // robot đứng yên + tool (đầu đọc RFID bỏ khỏi tool vì khách đặt ở máy rửa)
@@ -3273,21 +3300,84 @@ PA2=(()=>{const P={on:false,views:{iso:[[3.7,4.8,7.2],[0,.7,.2]],top:[[0,11.5,.3
    ps.forEach(p=>{alu(H,'v',.04,YM(p[0]+(p[0]===0?-20:p[0]===2400?20:0)),H/2,ZM(p[1]+(p[1]===0?-20:p[1]===4200?20:0)),F);});
    [.02,H-.02].forEach(h=>{[-20,4220].forEach(y=>alu(2.4,'x',.04,0,h,ZM(y),F));[-20,2420].forEach(x=>alu(4.2,'z',.04,YM(x),h,0,F));});
    for(let i=0;i<4;i++)[-20,4220].forEach(y=>mika(.56,H-.08,YM(i*600+300),H/2,ZM(y),F));
-   for(let i=0;i<5;i++)[-20,2420].forEach(x=>{const m=mika(.8,H-.08,YM(x),H/2,ZM(i*840+420),F);m.rotation.y=rad;});}
+   for(let i=0;i<5;i++)[-20,2420].forEach(x=>{if(i===3||(i===2&&x<0))return;   // khoang có cửa xe: dựng trong carts()
+    const m=mika(.8,H-.08,YM(x),H/2,ZM(i*840+420),F);m.rotation.y=rad;});}
   // thước 1500 mm giữa máy rửa và máy đo
   B(1690,1702,1800,3300,.012,.018,red);[1800,3300].forEach(y=>B(1640,1752,y-(y>2000?10:0),y+(y>2000?0:10),.012,.02,red));
   lb('清洗機 1800 × 1800','Máy rửa',1200,800,1.78,.95);lb('吹乾機 490 × 680','Máy sấy khô',2095,2190,1.2,.7);lb('3D 檢查機 1300 × 900','Máy đo kiểm tra 3D',1660,3800,1.62,.85);
-  lb('加濕器入料櫃','Tủ cấp liệu giữ ẩm (tạm tính)',442,2700,1.2,.75);lb('出料料架','Giá ra liệu (tạm tính)',2063,2880,1,.65);lb('配電控制箱','Tủ điện (tạm tính)',372,3835,2.25,.7);
-  lb('RFID 讀取器','Đầu đọc RFID',560,1700,1.68,.5);lb('間距 1500 mm','Máy rửa cách máy đo',1696,3000,.14,.55);lb('Ø900 示意區','Vùng robot, minh họa',1211,3120,.1,.5);lb('ABB IRB 4600','Robot đứng yên',1211,2550,2.75,.6);}
+  lb('配電控制箱','Tủ điện (tạm tính)',372,3835,2.25,.7);
+  lb('RFID 讀取器','Đầu đọc RFID',620,1700,1.68,.5);lb('間距 1500 mm','Máy rửa cách máy đo',1696,3000,.14,.55);lb('Ø900 示意區','Vùng robot, minh họa',1211,3120,.1,.5);lb('ABB IRB 4600','Robot đứng yên',1211,2550,2.75,.6);}
+ // ---------- phần lấy từ phương án 1, đặt theo vị trí phương án 2: xe cấp + hộp kín, xe ra, máy tạo ẩm, điện, khí, nước, sàn hứng nước ----------
+ const steal=(g,to)=>{[...g.children].forEach(c=>to.add(c));return to;};
+ const cenY=o=>{const b=new THREE.Box3().setFromObject(o);return (b.min.z+b.max.z)/2/mm+CZ;};
+ // chép nhóm: điểm (px,py) của bản gốc → (qx,qy), rot = xoay quanh trục đứng
+ const put=(list,px,py,qx,qy,rot)=>{const g=new THREE.Group(),k=new THREE.Group();k.position.set(-YM(px),0,-ZM(py));list.forEach(o=>{const c=cl(o);if(c){if(o.isGroup)c.position.set(0,0,0);k.add(c);}});g.add(k);g.position.set(YM(qx),0,ZM(qy));g.rotation.y=rot;return g;};
+ function carts(){const L=ARR[N],cs=centers(L),out=new THREE.Group(),pv=[],show=(p,v)=>{pv.push([p,p.visible]);p.visible=v;};
+  LOGK.forEach(k=>LOG.mv[k].forEach(g=>show(g,true)));B.Fin.plates.forEach(p=>show(p,true));B.Aout.plates.forEach(p=>show(p,false));
+  const fl=cartG.children.filter(o=>o.isMesh&&!ngObjs.includes(o)),near=i=>fl.filter(o=>Math.abs(cenY(o)-cs[i])<L/2+32);
+  out.add(put([...LOG.mv.Fin.slice(0,2),...near(1)],bx(),cs[1],415,FY,0));
+  out.add(put([...LOG.mv.Aout.slice(0,2),...near(2)],bx(),cs[2],OX,OY,Math.PI));
+  pv.forEach(q=>q[0].visible=q[1]);return out;}
+ function dyn(){if(D){G.remove(D.g);D.g.traverse(o=>{KEEP.delete(o);});}const L=ARR[N];D={g:new THREE.Group(),hb:new THREE.Group(),ag:new THREE.Group(),cg:new THREE.Group(),dr:new THREE.Group(),wt:new THREE.Group(),ct:null,fr:new THREE.Group()};
+  D.ct=carts();
+  // đổi tạm tham số sang phương án 2, gọi đúng các hàm dựng của phương án 1, lấy vật thể ra rồi trả tham số về
+  const c0=centers,l0=label,sv={x:RB.x,y:RB.y,dx:DR.X,dy:DR.Y,WSH,WSY,WYF,NG_CX,NG_CY,NG_L,compact},cur=[hbLid.F,hbMan.F,hbOut.A,hbOut.B,hbNG].map(o=>[o,o.cur]);cur.forEach(o=>o[0].cur=0);
+  const LM=[['Ống khí → chốt định vị 3 xe liệu','氣管 → 入料車','Ống khí → chốt định vị xe cấp'],['Ống khí máy sấy → xe NG','氣管 → 出料車','Ống khí máy sấy → xe ra liệu']];
+  try{label=(zh,vi,o)=>{const m=LM.find(q=>String(vi).startsWith(q[0]));return m?l0(m[1],m[2]+vi.slice(m[0].length),o):l0(zh,vi,o);};
+   compact=true;RB.x=RX2;RB.y=RY2;DR.X=1840;DR.Y=1650;WSH=200;WSY=0;WYF=1800;
+   const box=()=>[FY-L-54,FY,FY+L+70,FY+2*L+140];centers=box;
+   const d=hbDim();PL.d=d;PL.hum=humPlan();buildFeedBox();if(ngDG)hbG.remove(ngDG);[...hbG.children].forEach(o=>{if(o.isMesh||o.isGroup||o.isLineSegments){if(cenY(o)>d.Y1+14)hbG.remove(o);}});LV.fl=hbLid.F.fl;LV.F=hbMan.F.leaves;steal(hbG,D.hb);
+   PL.drip=dripRects();buildDrip();steal(dripG,D.dr);PL.wat=waterPlan();buildWater();steal(wtG,D.wt);
+   WSY=900;centers=()=>[0,FY,5010-FY,5010-FY+500];PL.cab=cablePlan();NG_CX=OX;NG_CY=OY;NG_L=L;
+   const ap=airPlan;airPlan=()=>{centers=()=>[0,FY];const q=ap();centers=()=>[0,FY,5010-FY,5010-FY+500];return q;};
+   try{PL.air=airPlan();buildCables();}finally{airPlan=ap;}
+   steal(cg,D.cg);steal(ag,D.ag);
+  }finally{centers=c0;label=l0;RB.x=sv.x;RB.y=sv.y;DR.X=sv.dx;DR.Y=sv.dy;({WSH,WSY,WYF,NG_CX,NG_CY,NG_L,compact}=sv);cur.forEach(o=>o[0].cur=o[1]);
+   buildFeedBox();buildDrip();buildWater();buildCables();hide1();}
+  const g=D.g,F=D.fr,B2=(a,b,c,e,h0,h1,m,k)=>bxx(a,b,c,e,h0,h1,m,k||F),w=L+30,H=2.8,Gl=(x,a,b,h0,h1)=>{if(b-a<25)return;const m=mika((b-a)*mm,h1-h0,YM(x),(h0+h1)/2,ZM((a+b)/2),F);m.rotation.y=rad;};
+  // ống nối dài từ máng tới máy đo (máy đo phương án 2 lệch 23 mm)
+  bxx(987,1012,3950,3980,.47,.53,cBox,D.cg);
+  // khoang cửa: cấp liệu (trái), ra liệu (phải); khoang trái thứ hai là kính liền
+  const dr=PL.d,bay=(x,a,b,p,q)=>{Gl(x,a,b,1.02,H-.04);B2(x-10,x+10,a,b,.985,1.015,alM);Gl(x,a,p,.02,.98);Gl(x,q,b,.02,.98);};
+  bay(-20,1700,2500,dr.Y0-12,dr.Y1+14);Gl(-20,2540,3340,.02,H-.04);bay(2420,2540,3340,OY-w/2-18,OY+w/2+18);
+  const door=(X,y,wd,sg,k)=>{const o={cur:0,leaves:[]};manLeaf(X,y-wd/2,wd,o,sg,F);LV[k]=o.leaves;[-1,1].forEach(s=>{const e=y+s*(wd/2+8);B2(sg<0?-28:2404,sg<0?-4:2428,e-7,e+7,.004,.985,hbAl);});const lx=sg<0?-14:2404;B2(lx,lx+10,y-wd/2+16,y+wd/2-16,HBF,HBF+.014,HM(0x222222,{emissive:0x2fe07a,emissiveIntensity:1.2}));};
+  door(2412,OY,w,1,'O');
+  // cover xe ra liệu: 2 vách bên, viền nóc chừa miệng cho robot đặt
+  {const cv=D.cv=new THREE.Group(),sm=HM(0xeaf7f5,{roughness:.02,metalness:0,transparent:true,opacity:.1,side:THREE.DoubleSide,depthWrite:false}),y0=OY-L/2-30,y1=OY+L/2+30,q=(...a)=>{const b=bxx(...a,cv);if(b.material.transparent)b.add(new THREE.LineSegments(new THREE.EdgesGeometry(b.geometry),mikaEdgeM));return b;};
+   [y0,y1].forEach(y=>{q(1490,2400,y-6,y+6,.045,1,sm);q(1490,1520,y-15,y+15,0,1,alM);q(2380,2400,y-6,y+6,0,1,alM);});
+   q(1490,1630,y0,y1,.988,1,sm);q(2340,2400,y0,y1,.988,1,sm);q(1630,2340,y0,OY-L/2-4,.988,1,sm);q(1630,2340,OY+L/2+4,y1,.988,1,sm);g.add(cv);}
+  // hộp xác nhận định vị xe: 2 nút (cấp, ra)
+  {const y=2675,x=-87;B2(x-45,x+45,y-120,y+120,1,1.3,HM(0x2a2f3a,{roughness:.5,metalness:.3}),g);[['入料',0x8a97a6],['出料',0x4f7fe6]].forEach(([t,c],i)=>{const Y=y+(i-.5)*90,rg=(r,h,m,X)=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,20),m);o.rotation.z=rad;o.position.copy(P3(X,Y,1.17));g.add(o);};
+    rg(.028,.008,HM(0x222222,{emissive:0x2fe07a,emissiveIntensity:1.3}),x-46);rg(.021,.02,HM(c,{roughness:.4}),x-55);
+    const cv=document.createElement('canvas');cv.width=128;cv.height=48;const k=cv.getContext('2d');k.fillStyle='#fff';k.font="700 34px 'Noto Sans TC',system-ui,sans-serif";k.textAlign='center';k.textBaseline='middle';k.fillText(t,64,26);const p=new THREE.Mesh(new THREE.PlaneGeometry(.06,.0225),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),transparent:true}));p.position.copy(P3(x-46.5,Y,1.125));p.rotation.y=-rad;g.add(p);});}
+  const lb2=(zh,vi,X,Y,h,s,wd)=>{const l=label(zh,vi,{s:s||.6,w:wd||560});l.position.copy(P3(X,Y,h));KEEP.add(l);g.add(l);};
+  lb2('入料','Xe cấp liệu · '+N+' tấm',-330,FY,.7,.6);lb2('出料','Xe ra liệu · '+N+' tấm',2640,OY,1.12,.65);lb2('定位確認盒','Hộp xác nhận định vị xe',-120,2675,1.45,.55);
+  [D.hb,D.ag,D.cg,D.dr,D.wt,D.ct,F].forEach(o=>g.add(o));G.add(g);MIST.place(PL.d);FLOW.place(PL.drip[0]);
+  Object.keys(CUR).forEach(k=>{if(CUR[k])pos2(k);});P.nb=N;}
+ function pos2(k){if(k==='lid'){const f=hbLid.F.fl,c=hbLid.F.cur;hbLid.F.fl=LV.fl;hbLid.F.cur=CUR.lid;lidPose();hbLid.F.fl=f;hbLid.F.cur=c;}else doorPose({leaves:LV[k],cur:CUR[k]});}
+ const five=()=>[[cg,cabOn,'cg'],[ag,airOn,'ag'],[dripG,dripOn,'dr'],[wtG,wtOn,'wt'],[hbG,true,'hb']],hide1=()=>five().forEach(q=>q[0].visible=false);
+ // đổi số tấm: dựng lại xe theo hàm của phương án 1
+ const setN=n=>{if(N!==n){N=n;buildBaskets();}};
+ const hideAll=()=>{hid=scene.children.filter(o=>o.visible&&o!==G&&!PBASE.has(o)&&o!==dimG&&!o.isLight);hid.forEach(o=>o.visible=false);};
+ P.n=v=>{if(P.on){hid.forEach(o=>o.visible=true);setN(v);hideAll();N2=v;dyn();if($('plan2d').style.display!=='none')plan2d();}N2=v;setPressed('[data-n2]',b=>+b.dataset.n2===v);renderer.shadowMap.needsUpdate=true;};
+ P.dbg=()=>({D,PL,LV,N});
  P.set=v=>{v=!!v;if(v===P.on)return;if(v){if(rSel)setSel(false);if(eSel)setESel(null);if(followG)$('tGrip').click();if(!made)make();
-   hid=scene.children.filter(o=>o.visible&&!PBASE.has(o)&&o!==dimG&&!o.isLight);hid.forEach(o=>o.visible=false);scene.add(G);G.visible=true;}
-  else{G.visible=false;scene.remove(G);hid.forEach(o=>o.visible=true);hid=null;}
+   N1=N;setN(N2);hideAll();scene.add(G);G.visible=true;dyn();}
+  else{G.visible=false;scene.remove(G);hid.forEach(o=>o.visible=true);hid=null;five().forEach(q=>q[0].visible=q[1]);setN(N1);MIST.place(hbDim());FLOW.place(dripRects()[0]);}
   P.on=v;document.body.classList.toggle('p2',v);setPressed('[data-pa]',b=>+b.dataset.pa===(v?2:1));clock.getDelta();renderer.shadowMap.needsUpdate=true;
   setView('iso');if($('plan2d').style.display!=='none')plan2d();try{history.replaceState(null,'',v?'#pa2':location.pathname+location.search);}catch(_){}};
- P.frame=()=>{if(P.fr)P.fr.visible=window.__fenVis!==false;scene.updateMatrixWorld();controls.update();renderer.render(scene,camera);lblUpdate();};
+ P.frame=dt=>{const fv=window.__fenVis!==false;if(P.fr)P.fr.visible=fv;D.fr.visible=fv;five().forEach(q=>{q[0].visible=false;D[q[2]].visible=q[1];});
+  Object.keys(CUR).forEach(k=>{const no=(k==='lid'&&CUR.F>.01)||(k==='F'&&CUR.lid>.01),t=no?CUR[k]:ACT[k];if(CUR[k]!==t){CUR[k]+=Math.sign(t-CUR[k])*Math.min(Math.abs(t-CUR[k]),dt/1.2);pos2(k);renderer.shadowMap.needsUpdate=true;}});
+  MIST.update(dt,clock.elapsedTime);FLOW.update(clock.elapsedTime);scene.updateMatrixWorld();controls.update();renderer.render(scene,camera);lblUpdate();};
  P.svg=()=>{const s=.22,M=70,X=v=>M+v*s,Y=v=>M+v*s,W=2400*s+2*M+30,H=4200*s+2*M+30,r=(e,c,n,sub,da)=>'<rect x="'+X(e[0])+'" y="'+Y(e[1])+'" width="'+e[2]*s+'" height="'+e[3]*s+'" fill="'+c+'" stroke="'+(da?'#b45309':'#334')+'" stroke-width="1.4"'+(da?' stroke-dasharray="6 4"':'')+'/><text x="'+X(e[0]+e[2]/2)+'" y="'+(Y(e[1]+e[3]/2)-2)+'" font-size="11.5" text-anchor="middle" fill="#112">'+n+'<tspan x="'+X(e[0]+e[2]/2)+'" dy="14" font-size="10" fill="#445">'+sub+'</tspan></text>',ln=(a,b,c,d)=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="#c62828" stroke-width="1.8"/>';
   let h='<svg viewBox="0 0 '+W+' '+H+'" width="'+Math.round(W*1.35)+'" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif"><rect x="'+X(0)+'" y="'+Y(0)+'" width="'+2400*s+'" height="'+4200*s+'" fill="#fff" stroke="#22314a" stroke-width="3"/>';
-  h+=r(E.wash,'#dfe4ea','Máy rửa','1800 × 1800')+r(E.dry,'#fbe98a','Máy sấy khô','490 × 680')+r(E.insp,'#e4d8fa','Máy đo kiểm tra 3D','1300 × 900')+r(E.feed,'#d5ecf9','Tủ cấp liệu giữ ẩm','tạm tính 715 × 1280',1)+r(E.out,'#d8f0da','Giá ra liệu','tạm tính 556 × 535',1)+r(E.cab,'#fbdcb3','Tủ điện (tạm tính)','tạm tính 725 × 710',1);
+  h+=r(E.wash,'#dfe4ea','Máy rửa','1800 × 1800')+r(E.dry,'#fbe98a','Máy sấy khô','490 × 680')+r(E.insp,'#e4d8fa','Máy đo kiểm tra 3D','1300 × 900')+r([40,FY-ARR[N]/2,750,ARR[N]],'#d5ecf9','Xe cấp liệu','hộp kín · '+N+' tấm')+r([1610,OY-ARR[N]/2,750,ARR[N]],'#d8f0da','Xe ra liệu','1 xe · '+N+' tấm')+r(E.cab,'#fbdcb3','Tủ điện (tạm tính)','tạm tính 725 × 710',1);
+  {const pw=(p,c,w)=>'<polyline points="'+p.map(v=>X(v.x/mm+CX).toFixed(1)+','+Y(v.z/mm+CZ).toFixed(1)).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="'+w+'"/>',d=PL.d,hu=PL.hum,rc=(a,b,c,e,q)=>'<rect x="'+X(a)+'" y="'+Y(c)+'" width="'+(b-a)*s+'" height="'+(e-c)*s+'" '+q+'/>';
+   if(dripOn)PL.drip.forEach(k=>h+=rc(k[0],k[2],k[1],k[3],'fill="#dcebfa" stroke="#3b7fb8" stroke-width="1"'));
+   h+=rc(d.xo,d.xw,d.Y0,d.Y1,'fill="none" stroke="#0e7490" stroke-width="2"')+rc(hu.x0,hu.x1,hu.y0,hu.y1,'fill="none" stroke="#0e7490" stroke-dasharray="4 3"')+'<text x="'+X(hu.x0+200)+'" y="'+(Y(hu.y0)+10)+'" font-size="9" text-anchor="middle" fill="#0e7490">Máy tạo ẩm (treo)</text>';
+   if(wtOn)h+=pw(PL.wat.sup,'#2f8bff',3)+pw(PL.wat.hum,'#2f8bff',2)+pw(PL.wat.ret,'#14b8a6',3.4)+pw(PL.wat.wr,'#14b8a6',2.4);
+   if(cabOn)PL.cab.cables.forEach(c=>h+=pw(c.p,'#'+c.m.color.getHexString(),1.8));
+   if(airOn){const q=PL.air;h+=[q.inl,q.cart,q.dry,q.ng,...q.tees].map(p=>pw(p,'#d9a400',1.8)).join('');}}
   h+='<rect x="'+X(330)+'" y="'+Y(1373)+'" width="'+628*s+'" height="'+382*s+'" fill="none" stroke="#d62828" stroke-width="2.4" stroke-dasharray="8 5"/><text x="'+X(644)+'" y="'+(Y(1564)+4)+'" font-size="11.5" font-weight="700" text-anchor="middle" fill="#c62828">Đầu đọc RFID</text>';
   h+='<circle cx="'+X(RX2)+'" cy="'+Y(RY2)+'" r="'+450*s+'" fill="none" stroke="#64748b" stroke-dasharray="5 4"/><circle cx="'+X(RX2)+'" cy="'+Y(RY2)+'" r="'+250*s+'" fill="#ffb066" stroke="#334"/><text x="'+X(RX2)+'" y="'+(Y(RY2)+4)+'" font-size="11" text-anchor="middle" fill="#112">Robot</text><text x="'+X(RX2)+'" y="'+(Y(RY2+450)+14)+'" font-size="10" text-anchor="middle" fill="#475569">Ø900</text>';
   h+=ln(X(1720),Y(1800),X(1720),Y(3300))+ln(X(1690),Y(1800),X(1750),Y(1800))+ln(X(1690),Y(3300),X(1750),Y(3300))+'<text transform="translate('+(X(1720)-6)+','+Y(2550)+') rotate(-90)" font-size="12" font-weight="700" text-anchor="middle" fill="#c62828">1500 mm</text>';
@@ -3295,16 +3385,18 @@ PA2=(()=>{const P={on:false,views:{iso:[[3.7,4.8,7.2],[0,.7,.2]],top:[[0,11.5,.3
   return h+'<text x="'+X(1200)+'" y="'+(Y(4200)+24)+'" font-size="11" text-anchor="middle" fill="#92400e">Nét đứt cam: khách chưa ghi kích thước, đang tạm tính</text></svg>';};
  // giao diện: ẩn những phần chỉ thuộc phương án 1
  ['kpis','prod','cyc','eqp','paPanel','hud','vbtn'].forEach(i=>$(i).classList.add('p1o'));['io','stats'].forEach(i=>$(i).closest('section').classList.add('p1o'));$('ht').querySelector('p').classList.add('p1o');
- document.querySelectorAll('#ctl .row').forEach(r=>{if(r.id!=='simbar'&&r.id!=='paSel'&&!r.querySelector('[data-view="iso"]'))r.classList.add('p1o');});
- [...$('simbar').children].forEach(c=>{if(!c.querySelector('#tab3d')&&!['tLab','tFenceVis'].includes(c.id))c.classList.add('p1o');});['back','cable','feed'].forEach(v=>document.querySelectorAll('[data-view="'+v+'"]').forEach(b=>b.classList.add('p1o')));
+ document.querySelectorAll('#ctl .row').forEach(r=>{if(r.id!=='simbar'&&r.id!=='paSel'&&!r.querySelector('[data-view="iso"],#tMore,#tCable,#tAirL,#tMist')&&!r.classList.contains('p2o'))r.classList.add('p1o');});
+ [...$('simbar').children].forEach(c=>{if(!c.querySelector('#tab3d')&&!['tLab','tFenceVis'].includes(c.id))c.classList.add('p1o');});['tManF','tOutA','tOutB','tOutN','tLidF'].forEach(i=>$(i).classList.add('p1o'));['back'].forEach(v=>document.querySelectorAll('[data-view="'+v+'"]').forEach(b=>b.classList.add('p1o')));
  document.querySelectorAll('[data-pa]').forEach(b=>b.onclick=()=>P.set(+b.dataset.pa===2));
+ document.querySelectorAll('[data-n2]').forEach(b=>b.onclick=()=>P.n(+b.dataset.n2));
+ document.querySelectorAll('[data-d2]').forEach(b=>b.onclick=()=>{const k=b.dataset.d2,v=ACT[k]=ACT[k]?0:1;b.setAttribute('aria-pressed',String(!!v));b.textContent=(v?'Đóng ':'Mở ')+{F:'cửa cấp liệu',lid:'nắp lật',O:'cửa ra liệu'}[k];if(v&&(k==='lid'||k==='F')){const o=k==='F'?'lid':'F',c=document.querySelector('[data-d2="'+o+'"]');if(ACT[o])c.click();}});
  return P;})();
 if(location.hash==='#pa2')PA2.set(true);
 
 function qAdapt(dt){if(Q.busy||TYP){Q.acc=0;Q.n=0;return;}Q.acc+=dt;Q.n++;if(Q.acc<1.5)return;const avg=Q.acc/Q.n*1000;FAV=avg;const L=qLevels(),now=performance.now();Q.acc=0;Q.n=0;
   const mn=0;if(avg>21&&performance.now()>4000&&Q.lv>mn){Q.lv--;Q.cap=Q.lv;fitSize();}
   else if(avg<17&&Q.lv<Math.min(L.length-1,Q.cap)&&now>Q.skip){Q.lv++;Q.skip=now+2500;fitSize();}}
-(function loop(){requestAnimationFrame(loop);if(window.__xemVideo){clock.getDelta();LFR=performance.now();return;}const _t=performance.now(),_k=_t<KEYT;if(TYP&&_t-LFR<(_k?(FAV>60?1e4:Math.max(40,FAV*2.6)):Math.max(28,Math.min(FAV*1.6,250)))){if(_k&&FAV>60)clock.getDelta();return;}LFR=_t;const dt=Math.min(clock.getDelta(),.1);qAdapt(dt);if(PA2&&PA2.on){PA2.frame();return;}if((SHF++%(TYP?4:2))===0&&!_k)renderer.shadowMap.needsUpdate=true;tick(dt);safeUpd(dt);feedUpd(dt);pose(sim.pos);
+(function loop(){requestAnimationFrame(loop);if(window.__xemVideo){clock.getDelta();LFR=performance.now();return;}const _t=performance.now(),_k=_t<KEYT;if(TYP&&_t-LFR<(_k?(FAV>60?1e4:Math.max(40,FAV*2.6)):Math.max(28,Math.min(FAV*1.6,250)))){if(_k&&FAV>60)clock.getDelta();return;}LFR=_t;const dt=Math.min(clock.getDelta(),.1);qAdapt(dt);if(PA2&&PA2.on){PA2.frame(dt);return;}if((SHF++%(TYP?4:2))===0&&!_k)renderer.shadowMap.needsUpdate=true;tick(dt);safeUpd(dt);feedUpd(dt);pose(sim.pos);
   ['A','B'].forEach(t=>{const d=doors[t],st=Math.min(Math.abs(d.tar-d.cur),dt*(sim.on?sim.speed:1)/1.2);d.cur+=Math.sign(d.tar-d.cur)*st;d.leaves.forEach(L=>{if(L.slide)L.g.position.x=L.x0+L.sx*L.T*d.cur;else if(L.roll)L.g.scale.y=1-.97*d.cur;else L.g.rotation.y=L.dir*(Math.PI/2)*d.cur;});});
   fdoors.forEach(d=>{const st=Math.min(Math.abs(d.tar-d.cur),dt/1.2);d.cur+=Math.sign(d.tar-d.cur)*st;d.leaves.forEach(L=>fpose(L,d.cur));});
   if(TW){const op=fdoors.some(d=>d.cur>.05);TW.g.emissiveIntensity=sim.on&&!op?1.3:.06;TW.a.emissiveIntensity=sim.on?.06:1.1;TW.r.emissiveIntensity=op?(.6+.7*Math.sin(clock.elapsedTime*8)):.06;}
