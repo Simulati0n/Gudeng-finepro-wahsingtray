@@ -3318,7 +3318,20 @@ PA2=(()=>{const P={on:false,views:{iso:[[3.7,4.8,7.2],[0,.7,.2]],top:[[0,11.5,.3
   out.add(put([...LOG.mv.Fin.slice(0,2),...near(1)],bx(),cs[1],415,FY,0));
   out.add(put([...LOG.mv.Aout.slice(0,2),...near(2)],bx(),cs[2],OX,OY,Math.PI));
   pv.forEach(q=>q[0].visible=q[1]);return out;}
- function dyn(){if(D){G.remove(D.g);D.g.traverse(o=>{KEEP.delete(o);});}const L=ARR[N];D={g:new THREE.Group(),hb:new THREE.Group(),ag:new THREE.Group(),cg:new THREE.Group(),dr:new THREE.Group(),wt:new THREE.Group(),ct:null,fr:new THREE.Group()};
+ // gộp các khối đứng yên cùng kiểu vật liệu thành ít lệnh vẽ; vật gốc chuyển sang layer trống. skip = nhóm còn chuyển động (cửa, nắp)
+ function bake(root,skip){root.updateWorldMatrix(true,true);const inv=new THREE.Matrix4().copy(root.matrixWorld).invert(),M=new Map(),A=new THREE.Matrix4(),n3=new THREE.Matrix3(),v=new V();
+  const walk=o=>{if(!o.visible||skip.includes(o))return;const m=o.material,g=o.geometry,ln=o.isLineSegments;
+   if((o.isMesh||ln)&&!o.isInstancedMesh&&!Array.isArray(m)&&g.attributes&&g.attributes.position&&!g.attributes.position.isInterleavedBufferAttribute&&!g.attributes.color&&!m.vertexColors&&(ln?m.type==='LineBasicMaterial':!m.transparent&&g.attributes.normal&&/^Mesh(Standard|Basic)Material$/.test(m.type)&&!['map','bumpMap','normalMap','roughnessMap','metalnessMap','emissiveMap','alphaMap','aoMap','envMap'].some(k=>m[k]))){
+    const k=[m.type,m.roughness,m.metalness,m.envMapIntensity,m.emissive?m.emissive.getHex()+'x'+m.emissiveIntensity:'',m.side,m.toneMapped,m.flatShading,m.opacity,m.transparent,m.depthWrite,m.depthTest,m.polygonOffset,o.castShadow,o.receiveShadow,o.renderOrder].join('|');let a=M.get(k);if(!a)M.set(k,a=[]);a.push(o);}
+   o.children.forEach(walk);};root.children.forEach(walk);
+  M.forEach(a=>{if(a.length<2)return;const ln=a[0].isLineSegments,m0=a[0].material;let nv=0,ni=0;a.forEach(o=>{const g=o.geometry;nv+=g.attributes.position.count;ni+=g.index?g.index.count:g.attributes.position.count;});
+   const P3a=new Float32Array(nv*3),N3=ln?null:new Float32Array(nv*3),C=new Float32Array(nv*3),I=nv>65535?new Uint32Array(ni):new Uint16Array(ni);let q=0,w=0;
+   a.forEach(o=>{const g=o.geometry,p=g.attributes.position,n=g.attributes.normal,c=o.material.color;A.multiplyMatrices(inv,o.matrixWorld);n3.getNormalMatrix(A);
+    for(let i=0;i<p.count;i++){const j=(q+i)*3;v.fromBufferAttribute(p,i).applyMatrix4(A);P3a[j]=v.x;P3a[j+1]=v.y;P3a[j+2]=v.z;if(N3){v.fromBufferAttribute(n,i).applyMatrix3(n3).normalize();N3[j]=v.x;N3[j+1]=v.y;N3[j+2]=v.z;}C[j]=c.r;C[j+1]=c.g;C[j+2]=c.b;}
+    if(g.index)for(let i=0;i<g.index.count;i++)I[w++]=g.index.getX(i)+q;else for(let i=0;i<p.count;i++)I[w++]=i+q;q+=p.count;o.layers.mask=0;});
+   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P3a,3));if(N3)g.setAttribute('normal',new THREE.BufferAttribute(N3,3));g.setAttribute('color',new THREE.BufferAttribute(C,3));g.setIndex(new THREE.BufferAttribute(I,1));
+   const m=m0.clone();m.color.setRGB(1,1,1);m.vertexColors=true;const h=ln?new THREE.LineSegments(g,m):new THREE.Mesh(g,m);h.castShadow=a[0].castShadow;h.receiveShadow=a[0].receiveShadow;h.renderOrder=a[0].renderOrder;h.userData.bake=1;root.add(h);});}
+ function dyn(){if(D){G.remove(D.g);const kill=o=>o.geometry&&!o.isSprite&&!o.geometry.userData.keep&&o.geometry.dispose();D.g.traverse(o=>{KEEP.delete(o);if(o.userData.bake)kill(o);});[D.hb,D.ag,D.cg,D.dr,D.wt].forEach(k=>k.traverse(kill));}const L=ARR[N];D={g:new THREE.Group(),hb:new THREE.Group(),ag:new THREE.Group(),cg:new THREE.Group(),dr:new THREE.Group(),wt:new THREE.Group(),ct:null,fr:new THREE.Group()};
   D.ct=carts();
   // đổi tạm tham số sang phương án 2, gọi đúng các hàm dựng của phương án 1, lấy vật thể ra rồi trả tham số về
   const c0=centers,l0=label,sv={x:RB.x,y:RB.y,dx:DR.X,dy:DR.Y,WSH,WSY,WYF,NG_CX,NG_CY,NG_L,compact},cur=[hbLid.F,hbMan.F,hbOut.A,hbOut.B,hbNG].map(o=>[o,o.cur]);cur.forEach(o=>o[0].cur=0);
@@ -3353,14 +3366,14 @@ PA2=(()=>{const P={on:false,views:{iso:[[3.7,4.8,7.2],[0,.7,.2]],top:[[0,11.5,.3
   const lb2=(zh,vi,X,Y,h,s,wd)=>{const l=label(zh,vi,{s:s||.6,w:wd||560});l.position.copy(P3(X,Y,h));KEEP.add(l);g.add(l);};
   lb2('入料','Xe cấp liệu · '+N+' tấm',-330,FY,.7,.6);lb2('出料','Xe ra liệu · '+N+' tấm',2640,OY,1.12,.65);lb2('定位確認盒','Hộp xác nhận định vị xe',-120,2675,1.45,.55);
   [D.hb,D.ag,D.cg,D.dr,D.wt,D.ct,F].forEach(o=>g.add(o));G.add(g);MIST.place(PL.d);FLOW.place(PL.drip[0]);
-  Object.keys(CUR).forEach(k=>{if(CUR[k])pos2(k);});P.nb=N;}
+  {const mv=[LV.fl.g,LV.fl.cy,...LV.F.map(l=>l.g),...LV.O.map(l=>l.g)],own=[D.hb,D.ag,D.cg,D.dr,D.wt,F];own.forEach(k=>bake(k,mv));bake(g,own);if(!P.bk){P.bk=1;bake(P.fr,[]);bake(G,[g,P.fr]);}}
+  Object.keys(CUR).forEach(k=>{if(CUR[k])pos2(k);});}
  function pos2(k){if(k==='lid'){const f=hbLid.F.fl,c=hbLid.F.cur;hbLid.F.fl=LV.fl;hbLid.F.cur=CUR.lid;lidPose();hbLid.F.fl=f;hbLid.F.cur=c;}else doorPose({leaves:LV[k],cur:CUR[k]});}
  const five=()=>[[cg,cabOn,'cg'],[ag,airOn,'ag'],[dripG,dripOn,'dr'],[wtG,wtOn,'wt'],[hbG,true,'hb']],hide1=()=>five().forEach(q=>q[0].visible=false);
  // đổi số tấm: dựng lại xe theo hàm của phương án 1
  const setN=n=>{if(N!==n){N=n;buildBaskets();}};
  const hideAll=()=>{hid=scene.children.filter(o=>o.visible&&o!==G&&!PBASE.has(o)&&o!==dimG&&!o.isLight);hid.forEach(o=>o.visible=false);};
  P.n=v=>{if(P.on){hid.forEach(o=>o.visible=true);setN(v);hideAll();N2=v;dyn();if($('plan2d').style.display!=='none')plan2d();}N2=v;setPressed('[data-n2]',b=>+b.dataset.n2===v);renderer.shadowMap.needsUpdate=true;};
- P.dbg=()=>({D,PL,LV,N});
  P.set=v=>{v=!!v;if(v===P.on)return;if(v){if(rSel)setSel(false);if(eSel)setESel(null);if(followG)$('tGrip').click();if(!made)make();
    N1=N;setN(N2);hideAll();scene.add(G);G.visible=true;dyn();}
   else{G.visible=false;scene.remove(G);hid.forEach(o=>o.visible=true);hid=null;five().forEach(q=>q[0].visible=q[1]);setN(N1);MIST.place(hbDim());FLOW.place(dripRects()[0]);}
